@@ -1,7 +1,9 @@
 {
 	"name": "REDCap UI Tweaker",
+	"tt_name" : "module_name",
 	"namespace": "Nottingham\\REDCapUITweaker",
-	"description": "A selection of options to make adjustments to the REDCap user interface, which can each be enabled as required.<br>See the documentation for full details.",
+	"description": "A selection of options to make adjustments to the REDCap user interface, which can each be enabled as required:<br><u>Project level:</u> Hide 'unverified' option; Require reason for change only if marked 'complete'; Amend form submit options; Project home page redirect; Namespaced/sandboxed reports; Hide dashboards list in navigation.<br><u>System level:</u> Re-order field types; New fields default to required; Predefined field annotations; Show full annotations in designer; Templates for descriptive fields; @BUTTONONLY action tag for date/time fields; @SQLDESCRIPTIVE and @SQLCHECKBOX action tags for SQL fields; Version fields; Prefix field names with form name; Preserve form labels in instrument zips; 'Delete ASI' option; Auto enable Data Resolution Workflow on new projects; Default missing data codes; Default require reason for change; Show changed fields on change reason popup; Outstanding data queries banner on data entry forms; Enhanced DQ Rule H; Default DQ execute in real time; Custom data quality notification; Hide equations on DQ notification; Alternate status icons; Amend project navigation to show user role, hide contact admin, and/or hide suggest new feature; In development always show 'autofill' and/or 'show hidden fields' options; Amend form submit options; 'Lock blank form' option; DAG confirmation if user has multiple DAGs; Additional login page logo; Themed banner/border/icon; 'My Projects' in alphabetical order; Custom from addresses in alerts/ASIs.",
+	"tt_description" : "module_desc",
 	"enable-every-page-hooks-on-system-pages" : true,
 	"enable-every-page-hooks-on-login-form" : true,
 	"authors": [
