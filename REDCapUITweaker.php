@@ -1718,6 +1718,63 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 
 
 
+	// Output an alternate status icon.
+
+	function outputStatusIcon( $icon, $return = false )
+	{
+		$output = '<i class="uit-rsi"><i class="';
+		if ( $icon == '-' )
+		{
+			$output .= 'far fa-file blank';
+		}
+		elseif ( $icon == '0' )
+		{
+			$output .= 'far fa-file"></i><i class="fas fa-minus';
+		}
+		elseif ( $icon == '1' )
+		{
+			$output .= 'far fa-file"></i><i class="fas fa-question';
+		}
+		elseif ( $icon == '2' )
+		{
+			$output .= 'far fa-file"></i><i class="fas fa-check';
+		}
+		elseif ( $icon == '0+' )
+		{
+			$output .= 'far fa-copy"></i><i class="fas fa-minus';
+		}
+		elseif ( $icon == '1+' )
+		{
+			$output .= 'far fa-copy"></i><i class="fas fa-question';
+		}
+		elseif ( $icon == '2+' )
+		{
+			$output .= 'far fa-copy"></i><i class="fas fa-check';
+		}
+		elseif ( $icon == 'S0' )
+		{
+			$output .= 'fas fa-file';
+		}
+		elseif ( $icon == 'S2' )
+		{
+			$output .= 'fas fa-file"></i><i class="fas fa-check';
+		}
+		else
+		{
+			$output .= 'far fa-copy mixed';
+		}
+		$output .= '"></i></i>';
+		if ( $return )
+		{
+			return $output;
+		}
+		echo $output;
+	}
+
+
+
+
+
 	// Output JavaScript to remove action tags from the action tags guide.
 
 	function provideActionTagRemove( $listActionTags )
@@ -1778,6 +1835,41 @@ $(function()
   {
     $('#importAlertForm,#importAlertForm2').attr('action','<?php echo $submitURL; ?>&mode=upload')
   })
+</script>
+<?php
+
+	}
+
+
+
+
+
+	// Output JavaScript to set the CSS for the alternate status icons.
+
+	function provideAltIcons()
+	{
+
+?>
+<script type="text/javascript">
+ $('head').append('<style type="text/css">' +
+                  '.uit-rsi * {color:unset !important;text-indent:unset !important} ' +
+                  '.uit-rsi .fa-file, .uit-rsi .fa-copy {font-size:16px;margin:1px 0 0 -3px} ' +
+                  '.uit-rsi .fa-file {transform:scale(1.15)} ' +
+                  '.uit-rsi .fa-copy {transform:scale(1.15) translateX(-0.5px)} ' +
+                  '.uit-rsi:has(.fa-file) :not(.fa-file) ' +
+                     '{font-size:7px;margin:0 6px 0 -14px;transform:translateY(-1px)} ' +
+                  '.uit-rsi:has(.fa-file) .fa-minus {transform:translateY(-2px)} ' +
+                  '.uit-rsi:has(.fa-copy) :not(.fa-copy) ' +
+                     '{font-size:6px;margin:0 4px 0 -12px;transform:translateY(-6px)} ' +
+                  '.uit-rsi:has(.fa-copy) .fa-minus {font-size:5.5px} ' +
+                  '.uit-rsi:has(.blank) {color:#665} ' +
+                  '.uit-rsi:has(.mixed) {color:#009} ' +
+                  '.uit-rsi:has(.fa-minus) {color:#900} ' +
+                  '.uit-rsi:has(.fa-question), .uit-rsi:has(.fas.fa-file) {color:#860} ' +
+                  '.uit-rsi:has(.fa-check) {color:#060} ' +
+                  '.uit-rsi:has(.fas.fa-file):has(.fa-check) {color:#060} ' +
+                  '.uit-rsi:has(.fas.fa-file) .fa-check {color:#fff !important} ' +
+                  '</style>')
 </script>
 <?php
 
@@ -4184,6 +4276,7 @@ $(function()
 
 	function replaceStatusIcons()
 	{
+		$this->provideAltIcons();
 
 ?>
 <script type="text/javascript">
@@ -4191,23 +4284,56 @@ $(function()
 {
   var vFuncNewIcons = function()
   {
-    $('img[src$="circle_gray.png"]').attr('src','<?php echo $this->getIconUrl('gray'); ?>')
-    $('img[src$="circle_red.png"]').attr('src','<?php echo $this->getIconUrl('red'); ?>')
-    $('img[src$="circle_yellow.png"]').attr('src','<?php echo $this->getIconUrl('yellow'); ?>')
-    $('img[src$="circle_gray_stack.png"]').attr('src','<?php echo $this->getIconUrl('grays'); ?>')
-    $('img[src$="circle_red_stack.png"]').attr('src','<?php echo $this->getIconUrl('reds'); ?>')
-    $('img[src$="circle_yellow_stack.png"]').attr('src', '<?php echo $this->getIconUrl('yellows'); ?>')
-    $('img[src$="circle_blue_stack.png"]').attr('src','<?php echo $this->getIconUrl('blues'); ?>')
-    $('img[src$="circle_orange_tick.png"]').attr('src','<?php echo $this->getIconUrl('orange'); ?>')
+    var vIcons = $('img[src$="circle_gray.png"], img[src$="circle_gray_stack.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('-'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_red.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('0'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_yellow.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('1'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_green.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('2'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_red_stack.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('0+'); ?>')
+    vIcons.remove()
+    $('#rsd_legend .uit-rsi:has(.fa-copy), #status-icon-legend .uit-rsi:has(.fa-copy)')
+      .css('position','relative').css('left','-8px')
+    vIcons = $('img[src$="circle_yellow_stack.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('1+'); ?>')
+    vIcons.remove()
+    $('#rsd_legend .uit-rsi:not([style]):has(.fa-copy), ' +
+      '#status-icon-legend .uit-rsi:not([style]):has(.fa-copy)')
+      .css('position','relative').css('left','-4px')
+    vIcons = $('img[src$="circle_green_stack.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('2+'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_blue_stack.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('+'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_orange_tick.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('S0'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_green_tick.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('S2'); ?>')
+    vIcons.remove()
     $('.rc-instance-selector-status-icon[data-rc-status="0"]')
-      .removeClass('rc-instance-selector-status-icon').html($('<img>')
-      .attr('src','<?php echo $this->getIconUrl('red'); ?>'))
+      .removeClass('rc-instance-selector-status-icon')
+      .html('<?php $this->outputStatusIcon('0'); ?>')
     $('.rc-instance-selector-status-icon[data-rc-status="1"]')
-      .removeClass('rc-instance-selector-status-icon').html($('<img>')
-      .attr('src','<?php echo $this->getIconUrl('yellow'); ?>'))
+      .removeClass('rc-instance-selector-status-icon')
+      .html('<?php $this->outputStatusIcon('1'); ?>')
+    $('.rc-instance-selector-status-icon[data-rc-status="2"]')
+      .removeClass('rc-instance-selector-status-icon')
+      .html('<?php $this->outputStatusIcon('2'); ?>')
     $('.rc-instance-selector-status-icon[data-rc-status="S0"]')
-      .removeClass('rc-instance-selector-status-icon').html($('<img>')
-      .attr('src','<?php echo $this->getIconUrl('orange'); ?>'))
+      .removeClass('rc-instance-selector-status-icon')
+      .html('<?php $this->outputStatusIcon('S0'); ?>')
+    $('.rc-instance-selector-status-icon[data-rc-status="S2"]')
+      .removeClass('rc-instance-selector-status-icon')
+      .html('<?php $this->outputStatusIcon('S2'); ?>')
     if ( window.location.href.indexOf('record_status_dashboard') != -1 &&
          typeof DataTable != 'undefined' )
     {
