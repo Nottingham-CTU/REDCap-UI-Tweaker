@@ -1285,6 +1285,13 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			$this->provideLockBlankForm();
 		}
 
+		// Always hide the section nav when adding data using the Instance Table external module.
+		if ( isset( $_GET['extmod_instance_table'] ) )
+		{
+			echo '<script type="text/javascript">$(\'#formSectionNavigator\')',
+			     '.css(\'display\',\'none\')</script>';
+		}
+
 		// Check if the @SQLCHECKBOX action tag is enabled and provide its functionality if so.
 		if( $this->getSystemSetting( 'sql-checkbox' ) )
 		{
