@@ -404,6 +404,12 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			$this->query( 'DELETE FROM redcap_reports_fields WHERE report_id = ?',
 			              [ $_SESSION['module_uitweak_remove_report_fields'] ] );
 			unset( $_SESSION['module_uitweak_remove_report_fields'] );
+			if ( isset( $_SESSION['module_uitweak_remove_report_fields2'] ) )
+			{
+				$_SESSION['module_uitweak_remove_report_fields'] =
+					$_SESSION['module_uitweak_remove_report_fields2'];
+				unset( $_SESSION['module_uitweak_remove_report_fields2'] );
+			}
 		}
 		if ( $this->getSystemSetting( 'empty-reports-all-fields' ) &&
 		     ( ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 31 ) ==
@@ -417,10 +423,11 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		                     [ $_POST['report_id'] ] )->fetch_assoc() )
 		{
 			$_SESSION['module_uitweak_remove_report_fields'] = $_POST['report_id'];
+			$_SESSION['module_uitweak_remove_report_fields2'] = $_POST['report_id'];
 			$this->query( 'INSERT INTO redcap_reports_fields (report_id, field_name, field_order)' .
 			              ' SELECT ?, field_name, field_order FROM redcap_metadata ' .
-			              'WHERE project_id = ? ORDER BY field_order',
-			              [ $_POST['report_id'], $project_id ] );
+			              'WHERE project_id = ? AND element_type <> ? ORDER BY field_order',
+			              [ $_POST['report_id'], $project_id, 'descriptive' ] );
 		}
 
 
