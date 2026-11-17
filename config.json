@@ -504,6 +504,11 @@
 			"type" : "checkbox"
 		},
 		{
+			"key" : "alt-rsd",
+			"name" : "Alternate Record Status Dashboard",
+			"type" : "checkbox"
+		},
+		{
 			"key" : "report-namespace",
 			"name" : "Report namespace",
 			"type" : "sub_settings",

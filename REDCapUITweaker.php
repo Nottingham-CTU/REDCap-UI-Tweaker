@@ -165,6 +165,17 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// If on the record status dashboard and alternate record status dashboard is enabled, then
+		// redirect to the alternate record status dashboard.
+		if ( $this->getProjectSetting( 'alt-rsd' ) &&
+		     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 37 ) ==
+		                                                   'DataEntry/record_status_dashboard.php' )
+		{
+			header( 'Location: ' . $this->getUrl( 'record_status_dashboard.php' ) );
+			$this->exitAfterHook();
+		}
+
+
 		// If custom from addresses are allowed in alerts, and the supplied from address passes
 		// the validation, ensure the built-in validation allows the address.
 

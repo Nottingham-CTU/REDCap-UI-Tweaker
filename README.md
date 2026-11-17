@@ -61,6 +61,17 @@ This setting allows namespaces or sandboxes to be set up for reports. User roles
 that those roles can create, edit and delete reports *only in the namespace*. For this to work
 correctly, the specified roles *should not* have the reports privilege set in User Rights.
 
+### Alternate Record Status Dashboard
+If enabled, the built-in REDCap Record Status Dashboard is replaced by an alternate dashboard
+provided by this module. It may be useful for larger projects as it loads the records in batches
+rather than all at once. The Alternate Record Status Dashboard can be configured by creating Custom
+Record Dashboards (in the same manner as for the built-in Record Status Dashboard). The following
+Custom Record Dashboard options are supported:
+* Dashboard title
+* Description / instructions, *with support for the following action tags:*
+  * `@DEFAULT` - make this dashboard the default dashboard
+* Filter by arm
+
 ### Hide Project Dashboards list in navigation
 If enabled, the *Project Dashboards* section in the left hand navigation will be hidden. The Project
 Dashboards will still be accessible using the link in the *Applications* section.
