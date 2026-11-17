@@ -603,6 +603,14 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// Hide REDCap+ items in the project or control center navigation.
+
+		if ( $this->getSystemSetting( 'hide-redcap-plus' ) )
+		{
+			$this->provideHideREDCapPlus();
+		}
+
+
 		// Provide the initial configuration dialog.
 
 		if ( isset( $_SESSION['module_uitweak_system_enable'] ) )
@@ -2861,6 +2869,25 @@ $(function()
     }
     vFuncHideAddField()
     setInterval( vFuncHideAddField, 2000 )
+  })
+</script>
+<?php
+	}
+
+
+
+
+
+	// Output JavaScript to hide the REDCap plus navigation items.
+
+	function provideHideREDCapPlus()
+	{
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    $('head').append('<style type="text/css">.menubox .hang:has(.redcap-plus-badge),' +
+                     '.cc_menu_item:has(.redcap-plus-badge){display:none}</style>')
   })
 </script>
 <?php

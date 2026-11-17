@@ -337,6 +337,11 @@
 			"required" : true
 		},
 		{
+			"key" : "hide-redcap-plus",
+			"name" : "Hide REDCap+ items in navigation",
+			"type" : "checkbox"
+		},
+		{
 			"key" : "hdr-nav-sys",
 			"name" : "<b>System navigation tweaks</b>",
 			"type" : "descriptive"

@@ -387,6 +387,12 @@ elements which can assist in distinguishing different REDCap servers (e.g. dev, 
 Select one of the predefined theme hues (recommended) or specify your own as a colour in hex format
 (e.g. `ffcc00`).
 
+#### Hide REDCap+ items in navigation
+Hides any items in the project or control center navigation which require a REDCap+ subscription.
+The REDCap+ information/subscription page will remain in the control center navigation.<br>
+Note: If you have/get a REDCap+ subscription you should disable this option, otherwise you might not
+be able to see all the features.
+
 ### System navigation tweaks
 
 #### Show 'My Projects' in alphabetical order
