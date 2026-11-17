@@ -342,6 +342,11 @@
 			"type" : "checkbox"
 		},
 		{
+			"key" : "no-highlight-upgrade-version",
+			"name" : "Don't highlight the latest upgrade version",
+			"type" : "checkbox"
+		},
+		{
 			"key" : "hdr-nav-sys",
 			"name" : "<b>System navigation tweaks</b>",
 			"type" : "descriptive"

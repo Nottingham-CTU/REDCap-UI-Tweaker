@@ -393,6 +393,12 @@ The REDCap+ information/subscription page will remain in the control center navi
 Note: If you have/get a REDCap+ subscription you should disable this option, otherwise you might not
 be able to see all the features.
 
+#### Don't highlight the latest upgrade version
+This will remove the green highlight from the latest version of REDCap (LTS/Standard as appropriate)
+in the *New REDCap versions are available for download* section in the control center. This option
+can be useful if you validate your REDCap installation on a different server and do not want to be
+directed to upgrade to a newer version than you have validated.
+
 ### System navigation tweaks
 
 #### Show 'My Projects' in alphabetical order

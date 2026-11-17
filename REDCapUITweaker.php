@@ -618,6 +618,18 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// Remove highlight from the latest upgrade version.
+
+		if ( $this->getSystemSetting( 'no-highlight-upgrade-version' ) &&
+		     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 23 ) == 'ControlCenter/index.php' )
+		{
+			echo '<script type="text/javascript">$(function(){$(\'.redcap-updates-list button.' .
+			     'btn-success\').removeClass(\'btn-success\').addClass(\'btn-defaultrc\');' .
+			     '$(\'.redcap-updates-list .text-successrc\').removeClass(\'text-successrc\')})' .
+			     '</script>';
+		}
+
+
 		// Provide the initial configuration dialog.
 
 		if ( isset( $_SESSION['module_uitweak_system_enable'] ) )
