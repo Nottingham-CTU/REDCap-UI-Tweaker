@@ -887,6 +887,12 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 					$this->provideCustomAlertSender( 'ASI' );
 				}
 
+				// Provide Delete ASI option if enabled.
+				if ( $this->getSystemSetting( 'asi-delete' ) )
+				{
+					$this->provideDeleteASI();
+				}
+
 				// Provide static form variable names.
 				if ( $this->getSystemSetting( 'static-form-names' ) )
 				{
@@ -1070,15 +1076,6 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			     '_ajax.php?\',\'ExternalModules/?prefix=redcap_ui_tweaker&page=',
 			     'ajax_reports_ns&rcpage=report_filter_ajax&\')})',
 			     "</script>\n";
-		}
-
-
-
-		// If the Delete ASI option is enabled.
-
-		if ( $this->getSystemSetting( 'asi-delete' ) )
-		{
-			$this->provideDeleteASI();
 		}
 
 
