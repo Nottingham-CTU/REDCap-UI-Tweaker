@@ -783,7 +783,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) == 'Design/online_designer.php' )
 		{
 
-			if ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] != '' )
+			if ( isset( $_GET['page'] ) && $_GET['page'] != '' )
 			{
 
 				// Provide the expanded field annotations.
@@ -798,6 +798,23 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 						$listFieldAnnotations[ $fieldName ] = $infoField['field_annotation'];
 					}
 					$this->provideExpandedAnnotations( $listFieldAnnotations );
+				}
+
+
+				// Provide the descriptive templates.
+
+				if ( $this->getSystemSetting( 'descriptive-templates' ) )
+				{
+					$listNames = $this->getSystemSetting( 'descriptive-template-name' );
+					$listStarts = $this->getSystemSetting( 'descriptive-template-start' );
+					$listEnds = $this->getSystemSetting( 'descriptive-template-end' );
+					$listTemplates = [];
+					foreach ( $listNames as $i => $name )
+					{
+						$listTemplates[] = [ 'name' => $name, 'start' => $listStarts[ $i ],
+						                     'end' => $listEnds[ $i ] ];
+					}
+					$this->provideDescriptiveTemplates( $listTemplates );
 				}
 
 
@@ -1618,10 +1635,10 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 	function escapeJSString( $text )
 	{
 		return '"' . $this->escapeHTML( substr( json_encode( (string)$text,
-		                                                     JSON_HEX_QUOT | JSON_HEX_APOS |
+		                                                 JSON_HEX_QUOT | JSON_HEX_APOS |
 		                                                     JSON_HEX_TAG | JSON_HEX_AMP |
 		                                                     JSON_UNESCAPED_SLASHES ),
-		                                        1, -1 ) ) . '"';
+		                                    1, -1 ) ) . '"';
 	}
 
 
@@ -2683,11 +2700,69 @@ $(function()
 
 
 
+	// Output JavaScript to provide the descriptive field templates.
+
+	function provideDescriptiveTemplates( $listTemplates )
+	{
+		$listTemplates =
+			$this->escapeJSString( json_encode( $listTemplates, JSON_UNESCAPED_SLASHES ) );
+
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    var vListTemplates = JSON.parse(<?php echo $listTemplates; ?>)
+    $('#field_label').closest('div').before('<div class="mod-uitweaker-descft"></div>')
+    $('.mod-uitweaker-descft').css('float','right').css('margin-right','15px')
+    var vDescFTSelect = $('<select><option value="">Templates...</option></select>')
+    vDescFTSelect.css('font-size','0.9em')
+    for ( var i = 0; i < vListTemplates.length; i++ )
+    {
+      vDescFTSelect.append( $('<option></option>').text( vListTemplates[i]['name'] ).val( ''+(i+1) )
+                                                  .attr( 'data-start', vListTemplates[i]['start'] )
+                                                  .attr( 'data-end', vListTemplates[i]['end'] ) )
+    }
+    vDescFTSelect.on('change', function()
+    {
+      if ( $(this).val() == '' )
+      {
+        return
+      }
+      var vOption = $(this).find('option[value="' + $(this).val() + '"]')
+      $('#field_label').val( vOption.attr('data-start') +
+                             $('<span></span>').text( $('#field_label').val() ).html() +
+                             vOption.attr('data-end') )
+      vDescFTSelect.val('')
+      $('#field_label_rich_text_checkbox').prop('checked', true)
+      REDCap.toggleFieldLabelRichText()
+    })
+    $('.mod-uitweaker-descft').append( vDescFTSelect )
+    setInterval(function() {
+      if ( $('#field_type').val() == 'descriptive' &&
+           ! $('#field_label_rich_text_checkbox').prop('checked') )
+      {
+        $('.mod-uitweaker-descft').css('display', '')
+      }
+      else
+      {
+        $('.mod-uitweaker-descft').css('display', 'none')
+      }
+    }, 500 )
+  })
+</script>
+<?php
+
+	}
+
+
+
+
+
 	// Output JavaScript to provide the expanded annotations on the form designer.
 
 	function provideExpandedAnnotations( $listAnnotations )
 	{
-		$listAnnotations = array_map( function( $i ) { return trim( $this->escapeHTML( $i ) ); },
+		$listAnnotations = array_map( function( $i ) { return trim( $this->escape( $i ) ); },
 		                              $listAnnotations );
 
 ?>

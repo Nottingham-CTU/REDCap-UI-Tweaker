@@ -168,6 +168,17 @@ Miscellaneous
 If enabled, full field annotations will be shown at the bottom of each field in the online designer
 instead of just the action tags.
 
+#### Templates for descriptive fields
+When the descriptive field type is chosen, present the user with an option to select a template.
+If a template is chosen, any text already entered in the field label will be inserted into the
+template. Note that the templates option is shown only while the rich text editor is disabled, and
+the rich text editor will be automatically enabled after the template is applied.<br>
+Each template consists of the following:
+
+* Template name
+* Start of template (portion before user text)
+* End of template (portion after user text)
+
 #### Enable @BUTTONONLY action tag
 Allow use of the `@BUTTONONLY` action tag for date, time, and date/time fields. This will hide the
 field and show only the 'Now' or 'Today' button. If used in the format `@BUTTONONLY('????','????')`,

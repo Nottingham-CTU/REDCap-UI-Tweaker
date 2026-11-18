@@ -51,6 +51,38 @@
 			"type" : "checkbox"
 		},
 		{
+			"key" : "descriptive-templates",
+			"name" : "Templates for descriptive fields",
+			"type" : "checkbox"
+		},
+		{
+			"key" : "descriptive-template",
+			"name" : "Template",
+			"type" : "sub_settings",
+			"sub_settings" : [
+				{
+					"key" : "descriptive-template-name",
+					"name" : "Template name",
+					"type" : "text",
+					"required" : true
+				},
+				{
+					"key" : "descriptive-template-start",
+					"name" : "Start of template<br>(inserted before user text)",
+					"type" : "text",
+					"required" : true
+				},
+				{
+					"key" : "descriptive-template-end",
+					"name" : "End of template<br>(inserted after user text)",
+					"type" : "text",
+					"required" : true
+				}
+			],
+			"branchingLogic" : { "field" : "descriptive-templates", "value" : true },
+			"repeatable" : true
+		},
+		{
 			"key" : "buttononly",
 			"name" : "Enable @BUTTONONLY action tag",
 			"type" : "checkbox"
