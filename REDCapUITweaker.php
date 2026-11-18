@@ -593,7 +593,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				echo '<script type="text/javascript">$(function(){$(\'#container\')',
 				     '.css(\'background\',$(\'#container\').css(\'background\')' ,
 				     '.replace(\'rgba(0, 0, 0, 0)\',\'\')+\',url("',
-				     $this->escapeHTML( $this->getSystemSetting( 'login-page-logo' ) ),
+				     $this->escape( $this->getSystemSetting( 'login-page-logo' ) ),
 				     '") top right no-repeat\')})</script>';
 			}
 			return;
@@ -837,7 +837,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				{
 					if ( $this->getSystemSetting( 'version-fields' ) )
 					{
-						$this->provideHideFirstAddField( $this->escapeHTML( $_GET['page'] ) );
+						$this->provideHideFirstAddField( $this->escape( $_GET['page'] ) );
 					}
 					if ( $this->getSystemSetting( 'fields-form-name-prefix' ) )
 					{
@@ -872,7 +872,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 						echo '<script type="text/javascript">$(function(){alert(\'The following ' .
 						     'fields on this form are using the\\nold @SQLCHECKBOX ' .
 						     'implementation:\\n';
-						echo $this->escapeHTML( implode( '\\n', $listFieldsSQLChkbx ) );
+						echo $this->escape( implode( '\\n', $listFieldsSQLChkbx ) );
 						echo '\\n\\nIt is recommended that you update this form\\nto use the ' .
 						     'new @SQLCHECKBOX implementation.\')})</script>';
 					}
@@ -1150,7 +1150,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				{
 					$infoField['field_label'] = substr( $infoField['field_label'], 0, 75 ) . '...';
 				}
-				$listFields[ $fieldName ] = $this->escapeHTML( $infoField['field_label'] );
+				$listFields[ $fieldName ] = $this->escape( $infoField['field_label'] );
 			}
 			$this->provideChangesList( array_keys( $listFields ), $listFields );
 		}
@@ -1619,25 +1619,13 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 
 
 
-	// Escapes text for inclusion in HTML.
-
-	function escapeHTML( $text )
-	{
-		return htmlspecialchars( $text, ENT_QUOTES );
-	}
-
-
-
-
-
 	// Escapes text string for inclusion in JavaScript.
 
 	function escapeJSString( $text )
 	{
-		return '"' . $this->escapeHTML( substr( json_encode( (string)$text,
+		return '"' . $this->escape( substr( json_encode( (string)$text,
 		                                                 JSON_HEX_QUOT | JSON_HEX_APOS |
-		                                                     JSON_HEX_TAG | JSON_HEX_AMP |
-		                                                     JSON_UNESCAPED_SLASHES ),
+		                                                 JSON_HEX_TAG | JSON_HEX_AMP ),
 		                                    1, -1 ) ) . '"';
 	}
 
@@ -2424,8 +2412,7 @@ $(function()
 		}
 		if ( $missingDataCodes != '' )
 		{
-			$defaultCodes =
-				str_replace( ["\r\n","\n"], '\\n', $this->escapeHTML( $missingDataCodes ) );
+			$defaultCodes = str_replace( ["\r\n","\n"], '\\n', $this->escape( $missingDataCodes ) );
 ?>
       if ( $('#missing_data_codes').val() == '' )
       {
@@ -3973,7 +3960,7 @@ $(function()
 	function provideThemeBanner( $text, $fg, $bg )
 	{
 		$text = str_replace( '[redcap-version]', $GLOBALS['redcap_version'], $text );
-		$text = $this->escapeJSString( $this->escapeHTML( $text ) );
+		$text = $this->escapeJSString( $this->escape( $text ) );
 		$fg = $this->escapeJSString( '#' . $fg );
 		$bg = $this->escapeJSString( '#' . $bg );
 ?>
@@ -4057,7 +4044,7 @@ $(function()
 			return;
 		}
 
-		$roleName = $this->escapeHTML( $userRights['role_name'] );
+		$roleName = $this->escape( $userRights['role_name'] );
 
 ?>
 <script type="text/javascript">
@@ -4070,8 +4057,8 @@ $(function()
     var vUserIcon = $( $('#username-reference').parent().find('i.fa-lock').prop('outerHTML')
                        ).attr('style','opacity:0').prop('outerHTML')
     var vRoleName = $('<div style="' + $('#username-reference').parent().attr('style') + '">' +
-                      vUserIcon + 'Role: <span id="user-role-name" style="' +
-                      $('#username-reference').attr('style') +
+                      vUserIcon + 'Role: <span class="mod-uitweak-user-role-name" ' +
+                      'id="user-role-name" style="' + $('#username-reference').attr('style') +
                       '"><?php echo $roleName; ?></span></div>')
     vRoleName.css('margin-top','-5px')
     if ( $('#impersonate-user-select').length == 0 || $('#impersonate-user-select').val() == '' )

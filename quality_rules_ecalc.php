@@ -108,7 +108,7 @@ require_once APP_PATH_DOCROOT . 'ProjectGeneral/header.php';
    </a>
   </li>
   <li class="active">
-   <a href="<?php echo $module->escapeHTML( $_SERVER['REQUEST_URI'] ); ?>"
+   <a href="<?php echo $module->escape( $_SERVER['REQUEST_URI'] ); ?>"
       style="font-size:13px;color:#393733;padding:6px 9px 5px 10px;"><i class="fas fa-wand-sparkles"></i>
      <?php echo $GLOBALS['lang']['dataqueries_149']; ?>
    </a>
@@ -126,8 +126,8 @@ require_once APP_PATH_DOCROOT . 'ProjectGeneral/header.php';
 foreach ( $listArms as $armID => $armName )
 {
 ?>
-    <option value="<?php echo $module->escapeHTML( $armID ); ?>">
-     <?php echo $module->escapeHTML( $armName ), "\n"; ?>
+    <option value="<?php echo $module->escape( $armID ); ?>">
+     <?php echo $module->escape( $armName ), "\n"; ?>
     </option>
 <?php
 }
@@ -152,8 +152,8 @@ foreach ( $listDAGs as $groupID => $groupName )
 	if ( $isAdmin || $userDAG == '' || $userDAG == $groupID )
 	{
 ?>
-     <option value="<?php echo $module->escapeHTML( $groupID ); ?>">
-      <?php echo $module->escapeHTML( $groupName ), "\n"; ?>
+     <option value="<?php echo $module->escape( $groupID ); ?>">
+      <?php echo $module->escape( $groupName ), "\n"; ?>
      </option>
 <?php
 	}

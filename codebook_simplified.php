@@ -441,15 +441,15 @@ foreach ( $listCodebook as $infoCodebook )
 		echo " <tr>\n";
 		echo '  <td class="colID" rowspan="', $rowspan, '" style="', $tblStyle, '">', "</td>\n";
 		echo '  <td colspan="5" style="', $cellStyle, ( $rowspan > 1 ? ';border-bottom:none' : '' ),
-		     '"><b>', $module->escapeHTML( $infoForm['label'] ), '</b>&nbsp;&nbsp; ',
-		     '<span style="font-size:0.9em"><i>', $module->escapeHTML( $infoCodebook['form_name'] ),
+		     '"><b>', $module->escape( $infoForm['label'] ), '</b>&nbsp;&nbsp; ',
+		     '<span style="font-size:0.9em"><i>', $module->escape( $infoCodebook['form_name'] ),
 		     '</i></span>', ( $infoForm['repeating'] ? ' &#10227;' : '' );
 		if ( $formNameChanged )
 		{
 			echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '"><b>',
-			     $module->escapeHTML( $infoForm['form_oldvals']['label'] ), '</b>&nbsp;&nbsp; ',
+			     $module->escape( $infoForm['form_oldvals']['label'] ), '</b>&nbsp;&nbsp; ',
 			     '<span style="font-size:0.9em"><i>',
-			     $module->escapeHTML( $infoCodebook['form_oldvals']['form_name'] ), '</i></span>',
+			     $module->escape( $infoCodebook['form_oldvals']['form_name'] ), '</i></span>',
 			     ( $infoForm['form_oldvals']['repeating'] ? ' &#10227;' : '' ), '</span>';
 		}
 		echo "</td>\n";
@@ -473,13 +473,13 @@ foreach ( $listCodebook as $infoCodebook )
 			if ( $infoForm['survey'] )
 			{
 				echo '<span style="font-size:0.9em">', $GLOBALS['lang']['design_789'],
-				     '&nbsp; (', $module->escapeHTML( $infoForm['survey_title'] ), ')</span>';
+				     '&nbsp; (', $module->escape( $infoForm['survey_title'] ), ')</span>';
 			}
 			if ( $surveyChanged )
 			{
 				echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '"><span ',
 				     'style="font-size:0.9em">', $GLOBALS['lang']['design_789'], '&nbsp; (',
-				     $module->escapeHTML( $infoForm['form_oldvals']['survey_title'] ),
+				     $module->escape( $infoForm['form_oldvals']['survey_title'] ),
 				     ')</span></span>';
 			}
 			echo "</td>\n";
@@ -519,7 +519,7 @@ foreach ( $listCodebook as $infoCodebook )
 					$formDisplayLogic = '(' . implode( ') or (', $infoFDL ) . ')';
 				}
 				echo '<span style="font-size:0.8em">', $GLOBALS['lang']['design_985'],
-				     ': ', $module->escapeHTML( $formDisplayLogic ), '</span>';
+				     ': ', $module->escape( $formDisplayLogic ), '</span>';
 			}
 			if ( $fdlChanged )
 			{
@@ -547,7 +547,7 @@ foreach ( $listCodebook as $infoCodebook )
 						$formDisplayLogic = '(' . implode( ') or (', $infoFDL ) . ')';
 					}
 					echo '<span style="font-size:0.8em">', $GLOBALS['lang']['design_985'],
-					     ': ', $module->escapeHTML( $formDisplayLogic ), '</span>';
+					     ': ', $module->escape( $formDisplayLogic ), '</span>';
 				}
 				echo '</span>';
 			}
@@ -876,7 +876,7 @@ foreach ( $listCodebook as $infoCodebook )
 	}
 	echo "</td>\n";
 	echo '  <td style="', $tblStyle, ';border-bottom-style:dashed">',
-	     $module->escapeHTML( $infoCodebook['field_name'] ), "</td>\n";
+	     $module->escape( $infoCodebook['field_name'] ), "</td>\n";
 	// - Output the field label.
 	$cellStyle = $tblStyle . ';border-bottom-style:dashed';
 	if ( $fcLabel )
@@ -898,12 +898,12 @@ foreach ( $listCodebook as $infoCodebook )
 		$cellStyle .= ';background:' . REDCapUITweaker::BGC_CHG;
 	}
 	echo '  <td style="', $cellStyle, '" colspan="2">',
-	     $module->escapeHTML( $infoCodebook['element_type'] . $fieldValidation );
+	     $module->escape( $infoCodebook['element_type'] . $fieldValidation );
 	if ( $fcType )
 	{
 		echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
-		     $module->escapeHTML( $infoCodebook['field_oldvals']['element_type'] .
-		                          $oldFieldValidation ), '</span>';
+		     $module->escape( $infoCodebook['field_oldvals']['element_type'] .
+		                      $oldFieldValidation ), '</span>';
 	}
 	echo "</td>\n";
 	// - Output the field annotation.
@@ -913,12 +913,12 @@ foreach ( $listCodebook as $infoCodebook )
 		$cellStyle .= ';background:' . REDCapUITweaker::BGC_CHG;
 	}
 	echo '  <td rowspan="', $rowspan, '" style="', $cellStyle, '">',
-	     str_replace( "\n", $svbr, $module->escapeHTML( $infoCodebook['misc'] ) );
+	     str_replace( "\n", $svbr, $module->escape( $infoCodebook['misc'] ) );
 	if ( $fcAnnotation )
 	{
 		echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
 		     str_replace( "\n", $svbr,
-		                 $module->escapeHTML( $infoCodebook['field_oldvals']['misc'] ) ), '</span>';
+		                  $module->escape( $infoCodebook['field_oldvals']['misc'] ) ), '</span>';
 	}
 	echo "</td>\n";
 	// - Output the change marker.
@@ -936,13 +936,13 @@ foreach ( $listCodebook as $infoCodebook )
 	{
 		echo $GLOBALS['lang']['design_485'], $svbr,
 		     str_replace( [ "\r\n", "\n" ], $svbr,
-		                  $module->escapeHTML( $infoCodebook['branching_logic'] ) );
+		                  $module->escape( $infoCodebook['branching_logic'] ) );
 	}
 	if ( $fcLogic )
 	{
 		echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
 		     str_replace( [ "\r\n", "\n" ], $svbr,
-		                 $module->escapeHTML( $infoCodebook['field_oldvals']['branching_logic'] ) ),
+		                 $module->escape( $infoCodebook['field_oldvals']['branching_logic'] ) ),
 		     '</span>';
 	}
 	echo "</td>\n";
@@ -954,13 +954,13 @@ foreach ( $listCodebook as $infoCodebook )
 	}
 	$fieldNoteCell = '  <td' . ( $rowspan > 3 ? ' rowspan="2"' : '' ) . ' style="' . $cellStyle .
 	                 '">' . str_replace( "\n", $svbr,
-	                                     $module->escapeHTML( str_replace( '<br>', "\n",
+	                                     $module->escape( str_replace( '<br>', "\n",
 	                                                           $infoCodebook['element_note'] ) ) );
 	if ( $fcNote )
 	{
 		$fieldNoteCell .= $svbr . '<span style="' . REDCapUITweaker::STL_OLD . '">' .
 		                  str_replace( "\n", $svbr,
-	                                   $module->escapeHTML( str_replace( '<br>', "\n",
+	                                   $module->escape( str_replace( '<br>', "\n",
 	                                          $infoCodebook['field_oldvals']['element_note'] ) ) ) .
 	                      '</span>';
 	}
@@ -1001,20 +1001,20 @@ foreach ( $listCodebook as $infoCodebook )
 		}
 		if ( $infoTemp['custom_alignment'] != '' )
 		{
-			echo $svbr, $module->escapeHTML( $GLOBALS['lang']['design_490'] . ' ' .
-			                                 $infoTemp['custom_alignment'] );
+			echo $svbr, $module->escape( $GLOBALS['lang']['design_490'] . ' ' .
+			                             $infoTemp['custom_alignment'] );
 		}
 		if ( $infoTemp['question_num'] != '' )
 		{
 			echo $svbr, $GLOBALS['lang']['survey_437'], ' ',
 			     strtolower( $GLOBALS['lang']['design_491'] ),
-			     $module->escapeHTML( $infoTemp['question_num'] );
+			     $module->escape( $infoTemp['question_num'] );
 		}
 		if ( $infoTemp['stop_actions'] != '' )
 		{
 			echo $svbr,  $GLOBALS['lang']['survey_437'], ' ',
 			     strtolower( $GLOBALS['lang']['database_mods_108'] ), ': ',
-			     $module->escapeHTML( $infoTemp['stop_actions'] );
+			     $module->escape( $infoTemp['stop_actions'] );
 		}
 		if ( $oldVals )
 		{
@@ -1061,7 +1061,7 @@ foreach ( $listCodebook as $infoCodebook )
 				}
 			}
 			echo '  <td style="', $cellStyle, ';border-right-style:dashed">&#8203;',
-			     $module->escapeHTML( str_replace( ',', '', $infoCodebook['element_enum'][$i][0] ) ),
+			     $module->escape( str_replace( ',', '', $infoCodebook['element_enum'][$i][0] ) ),
 			     "</td>\n";
 			if ( isset( $infoCodebook['element_enum'][$i][2] ) &&
 			     $infoCodebook['element_enum'][$i][2] == 'chg' )
@@ -1069,7 +1069,7 @@ foreach ( $listCodebook as $infoCodebook )
 				$cellStyle .= ';background:' . REDCapUITweaker::BGC_CHG;
 			}
 			echo '  <td style="', $cellStyle, ';border-left-style:dashed">&#8203;',
-			     $module->escapeHTML( $infoCodebook['element_enum'][$i][1] ), "</td>\n";
+			     $module->escape( $infoCodebook['element_enum'][$i][1] ), "</td>\n";
 		}
 		// Output calculations/SQL.
 		else
@@ -1086,14 +1086,14 @@ foreach ( $listCodebook as $infoCodebook )
 			echo '  <td colspan="2" style="', $cellStyle, '">',
 			     str_replace( [ "\r\n", "\n" ],
 			                  ( $infoCodebook['element_type'] == 'sql' ? ' ' : $svbr ),
-			                  $module->escapeHTML( $infoCodebook['element_enum'] ) );
+			                  $module->escape( $infoCodebook['element_enum'] ) );
 			if ( $fcChoiceCalc )
 			{
 				echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
 				     str_replace(
 				         [ "\r\n", "\n" ],
 				         ( $infoCodebook['field_oldvals']['element_type'] == 'sql' ? ' ' : $svbr ),
-				         $module->escapeHTML( $infoCodebook['field_oldvals']['element_enum'] ) ),
+				         $module->escape( $infoCodebook['field_oldvals']['element_enum'] ) ),
 				     '</span>';
 			}
 			echo "</td>\n";

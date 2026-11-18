@@ -482,15 +482,15 @@ foreach ( $listReports as $infoReport )
 		}
 		else
 		{
-			echo $module->escapeHTML( $key == 'description' ? strip_tags( $infoReport[ $key ] )
-			                                                : $infoReport[ $key ] );
+			echo $module->escape( $key == 'description' ? strip_tags( $infoReport[ $key ] )
+			                                            : $infoReport[ $key ] );
 			if ( isset( $infoReport['report_oldvals'] ) &&
 			     $infoReport[ $compareKey ] != $infoReport['report_oldvals'][ $compareKey ] )
 			{
 				echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
-				     $module->escapeHTML( $key == 'description'
-				                          ? strip_tags( $infoReport['report_oldvals'][ $key ] )
-				                          : $infoReport['report_oldvals'][ $key ] ),
+				     $module->escape( $key == 'description'
+				                      ? strip_tags( $infoReport['report_oldvals'][ $key ] )
+				                      : $infoReport['report_oldvals'][ $key ] ),
 				     '</span>';
 			}
 		}
@@ -512,17 +512,17 @@ foreach ( $listReports as $infoReport )
 	}
 	echo '  <td style="', $tblStyle,
 	     ( $tblIdentical ? '' : ';background:' . REDCapUITweaker::BGC_CHG ), '">',
-	     '<b>', $module->escapeHTML( $GLOBALS['lang']['report_builder_153'] ), '</b>', $svbr,
-	     $module->escapeHTML( $infoReport['user_access'] ), $svbr, '<b>',
-	     $module->escapeHTML( $GLOBALS['lang']['report_builder_152'] ), '</b>', $svbr,
-	     $module->escapeHTML( $infoReport['user_edit_access'] );
+	     '<b>', $module->escape( $GLOBALS['lang']['report_builder_153'] ), '</b>', $svbr,
+	     $module->escape( $infoReport['user_access'] ), $svbr, '<b>',
+	     $module->escape( $GLOBALS['lang']['report_builder_152'] ), '</b>', $svbr,
+	     $module->escape( $infoReport['user_edit_access'] );
 	if ( ! $tblIdentical )
 	{
 		echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
-		     '<b>', $module->escapeHTML( $GLOBALS['lang']['report_builder_153'] ), '</b>', $svbr,
-		     $module->escapeHTML( $infoReport['report_oldvals']['user_access'] ), $svbr, '<b>',
-		     $module->escapeHTML( $GLOBALS['lang']['report_builder_152'] ), '</b>', $svbr,
-		     $module->escapeHTML( $infoReport['report_oldvals']['user_edit_access'] ), '</span>';
+		     '<b>', $module->escape( $GLOBALS['lang']['report_builder_153'] ), '</b>', $svbr,
+		     $module->escape( $infoReport['report_oldvals']['user_access'] ), $svbr, '<b>',
+		     $module->escape( $GLOBALS['lang']['report_builder_152'] ), '</b>', $svbr,
+		     $module->escape( $infoReport['report_oldvals']['user_edit_access'] ), '</span>';
 	}
 	echo "</td>\n";
 
@@ -553,35 +553,35 @@ foreach ( $listReports as $infoReport )
 			echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">';
 		}
 		$infoTemp = $oldVals ? $infoReport['report_oldvals'] : $infoReport;
-		echo '<b>', $module->escapeHTML( $GLOBALS['lang']['home_32'] ), ':</b>', $svbr,
-		     $module->escapeHTML( $infoTemp['fields'] );
+		echo '<b>', $module->escape( $GLOBALS['lang']['home_32'] ), ':</b>', $svbr,
+		     $module->escape( $infoTemp['fields'] );
 		if ( $infoTemp['simple_logic'] != '' || $infoTemp['advanced_logic'] != '' )
 		{
-			echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['asi_012'] ), ':</b>', $svbr;
+			echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['asi_012'] ), ':</b>', $svbr;
 			if ( $infoTemp['advanced_logic'] != '' )
 			{
-				echo $module->escapeHTML( $infoTemp['advanced_logic'] );
+				echo $module->escape( $infoTemp['advanced_logic'] );
 			}
 			else
 			{
-				echo $module->escapeHTML( $infoTemp['simple_logic'] );
+				echo $module->escape( $infoTemp['simple_logic'] );
 			}
 		}
 		if ( $infoTemp['orderby_field1'] != '' )
 		{
 			echo $svbr, '<b>',
-			     $module->escapeHTML( $GLOBALS['lang']['report_builder_20'] ), ':</b>',
-			     $svbr, $module->escapeHTML( $infoTemp['orderby_field1'] ), ' ',
-			     $module->escapeHTML( $infoTemp['orderby_sort1'] );
+			     $module->escape( $GLOBALS['lang']['report_builder_20'] ), ':</b>',
+			     $svbr, $module->escape( $infoTemp['orderby_field1'] ), ' ',
+			     $module->escape( $infoTemp['orderby_sort1'] );
 			if ( $infoTemp['orderby_field2'] != '' )
 			{
-				echo ', ', $module->escapeHTML( $infoTemp['orderby_field2'] ), ' ',
-				     $module->escapeHTML( $infoTemp['orderby_sort2'] );
+				echo ', ', $module->escape( $infoTemp['orderby_field2'] ), ' ',
+				     $module->escape( $infoTemp['orderby_sort2'] );
 			}
 			if ( $infoTemp['orderby_field3'] != '' )
 			{
-				echo ', ', $module->escapeHTML( $infoTemp['orderby_field3'] ), ' ',
-				     $module->escapeHTML( $infoTemp['orderby_sort3'] );
+				echo ', ', $module->escape( $infoTemp['orderby_field3'] ), ' ',
+				     $module->escape( $infoTemp['orderby_sort3'] );
 			}
 		}
 		if ( $oldVals )
@@ -621,12 +621,12 @@ foreach ( $listCustomReports as $infoReport )
 		     ( $infoReport['report_new'] || $infoReport['report_deleted'] ||
 		       $infoReport[ $key ] == $infoReport['report_oldvals'][ $key ]
 		       ? '' : ';background:' . REDCapUITweaker::BGC_CHG ), '">',
-		     $module->escapeHTML( $infoReport[ $key ] );
+		     $module->escape( $infoReport[ $key ] );
 		if ( isset( $infoReport['report_oldvals'] ) &&
 		     $infoReport[ $key ] != $infoReport['report_oldvals'][ $key ] )
 		{
 			echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
-			     $module->escapeHTML( $infoReport['report_oldvals'][ $key ] ), '</span>';
+			     $module->escape( $infoReport['report_oldvals'][ $key ] ), '</span>';
 		}
 		echo "</td>\n";
 	}
