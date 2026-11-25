@@ -1806,6 +1806,10 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		{
 			$output .= 'fas fa-file"></i><i class="fas fa-check';
 		}
+		elseif ( $icon == 'pmc' ) // partial MyCap
+		{
+			$output .= 'fas fa-file-half-dashed';
+		}
 		else
 		{
 			$output .= 'far fa-copy mixed';
@@ -1900,14 +1904,15 @@ $(function()
 <script type="text/javascript">
  $('head').append('<style type="text/css">' +
                   '.uit-rsi * {color:unset !important;text-indent:unset !important} ' +
-                  '.uit-rsi .fa-file, .uit-rsi .fa-copy {font-size:16px;margin:1px 0 0 -3px} ' +
-                  '.uit-rsi .fa-file {transform:scale(1.15)} ' +
+                  '.uit-rsi .fa-file, .uit-rsi .fa-copy, .uit-rsi .fa-file-half-dashed ' +
+                     '{font-size:16px;margin:1px 0 0 -3px} ' +
+                  '.uit-rsi .fa-file, .uit-rsi .fa-file-half-dashed {transform:scale(1.15)} ' +
                   '.uit-rsi .fa-copy {transform:scale(1.15) translateX(-0.5px)} ' +
-                  '.uit-rsi:has(.fa-file) :not(.fa-file) ' +
-                     '{font-size:7px;margin:0 6px 0 -14px;transform:translateY(-1px)} ' +
-                  '.uit-rsi:has(.fa-file) .fa-minus {transform:translateY(-2px)} ' +
-                  '.uit-rsi:has(.fa-copy) :not(.fa-copy) ' +
-                     '{font-size:6px;margin:0 4px 0 -12px;transform:translateY(-6px)} ' +
+                  '.uit-rsi:has(.fa-file) :not(.fa-file) {font-size:10px;margin:0 4px 0 -16px;' +
+                     'transform:translateY(-1px);color:#000 !important} ' +
+                  '.uit-rsi:has(.fa-copy) :not(.fa-copy) {font-size:6px;margin:0 4px 0 -12px;' +
+                     'transform:translateY(-6px);color:#000 !important} ' +
+                  '.uit-rsi:has(.fa-file,.fa-copy) .fa-minus {color:unset !important} ' +
                   '.uit-rsi:has(.fa-copy) .fa-minus {font-size:5.5px} ' +
                   '.uit-rsi:has(.blank) {color:#665} ' +
                   '.uit-rsi:has(.mixed) {color:#009} ' +
@@ -1916,6 +1921,7 @@ $(function()
                   '.uit-rsi:has(.fa-check) {color:#060} ' +
                   '.uit-rsi:has(.fas.fa-file):has(.fa-check) {color:#060} ' +
                   '.uit-rsi:has(.fas.fa-file) .fa-check {color:#fff !important} ' +
+                  '.uit-rsi:has(.fas.fa-file-half-dashed) {color:#707 !important} ' +
                   '</style>')
 </script>
 <?php
@@ -4407,6 +4413,7 @@ $(function()
 {
   var vFuncNewIcons = function()
   {
+    var vReposition = $('.uit-rsi[style*="position"]').length == 0
     var vIcons = $('img[src$="circle_gray.png"], img[src$="circle_gray_stack.png"]')
     vIcons.after('<?php $this->outputStatusIcon('-'); ?>')
     vIcons.remove()
@@ -4422,14 +4429,20 @@ $(function()
     vIcons = $('img[src$="circle_red_stack.png"]')
     vIcons.after('<?php $this->outputStatusIcon('0+'); ?>')
     vIcons.remove()
-    $('#rsd_legend .uit-rsi:has(.fa-copy), #status-icon-legend .uit-rsi:has(.fa-copy)')
-      .css('position','relative').css('left','-8px')
+    if ( vReposition )
+    {
+      $('#rsd_legend .uit-rsi:has(.fa-copy), #status-icon-legend .uit-rsi:has(.fa-copy)')
+        .css('position','relative').css('left','-8px')
+    }
     vIcons = $('img[src$="circle_yellow_stack.png"]')
     vIcons.after('<?php $this->outputStatusIcon('1+'); ?>')
     vIcons.remove()
-    $('#rsd_legend .uit-rsi:not([style]):has(.fa-copy), ' +
-      '#status-icon-legend .uit-rsi:not([style]):has(.fa-copy)')
-      .css('position','relative').css('left','-4px')
+    if ( vReposition )
+    {
+      $('#rsd_legend .uit-rsi:not([style]):has(.fa-copy), ' +
+        '#status-icon-legend .uit-rsi:not([style]):has(.fa-copy)')
+        .css('position','relative').css('left','-4px')
+    }
     vIcons = $('img[src$="circle_green_stack.png"]')
     vIcons.after('<?php $this->outputStatusIcon('2+'); ?>')
     vIcons.remove()
@@ -4441,6 +4454,9 @@ $(function()
     vIcons.remove()
     vIcons = $('img[src$="circle_green_tick.png"]')
     vIcons.after('<?php $this->outputStatusIcon('S2'); ?>')
+    vIcons.remove()
+    vIcons = $('img[src$="circle_purple.png"]')
+    vIcons.after('<?php $this->outputStatusIcon('pmc'); ?>')
     vIcons.remove()
     $('.rc-instance-selector-status-icon[data-rc-status="0"]')
       .removeClass('rc-instance-selector-status-icon')
@@ -4464,15 +4480,15 @@ $(function()
     }
   }
   $(function(){
-    $('img[src$="circle_red_stack.png"], img[src$="circle_yellow_stack.png"], ' +
-      'img[src$="circle_blue_stack.png"]').on('click',
-      function(){setTimeout(vFuncNewIcons,500);setTimeout(vFuncNewIcons,1000)})
     var vShowInstSel = showFormInstanceSelector
     showFormInstanceSelector = function ( ...vInstSelArgs )
     {
       vShowInstSel( ...vInstSelArgs )
       vFuncNewIcons()
-      setTimeout( function() {vFuncNewIcons()}, 300 )
+      for ( var i = 100; i <= 1000; i += 100 )
+      {
+        setTimeout( function() {vFuncNewIcons()}, i )
+      }
     }
   })
   $(vFuncNewIcons)

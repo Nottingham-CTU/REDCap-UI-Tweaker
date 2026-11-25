@@ -546,11 +546,6 @@
 			"type" : "checkbox"
 		},
 		{
-			"key" : "alt-rsd",
-			"name" : "Alternate Record Status Dashboard",
-			"type" : "checkbox"
-		},
-		{
 			"key" : "report-namespace",
 			"name" : "Report namespace",
 			"type" : "sub_settings",
@@ -568,6 +563,11 @@
 			],
 			"branchingLogic" : { "field" : "report-namespaces", "value" : true },
 			"repeatable" : true
+		},
+		{
+			"key" : "alt-rsd",
+			"name" : "Alternate Record Status Dashboard",
+			"type" : "checkbox"
 		},
 		{
 			"key" : "hide-project-dashboards",

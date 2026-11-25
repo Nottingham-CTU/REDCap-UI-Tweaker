@@ -261,6 +261,13 @@ if ( isset( $_POST['recordrow'] ) )
 				                                $infoColumn['data'] . '_complete',
 				                                $infoColumn['event'],
 				                                $recordID ] )->fetch_assoc()['val'];
+				$formStatusText = '';
+				$formStatusText = ( strpos( $formStatus, '0' ) === false
+				                    ? $formStatusText : '&#10;' . $GLOBALS['lang']['global_92'] );
+				$formStatusText = ( strpos( $formStatus, '1' ) === false
+				                    ? $formStatusText : '&#10;' . $GLOBALS['lang']['global_93'] );
+				$formStatusText = ( strpos( $formStatus, '2' ) === false
+				                    ? $formStatusText : '&#10;' . $GLOBALS['lang']['survey_28'] );
 				$formHasQuery = $module->query( 'SELECT 1 FROM redcap_data_quality_status WHERE ' .
 				                                'project_id = ? AND record = ? AND event_id = ? ' .
 				                                'AND field_name IN( SELECT field_name FROM ' .
@@ -285,7 +292,7 @@ if ( isset( $_POST['recordrow'] ) )
 				     '" style="grid-row-end:span 2" title="', $module->escape( $recordID ), '&#10;',
 				     ( \REDCap::isLongitudinal() ?
 				       ( $module->escape( $infoColumn['header'] ) . '&#10;' ) : '' ),
-				     $module->escape( $listFormLabels[ $infoColumn['data'] ] ),
+				     $module->escape( $listFormLabels[ $infoColumn['data'] ] ), $formStatusText,
 				     '">', $module->outputStatusIcon( $formStatus, true ), '</a>';
 				echo '<span>';
 				if ( $formHasQuery )
@@ -391,8 +398,31 @@ $infoDashboard = $listDashboards[ $selectedDashboard ];
 </div>
 <div style="margin-right:10px">
 <?php
-echo $selectedDashboard == 0 ? $GLOBALS['lang']['data_entry_176']
-        : \Piping::replaceVariablesInLabel( trim( \filter_tags( $infoDashboard['description'] ) ) );
+$dashboardDescription = $GLOBALS['lang']['data_entry_176'];
+if ( $selectedDashboard != 0 )
+{
+	$infoDashboard['description'] = htmlspecialchars( $infoDashboard['description'], ENT_QUOTES );
+	while ( $infoDashboard['description'] != $dashboardDescription )
+	{
+		$dashboardDescription = $infoDashboard['description'];
+		$infoDashboard['description'] =
+			preg_replace_callback( '/&lt;((?<t1>a) href=&quot;((?(?=&quot;)|.)*)&quot;( target=' .
+                              '&quot;_blank&quot;)?|(?<t2>b|i|u|sub|sup))&gt;(.*?)&lt;\/' .
+                              '((?P=t1)|(?P=t2))&gt;/',
+                              function( $m )
+                              {
+                                return '<' . $m[2] . $m[5] .
+                                       ( $m[2] == '' ? '' : ( ' href="' . $m[3] . '"' .
+                                         ( $m[4] == '' ? '' : ' target="_blank"' ) ) ) .
+                                       '>' . $m[6] . '</' . $m[7] . '>';
+                              },
+                              $infoDashboard['description'] );
+	}
+	$dashboardDescription =
+		\Piping::replaceVariablesInLabel( trim( nl2br( $dashboardDescription ) ),
+		                                  decodeLabel: false );
+}
+echo $dashboardDescription;
 ?>
 </div>
 <div style="clear:both"></div>
