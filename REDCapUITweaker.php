@@ -647,11 +647,16 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 
 
 		// All pages, if the force DAG confirmation option is enabled.
+		// Note: If 'Required DAG Selection' module is enabled on the project, this will take
+		// priority and REDCap UI Tweaker will not provide a DAG confirmation option.
 		if ( $this->getSystemSetting( 'dag-confirm' ) &&
 		     ( ! isset( $_SESSION['module_uitweak_dag_confirm'] ) ||
 		       $_SESSION['module_uitweak_dag_confirm'] != $project_id ) )
 		{
-			$this->provideDAGConfirm();
+			if ( ! $this->isModuleEnabled( 'required_dag_selection', $project_id ) )
+			{
+				$this->provideDAGConfirm();
+			}
 			$_SESSION['module_uitweak_dag_confirm'] = $project_id;
 		}
 
