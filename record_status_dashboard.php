@@ -492,14 +492,14 @@ foreach ( $listColumns as $infoColumn )
 <script type="text/javascript">
  $('head').append('<style type="text/css">#ptdashboard{border-top:solid 1px #ccc;border-left:' +
                   'solid 1px #ccc;border-collapse:separate;border-spacing:0} #ptdashboard thead ' +
-                  'th:first-child{z-index:2} #ptdashboard thead th{position:sticky !important;' +
-                  'top:var(--page-top,0px);background-color:#ffffe0} #ptdashboard th:first-child,' +
-                  ' #ptdashboard td:first-child{position:sticky;left:0px} #ptdashboard th, ' +
-                  '#ptdashboard td{border-right:solid 1px #ccc;border-bottom:solid 1px #ccc;' +
-                  'padding:4px} #ptdashboard tbody tr:hover td{background-color:#e6f0ff ' +
-                  '!important} #ptdashboard tbody td > span {display:grid;grid-template-rows:' +
-                  '1fr 1fr;grid-auto-flow:column} #ptdashboard tbody td > span > span ' +
-                  '{font-size:8px;width:12px;margin:-1px 0 0 -3px}</style>')
+                  'th:first-child{z-index:99} #ptdashboard thead th{position:sticky !important;' +
+                  'top:var(--page-top,0px);background-color:#ffffe0;z-index:98} #ptdashboard ' +
+                  'th:first-child, #ptdashboard td:first-child{position:sticky;left:0px;' +
+                  'z-index:97} #ptdashboard th, #ptdashboard td{border-right:solid 1px #ccc;' +
+                  'border-bottom:solid 1px #ccc;padding:4px} #ptdashboard tbody tr:hover ' +
+                  'td{background-color:#e6f0ff !important} #ptdashboard tbody td > span ' +
+                  '{display:grid;grid-template-rows:1fr 1fr;grid-auto-flow:column} #ptdashboard ' +
+                  'tbody td > span > span {font-size:8px;width:12px;margin:-1px 0 0 -3px}</style>')
  $(function ()
  {
    var vListRecords = JSON.parse(<?php echo $jsonRecords; ?>)
