@@ -1781,35 +1781,35 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 		elseif ( $icon == '0' )
 		{
-			$output .= 'far fa-file"></i><i class="fas fa-minus';
+			$output .= 'fas fa-file incom';
 		}
 		elseif ( $icon == '1' )
 		{
-			$output .= 'far fa-file"></i><i class="fas fa-question';
+			$output .= 'fas fa-file"></i><i class="fas fa-question';
 		}
 		elseif ( $icon == '2' )
 		{
-			$output .= 'far fa-file"></i><i class="fas fa-check';
+			$output .= 'fas fa-file"></i><i class="fas fa-check';
 		}
 		elseif ( $icon == '0+' )
 		{
-			$output .= 'far fa-copy"></i><i class="fas fa-minus';
+			$output .= 'fas fa-copy incom';
 		}
 		elseif ( $icon == '1+' )
 		{
-			$output .= 'far fa-copy"></i><i class="fas fa-question';
+			$output .= 'fas fa-copy"></i><i class="fas fa-question';
 		}
 		elseif ( $icon == '2+' )
 		{
-			$output .= 'far fa-copy"></i><i class="fas fa-check';
+			$output .= 'fas fa-copy"></i><i class="fas fa-check';
 		}
 		elseif ( $icon == 'S0' )
 		{
-			$output .= 'fas fa-file';
+			$output .= 'far fa-id-badge';
 		}
 		elseif ( $icon == 'S2' )
 		{
-			$output .= 'fas fa-file"></i><i class="fas fa-check';
+			$output .= 'fas fa-image-portrait';
 		}
 		elseif ( $icon == 'pmc' ) // partial MyCap
 		{
@@ -1907,25 +1907,23 @@ $(function()
 
 ?>
 <script type="text/javascript">
- $('head').append('<style type="text/css">' +
+ $('head').append('<style type="text/css">.uit-rsi {white-space:nowrap} ' +
                   '.uit-rsi * {color:unset !important;text-indent:unset !important} ' +
                   '.uit-rsi .fa-file, .uit-rsi .fa-copy, .uit-rsi .fa-file-half-dashed ' +
-                     '{font-size:16px;margin:1px 0 0 -3px} ' +
+                     '{font-size:16px;margin:1px -1px 0 -2px} ' +
                   '.uit-rsi .fa-file, .uit-rsi .fa-file-half-dashed {transform:scale(1.15)} ' +
                   '.uit-rsi .fa-copy {transform:scale(1.15) translateX(-0.5px)} ' +
-                  '.uit-rsi:has(.fa-file) :not(.fa-file) {font-size:10px;margin:0 4px 0 -16px;' +
-                     'transform:translateY(-1px);color:#000 !important} ' +
-                  '.uit-rsi:has(.fa-copy) :not(.fa-copy) {font-size:6px;margin:0 4px 0 -12px;' +
-                     'transform:translateY(-6px);color:#000 !important} ' +
-                  '.uit-rsi:has(.fa-file,.fa-copy) .fa-minus {color:unset !important} ' +
-                  '.uit-rsi:has(.fa-copy) .fa-minus {font-size:5.5px} ' +
+                  '.uit-rsi:has(.fa-file) :not(.fa-file) {font-size:10px;margin:0 3px 0 -15px;' +
+                     'transform:translateY(-1px);color:#fff !important} ' +
+                  '.uit-rsi:has(.fa-copy) :not(.fa-copy) {font-size:6px;margin:0 3px 0 -11px;' +
+                     'transform:translateY(-6px);color:#fff !important} ' +
+                  '.uit-rsi .fa-image-portrait, .uit-rsi .fa-id-badge {transform:scale(1.42)} ' +
                   '.uit-rsi:has(.blank) {color:#665} ' +
-                  '.uit-rsi:has(.mixed) {color:#009} ' +
-                  '.uit-rsi:has(.fa-minus) {color:#900} ' +
-                  '.uit-rsi:has(.fa-question), .uit-rsi:has(.fas.fa-file) {color:#860} ' +
-                  '.uit-rsi:has(.fa-check) {color:#060} ' +
-                  '.uit-rsi:has(.fas.fa-file):has(.fa-check) {color:#060} ' +
-                  '.uit-rsi:has(.fas.fa-file) .fa-check {color:#fff !important} ' +
+                  '.uit-rsi:has(.mixed) {color:#007} ' +
+                  '.uit-rsi:has(.incom) {color:#900} ' +
+                  '.uit-rsi:has(.fa-question), .uit-rsi:has(.fa-id-badge) {color:#860} ' +
+                  '.uit-rsi:has(.fa-check), .uit-rsi:has(.fa-image-portrait) {color:#060} ' +
+                  '.uit-rsi:has(.far.fa-file) .fa-check {color:#000 !important} ' +
                   '.uit-rsi:has(.fas.fa-file-half-dashed) {color:#707 !important} ' +
                   '</style>')
 </script>
