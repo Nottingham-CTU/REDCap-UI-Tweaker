@@ -129,11 +129,49 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// If a report with no fields defined has previously temporarily been set to include all
+		// project fields, reset it here (this should run even if no longer on a project page).
+		if ( isset( $_SESSION['module_uitweak_remove_report_fields'] ) )
+		{
+			$this->query( 'DELETE FROM redcap_reports_fields WHERE report_id = ?',
+			              [ $_SESSION['module_uitweak_remove_report_fields'] ] );
+			unset( $_SESSION['module_uitweak_remove_report_fields'] );
+			if ( isset( $_SESSION['module_uitweak_remove_report_fields2'] ) )
+			{
+				$_SESSION['module_uitweak_remove_report_fields'] =
+					$_SESSION['module_uitweak_remove_report_fields2'];
+				unset( $_SESSION['module_uitweak_remove_report_fields2'] );
+			}
+		}
+
+
 		// Exit the function here if a system-level page.
 
 		if ( $project_id === null )
 		{
 			return;
+		}
+
+
+		// If viewing/exporting a report with no fields defined, temporarily set the report to
+		// include all project fields.
+		if ( $this->getSystemSetting( 'empty-reports-all-fields' ) &&
+		     ( ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 31 ) ==
+		         'DataExport/data_export_ajax.php' && isset( $_POST['report_id'] ) ) ||
+		       ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) ==
+		         'DataExport/report_ajax.php' && isset( $_POST['report_id'] ) ) ) &&
+		     $this->query( 'SELECT 1 FROM redcap_reports WHERE report_id = ?',
+		                   [ $_POST['report_id'] ] )->fetch_assoc() &&
+		     ! $this->query( "SELECT 1 FROM redcap_reports_fields WHERE report_id = ? " .
+		                     "AND field_name <> '' LIMIT 1",
+		                     [ $_POST['report_id'] ] )->fetch_assoc() )
+		{
+			$_SESSION['module_uitweak_remove_report_fields'] = $_POST['report_id'];
+			$_SESSION['module_uitweak_remove_report_fields2'] = $_POST['report_id'];
+			$this->query( 'INSERT INTO redcap_reports_fields (report_id, field_name, field_order)' .
+			              ' SELECT ?, field_name, field_order FROM redcap_metadata ' .
+			              'WHERE project_id = ? AND element_type <> ? ORDER BY field_order',
+			              [ $_POST['report_id'], $project_id, 'descriptive' ] );
 		}
 
 
@@ -394,40 +432,6 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			{
 				$GLOBALS['user_rights']['reports'] = 1;
 			}
-		}
-
-
-		// If viewing/exporting a report with no fields defined, temporarily set the report to
-		// include all project fields.
-		if ( isset( $_SESSION['module_uitweak_remove_report_fields'] ) )
-		{
-			$this->query( 'DELETE FROM redcap_reports_fields WHERE report_id = ?',
-			              [ $_SESSION['module_uitweak_remove_report_fields'] ] );
-			unset( $_SESSION['module_uitweak_remove_report_fields'] );
-			if ( isset( $_SESSION['module_uitweak_remove_report_fields2'] ) )
-			{
-				$_SESSION['module_uitweak_remove_report_fields'] =
-					$_SESSION['module_uitweak_remove_report_fields2'];
-				unset( $_SESSION['module_uitweak_remove_report_fields2'] );
-			}
-		}
-		if ( $this->getSystemSetting( 'empty-reports-all-fields' ) &&
-		     ( ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 31 ) ==
-		         'DataExport/data_export_ajax.php' && isset( $_POST['report_id'] ) ) ||
-		       ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) ==
-		         'DataExport/report_ajax.php' && isset( $_POST['report_id'] ) ) ) &&
-		     $this->query( 'SELECT 1 FROM redcap_reports WHERE report_id = ?',
-		                   [ $_POST['report_id'] ] )->fetch_assoc() &&
-		     ! $this->query( "SELECT 1 FROM redcap_reports_fields WHERE report_id = ? " .
-		                     "AND field_name <> '' LIMIT 1",
-		                     [ $_POST['report_id'] ] )->fetch_assoc() )
-		{
-			$_SESSION['module_uitweak_remove_report_fields'] = $_POST['report_id'];
-			$_SESSION['module_uitweak_remove_report_fields2'] = $_POST['report_id'];
-			$this->query( 'INSERT INTO redcap_reports_fields (report_id, field_name, field_order)' .
-			              ' SELECT ?, field_name, field_order FROM redcap_metadata ' .
-			              'WHERE project_id = ? AND element_type <> ? ORDER BY field_order',
-			              [ $_POST['report_id'], $project_id, 'descriptive' ] );
 		}
 
 
