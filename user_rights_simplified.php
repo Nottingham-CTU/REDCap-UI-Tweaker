@@ -386,7 +386,7 @@ foreach ( array_merge( [
 				     ( $infoRole['role_new'] ? REDCapUITweaker::BGC_HDR_NEW :
 				       ( $infoRole['role_deleted'] ? REDCapUITweaker::BGC_HDR_DEL . ';' .
 				         REDCapUITweaker::STL_DEL : REDCapUITweaker::BGC_HDR ) ),
-				     '">', $module->escapeHTML( $infoRole['role_name'] ), "</th>\n";
+				     '">', $module->escape( $infoRole['role_name'] ), "</th>\n";
 			}
 			echo " </tr>\n";
 		}
@@ -519,7 +519,7 @@ foreach ( $listRoles as $infoRole )
 	     ( $infoRole['role_new'] ? REDCapUITweaker::BGC_HDR_NEW :
 	       ( $infoRole['role_deleted'] ? REDCapUITweaker::BGC_HDR_DEL . ';' .
 	         REDCapUITweaker::STL_DEL : REDCapUITweaker::BGC_HDR ) ),
-	     '">', $module->escapeHTML( $infoRole['role_name'] ), "</th>\n";
+	     '">', $module->escape( $infoRole['role_name'] ), "</th>\n";
 }
 echo " </tr>\n";
 foreach ( $listForms as $formUniqueName => $infoForm )
@@ -615,12 +615,12 @@ foreach ( $listForms as $formUniqueName => $infoForm )
 			$list = [];
 			if ( $dataEntry != '0' )
 			{
-				$list[] = $module->escapeHTML( $lookupDataEntry[ $dataEntry ] );
+				$list[] = $module->escape( $lookupDataEntry[ $dataEntry ] );
 			}
 			if ( $dataExport != '0' )
 			{
-				$list[] = $module->escapeHTML( $GLOBALS['lang']['global_71'] . ' ' .
-				                               $lookupExport[ $dataExport ] );
+				$list[] = $module->escape( $GLOBALS['lang']['global_71'] . ' ' .
+				                           $lookupExport[ $dataExport ] );
 			}
 			echo empty( $list ) ? '' : implode( $svbr, $list );
 			if ( ( $dataEntryOld != '' || $dataExportOld != '' ) &&
@@ -630,12 +630,12 @@ foreach ( $listForms as $formUniqueName => $infoForm )
 				$list = [];
 				if ( $dataEntryOld != '0' )
 				{
-					$list[] = $module->escapeHTML( $lookupDataEntry[ $dataEntryOld ] );
+					$list[] = $module->escape( $lookupDataEntry[ $dataEntryOld ] );
 				}
 				if ( $dataExportOld != '0' )
 				{
-					$list[] = $module->escapeHTML( $GLOBALS['lang']['global_71'] . ' ' .
-					                               $lookupExport[ $dataExportOld ] );
+					$list[] = $module->escape( $GLOBALS['lang']['global_71'] . ' ' .
+					                           $lookupExport[ $dataExportOld ] );
 				}
 				echo empty( $list ) ? '' : implode( $svbr, $list );
 				echo '</span>';

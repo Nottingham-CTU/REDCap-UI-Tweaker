@@ -575,11 +575,11 @@ foreach ( [ true, false ] as $enabledAlerts )
 			       ? '' : ';background:' . REDCapUITweaker::BGC_CHG ), '">';
 			if ( $key == 'alert_type' )
 			{
-				echo $module->escapeHTML( $lookupAlertTypes[ $infoAlert[ $key ] ] );
+				echo $module->escape( $lookupAlertTypes[ $infoAlert[ $key ] ] );
 			}
 			else
 			{
-				echo $module->escapeHTML( $infoAlert[ $key == 'form_name' ? 'form_menu_description'
+				echo $module->escape( $infoAlert[ $key == 'form_name' ? 'form_menu_description'
 				                                                          : $key ] );
 			}
 			if ( isset( $infoAlert['alert_oldvals'] ) &&
@@ -588,12 +588,12 @@ foreach ( [ true, false ] as $enabledAlerts )
 				echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">';
 				if ( $key == 'alert_type' )
 				{
-					echo $module->escapeHTML( $lookupAlertTypes[
+					echo $module->escape( $lookupAlertTypes[
 					                                    $infoAlert['alert_oldvals'][ $key ] ] );
 				}
 				else
 				{
-					echo $module->escapeHTML( $infoAlert['alert_oldvals'][ $key == 'form_name'
+					echo $module->escape( $infoAlert['alert_oldvals'][ $key == 'form_name'
 					                                                       ? 'form_menu_description'
 					                                                       : $key ] );
 				}
@@ -622,18 +622,18 @@ foreach ( [ true, false ] as $enabledAlerts )
 		     $lookupTriggered[ $infoAlert['alert_trigger'] ];
 		if ( $infoAlert['alert_trigger'] != 'logic' )
 		{
-			echo $svbr, $module->escapeHTML( $lookupFormStatus[ $infoAlert['email_incomplete'] ] );
+			echo $svbr, $module->escape( $lookupFormStatus[ $infoAlert['email_incomplete'] ] );
 		}
 		if ( $infoAlert['email_repetitive'] != 1 && $infoAlert['email_repetitive_change'] != 1 &&
 		     $infoAlert['email_repetitive_change_calcs'] != 1 )
 		{
 			echo $svbr,
-			     $module->escapeHTML( ucfirst( $lookupLimit[ $infoAlert['alert_stop_type'] ] ) );
+			     $module->escape( ucfirst( $lookupLimit[ $infoAlert['alert_stop_type'] ] ) );
 		}
 		if ( $infoAlert['alert_trigger'] != 'submit' )
 		{
-			echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['asi_012'] ), ':</b>', $svbr,
-			     str_replace( "\n", $svbr, $module->escapeHTML( $infoAlert['alert_condition'] ) );
+			echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['asi_012'] ), ':</b>', $svbr,
+			     str_replace( "\n", $svbr, $module->escape( $infoAlert['alert_condition'] ) );
 		}
 		if ( ! $tblIdentical )
 		{
@@ -641,7 +641,7 @@ foreach ( [ true, false ] as $enabledAlerts )
 			echo $lookupTriggered[ $infoAlert['alert_oldvals']['alert_trigger'] ];
 			if ( $infoAlert['alert_oldvals']['alert_trigger'] != 'logic' )
 			{
-				echo $svbr, $module->escapeHTML( $lookupFormStatus[
+				echo $svbr, $module->escape( $lookupFormStatus[
 				                                $infoAlert['alert_oldvals']['email_incomplete'] ] );
 			}
 			if ( $infoAlert['alert_oldvals']['email_repetitive'] != 1 &&
@@ -649,14 +649,14 @@ foreach ( [ true, false ] as $enabledAlerts )
 			     $infoAlert['alert_oldvals']['email_repetitive_change_calcs'] != 1 )
 			{
 				echo $svbr,
-				     $module->escapeHTML( ucfirst( $lookupLimit[
+				     $module->escape( ucfirst( $lookupLimit[
 				                               $infoAlert['alert_oldvals']['alert_stop_type'] ] ) );
 			}
 			if ( $infoAlert['alert_oldvals']['alert_trigger'] != 'submit' )
 			{
-				echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['asi_012'] ), ':</b>',
+				echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['asi_012'] ), ':</b>',
 				     $svbr, str_replace( "\n", $svbr,
-				            $module->escapeHTML( $infoAlert['alert_oldvals']['alert_condition'] ) );
+				            $module->escape( $infoAlert['alert_oldvals']['alert_condition'] ) );
 			}
 			echo '</span>';
 		}
@@ -696,20 +696,20 @@ foreach ( [ true, false ] as $enabledAlerts )
 			$infoTemp = $oldVals ? $infoAlert['alert_oldvals'] : $infoAlert;
 			if ( $infoTemp['cron_send_email_on'] == 'now' )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['global_1540'] );
+				echo $module->escape( $GLOBALS['lang']['global_1540'] );
 			}
 			elseif ( $infoTemp['cron_send_email_on'] == 'next_occurrence' )
 			{
 				echo $GLOBALS['lang']['survey_423'], ' ',
-				     $module->escapeHTML( $lookupDaysOfWeek[
+				     $module->escape( $lookupDaysOfWeek[
 				                                  $infoTemp['cron_send_email_on_next_day_type'] ] ),
 				     ' ', $GLOBALS['lang']['global_15'], ' ',
-				     $module->escapeHTML( rtrim( rtrim( $infoTemp['cron_send_email_on_next_time'],
+				     $module->escape( rtrim( rtrim( $infoTemp['cron_send_email_on_next_time'],
 				                                        '0' ), ':' ) );
 			}
 			elseif ( $infoTemp['cron_send_email_on'] == 'time_lag' )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['alerts_239'] . ' ' .
+				echo $module->escape( $GLOBALS['lang']['alerts_239'] . ' ' .
 				                          $infoTemp['cron_send_email_on_time_lag_days'] . ' ' .
 				                          $GLOBALS['lang']['survey_426'] . ' ' .
 				                          $infoTemp['cron_send_email_on_time_lag_hours'] . ' ' .
@@ -722,37 +722,37 @@ foreach ( [ true, false ] as $enabledAlerts )
 			}
 			elseif ( $infoTemp['cron_send_email_on'] == 'date' )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['survey_429'] ), ' ',
-				     $module->escapeHTML( rtrim( rtrim( $infoTemp['cron_send_email_on_date'],
-				                                        '0' ), ':' ) );
+				echo $module->escape( $GLOBALS['lang']['survey_429'] ), ' ',
+				     $module->escape( rtrim( rtrim( $infoTemp['cron_send_email_on_date'],
+				                                    '0' ), ':' ) );
 			}
 			echo $svbr;
 			if ( $infoTemp['email_repetitive'] == 1 )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['alerts_116']
-				                          ?? $GLOBALS['lang']['global_1546'] );
+				echo $module->escape( $GLOBALS['lang']['alerts_116']
+				                      ?? $GLOBALS['lang']['global_1546'] );
 			}
 			elseif ( $infoTemp['email_repetitive_change'] == 1 ||
 			         $infoTemp['email_repetitive_change_calcs'] == 1 )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['alerts_226'] );
+				echo $module->escape( $GLOBALS['lang']['alerts_226'] );
 				echo ( $infoTemp['email_repetitive_change_calcs'] == 0
-				       ? ( ' ' . $module->escapeHTML( $GLOBALS['lang']['alerts_231'] ) ) : '' );
+				       ? ( ' ' . $module->escape( $GLOBALS['lang']['alerts_231'] ) ) : '' );
 			}
 			elseif ( $infoTemp['cron_repeat_for'] != 0 )
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['survey_735'] ), ' ',
-				     $module->escapeHTML( $infoTemp['cron_repeat_for'] ), ' ',
-				     $module->escapeHTML( $lookupUnits[ $infoTemp['cron_repeat_for_units'] ] ), ' ',
-				     $module->escapeHTML( $GLOBALS['lang']['alerts_152'] );
+				echo $module->escape( $GLOBALS['lang']['survey_735'] ), ' ',
+				     $module->escape( $infoTemp['cron_repeat_for'] ), ' ',
+				     $module->escape( $lookupUnits[ $infoTemp['cron_repeat_for_units'] ] ), ' ',
+				     $module->escape( $GLOBALS['lang']['alerts_152'] );
 				echo ( $infoAlert['cron_repeat_for_max'] == '' ? '' :
-				       ( $svbr . $module->escapeHTML( $GLOBALS['lang']['survey_737'] . ' ' .
-				                                      $infoTemp['cron_repeat_for_max'] . ' ' .
-				                                      $GLOBALS['lang']['alerts_233'] ) ) );
+				       ( $svbr . $module->escape( $GLOBALS['lang']['survey_737'] . ' ' .
+				                                  $infoTemp['cron_repeat_for_max'] . ' ' .
+				                                  $GLOBALS['lang']['alerts_233'] ) ) );
 			}
 			else
 			{
-				echo $module->escapeHTML( $GLOBALS['lang']['alerts_61'] );
+				echo $module->escape( $GLOBALS['lang']['alerts_61'] );
 			}
 			if ( $oldVals )
 			{
@@ -793,37 +793,37 @@ foreach ( [ true, false ] as $enabledAlerts )
 			$infoTemp = $oldVals ? $infoAlert['alert_oldvals'] : $infoAlert;
 			if ( $infoTemp['prevent_piping_identifiers'] )
 			{
-				echo '<i>', $module->escapeHTML( $GLOBALS['lang']['alerts_12'] ), '</i>', $svbr;
+				echo '<i>', $module->escape( $GLOBALS['lang']['alerts_12'] ), '</i>', $svbr;
 			}
 			if ( $infoTemp['email_from'] != '' )
 			{
-				echo '<b>', $module->escapeHTML( $GLOBALS['lang']['global_37'] ), '</b> ',
-				     $module->escapeHTML( $infoTemp['email_from_display'] ), ' &lt;',
-				     $module->escapeHTML( $infoTemp['email_from'] ), '&gt;', $svbr;
+				echo '<b>', $module->escape( $GLOBALS['lang']['global_37'] ), '</b> ',
+				     $module->escape( $infoTemp['email_from_display'] ), ' &lt;',
+				     $module->escape( $infoTemp['email_from'] ), '&gt;', $svbr;
 			}
-			echo '<b>', $module->escapeHTML( $GLOBALS['lang']['global_38'] ), '</b> ',
-			     $module->escapeHTML( $infoTemp['email_to'] . $infoTemp['phone_number_to'] );
+			echo '<b>', $module->escape( $GLOBALS['lang']['global_38'] ), '</b> ',
+			     $module->escape( $infoTemp['email_to'] . $infoTemp['phone_number_to'] );
 			if ( $infoTemp['email_cc'] != '' )
 			{
-				echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['alerts_191'] ), '</b> ',
-				     $module->escapeHTML( $infoTemp['email_cc'] );
+				echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['alerts_191'] ), '</b> ',
+				     $module->escape( $infoTemp['email_cc'] );
 			}
 			if ( $infoTemp['email_bcc'] != '' )
 			{
-				echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['alerts_192'] ), '</b> ',
-				     $module->escapeHTML( $infoTemp['email_bcc'] );
+				echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['alerts_192'] ), '</b> ',
+				     $module->escape( $infoTemp['email_bcc'] );
 			}
 			if ( $infoTemp['email_subject'] != '' )
 			{
-				echo $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_103'] ), '</b> ',
-				     $module->escapeHTML( $infoTemp['email_subject'] );
+				echo $svbr, '<b>', $module->escape( $GLOBALS['lang']['survey_103'] ), '</b> ',
+				     $module->escape( $infoTemp['email_subject'] );
 			}
 			echo $svbr, $svbr, alertsEscape( $infoTemp['alert_message'] );
 			if ( $alertAttachments != '' )
 			{
-				echo $svbr, $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['alerts_128'] ),
+				echo $svbr, $svbr, '<b>', $module->escape( $GLOBALS['lang']['alerts_128'] ),
 				     ':</b> ',
-				     $module->escapeHTML( $oldVals ? $oldAlertAttachments : $alertAttachments );
+				     $module->escape( $oldVals ? $oldAlertAttachments : $alertAttachments );
 			}
 			if ( $oldVals )
 			{
@@ -860,12 +860,12 @@ foreach ( [ true, false ] as $enabledAlerts )
 			     ( $infoAlert['alert_new'] || $infoAlert['alert_deleted'] ||
 			       $infoAlert[ $key ] == $infoAlert['alert_oldvals'][ $key ]
 			       ? '' : ';background:' . REDCapUITweaker::BGC_CHG ), '">',
-			     $module->escapeHTML( $infoAlert[ $key ] );
+			     $module->escape( $infoAlert[ $key ] );
 			if ( isset( $infoAlert['alert_oldvals'] ) &&
 			     $infoAlert[ $key ] != $infoAlert['alert_oldvals'][ $key ] )
 			{
 				echo $svbr, '<span style="', REDCapUITweaker::STL_OLD, '">',
-				     $module->escapeHTML( $infoAlert['alert_oldvals'][ $key ] ), '</span>';
+				     $module->escape( $infoAlert['alert_oldvals'][ $key ] ), '</span>';
 			}
 			echo "</td>\n";
 		}
@@ -906,12 +906,12 @@ foreach ( [ true, false ] as $enabledAlerts )
 			// Output the ASI title, type and form.
 			echo '  <td style="', $tblStyle, '">', "</td>\n";
 			echo '  <td style="', $tblStyle, '">',
-			     $module->escapeHTML( $GLOBALS['lang']['survey_1239'] ), ' ', $svbr,
-			     $module->escapeHTML( $lookupAlertTypes[ $infoASI['delivery_type'] ] ), "</td>\n";
+			     $module->escape( $GLOBALS['lang']['survey_1239'] ), ' ', $svbr,
+			     $module->escape( $lookupAlertTypes[ $infoASI['delivery_type'] ] ), "</td>\n";
 			echo '  <td style="', $tblStyle, '">',
-			     $module->escapeHTML( $infoASI['form_menu_description'] ),
+			     $module->escape( $infoASI['form_menu_description'] ),
 			     ( \REDCap::isLongitudinal()
-			       ? $svbr . '(' . $module->escapeHTML( $infoASI['event_label'] ) . ')' : '' ),
+			       ? $svbr . '(' . $module->escape( $infoASI['event_label'] ) . ')' : '' ),
 			     "</td>\n";
 
 			// Output the ASI trigger.
@@ -944,26 +944,26 @@ foreach ( [ true, false ] as $enabledAlerts )
 				$infoTemp = $oldVals ? $infoASI['asi_oldvals'] : $infoASI;
 				if ( $infoTemp['condition_surveycomplete_survey_id'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_419'] ), '</b>',
-					     $svbr, $module->escapeHTML( $infoTemp['condition_surveycomplete_form'] );
+					echo '<b>', $module->escape( $GLOBALS['lang']['survey_419'] ), '</b>',
+					     $svbr, $module->escape( $infoTemp['condition_surveycomplete_form'] );
 					if ( \REDCap::isLongitudinal() &&
 					     $infoTemp['condition_surveycomplete_event_id'] != '' )
 					{
 						echo ' (',
-						   $module->escapeHTML( $infoTemp['condition_surveycomplete_event_label'] ),
+						     $module->escape( $infoTemp['condition_surveycomplete_event_label'] ),
 						     ')';
 					}
 				}
 				if ( $infoTemp['condition_surveycomplete_survey_id'] != '' &&
 				     $infoTemp['condition_logic'] != '' )
 				{
-					echo $svbr, '<b>', $module->escapeHTML( $infoTemp['condition_andor'] ), '</b> ';
+					echo $svbr, '<b>', $module->escape( $infoTemp['condition_andor'] ), '</b> ';
 				}
 				if ( $infoASI['condition_logic'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_420'] ), '</b>',
+					echo '<b>', $module->escape( $GLOBALS['lang']['survey_420'] ), '</b>',
 					     $svbr, str_replace( "\n", $svbr,
-					                         $module->escapeHTML( $infoTemp['condition_logic'] ) );
+					                         $module->escape( $infoTemp['condition_logic'] ) );
 				}
 				if ( $oldVals )
 				{
@@ -1009,82 +1009,82 @@ foreach ( [ true, false ] as $enabledAlerts )
 				$infoTemp = $oldVals ? $infoASI['asi_oldvals'] : $infoASI;
 				if ( $infoTemp['condition_send_time_option'] == 'IMMEDIATELY' )
 				{
-					echo $module->escapeHTML( $GLOBALS['lang']['global_1540'] );
+					echo $module->escape( $GLOBALS['lang']['global_1540'] );
 				}
 				elseif ( $infoTemp['condition_send_time_option'] == 'NEXT_OCCURRENCE' )
 				{
 					echo $GLOBALS['lang']['survey_423'], ' ',
-					     $module->escapeHTML( $lookupDaysOfWeek[
+					     $module->escape( $lookupDaysOfWeek[
 					                                  $infoTemp['condition_send_next_day_type'] ] ),
 					     ' ', $GLOBALS['lang']['global_15'], ' ',
-					     $module->escapeHTML( rtrim( rtrim( $infoTemp['condition_send_next_time'],
-					                                        '0' ), ':' ) );
+					     $module->escape( rtrim( rtrim( $infoTemp['condition_send_next_time'],
+					                                    '0' ), ':' ) );
 				}
 				elseif ( $infoTemp['condition_send_time_option'] == 'TIME_LAG' )
 				{
-					echo $module->escapeHTML( $GLOBALS['lang']['alerts_239'] . ' ' .
-					                          $infoTemp['condition_send_time_lag_days'] . ' ' .
-					                          $GLOBALS['lang']['survey_426'] . ' ' .
-					                          $infoTemp['condition_send_time_lag_hours'] . ' ' .
-					                          $GLOBALS['lang']['survey_427'] . ' ' .
-					                          $infoTemp['condition_send_time_lag_minutes'] . ' ' .
-					                          $GLOBALS['lang']['survey_428'] . ' ' .
-					                          $lookupBeforeAfter[
+					echo $module->escape( $GLOBALS['lang']['alerts_239'] . ' ' .
+					                      $infoTemp['condition_send_time_lag_days'] . ' ' .
+					                      $GLOBALS['lang']['survey_426'] . ' ' .
+					                      $infoTemp['condition_send_time_lag_hours'] . ' ' .
+					                      $GLOBALS['lang']['survey_427'] . ' ' .
+					                      $infoTemp['condition_send_time_lag_minutes'] . ' ' .
+					                      $GLOBALS['lang']['survey_428'] . ' ' .
+					                      $lookupBeforeAfter[
 					                            $infoTemp['condition_send_time_lag_field_after'] ] .
-					                          ' ' . $infoTemp['condition_send_time_lag_field'] );
+					                      ' ' . $infoTemp['condition_send_time_lag_field'] );
 				}
 				elseif ( $infoTemp['condition_send_time_option'] == 'EXACT_TIME' )
 				{
-					echo $module->escapeHTML( $GLOBALS['lang']['survey_429'] ), ' ',
-					     $module->escapeHTML( rtrim( rtrim( $infoTemp['condition_send_time_exact'],
-					                                        '0' ), ':' ) );
+					echo $module->escape( $GLOBALS['lang']['survey_429'] ), ' ',
+					     $module->escape( rtrim( rtrim( $infoTemp['condition_send_time_exact'],
+					                                    '0' ), ':' ) );
 				}
 				echo $svbr;
 				if ( $infoTemp['num_recurrence'] != 0 )
 				{
-					echo $module->escapeHTML( $GLOBALS['lang']['survey_735'] ), ' ',
-					     $module->escapeHTML( $infoTemp['num_recurrence'] ), ' ',
-					     $module->escapeHTML( $lookupUnits[ $infoASI['units_recurrence'] ] ), ' ',
-					     $module->escapeHTML( $GLOBALS['lang']['alerts_152'] );
+					echo $module->escape( $GLOBALS['lang']['survey_735'] ), ' ',
+					     $module->escape( $infoTemp['num_recurrence'] ), ' ',
+					     $module->escape( $lookupUnits[ $infoASI['units_recurrence'] ] ), ' ',
+					     $module->escape( $GLOBALS['lang']['alerts_152'] );
 					echo ( $infoASI['max_recurrence'] == '' ? '' :
-					       ( $svbr . $module->escapeHTML( $GLOBALS['lang']['survey_737'] . ' ' .
-					                                      $infoTemp['max_recurrence'] . ' ' .
-					                                      $GLOBALS['lang']['alerts_233'] ) ) );
+					       ( $svbr . $module->escape( $GLOBALS['lang']['survey_737'] . ' ' .
+					                                  $infoTemp['max_recurrence'] . ' ' .
+					                                  $GLOBALS['lang']['alerts_233'] ) ) );
 				}
 				else
 				{
-					echo $module->escapeHTML( $GLOBALS['lang']['alerts_61'] );
+					echo $module->escape( $GLOBALS['lang']['alerts_61'] );
 				}
 				if ( $infoTemp['reminder_type'] == 'NEXT_OCCURRENCE' )
 				{
 					echo $svbr, $GLOBALS['lang']['survey_754'], ' (x',
-					     $module->escapeHTML( $infoTemp['reminder_num'] ), '): ',
+					     $module->escape( $infoTemp['reminder_num'] ), '): ',
 					     $GLOBALS['lang']['survey_423'], ' ',
-					     $module->escapeHTML( $lookupDaysOfWeek[
+					     $module->escape( $lookupDaysOfWeek[
 					                                         $infoTemp['reminder_nextday_type'] ] ),
 					     ' ', $GLOBALS['lang']['global_15'], ' ',
-					     $module->escapeHTML( rtrim( rtrim( $infoTemp['reminder_nexttime'],
-					                                        '0' ), ':' ) );
+					     $module->escape( rtrim( rtrim( $infoTemp['reminder_nexttime'],
+					                                    '0' ), ':' ) );
 				}
 				elseif ( $infoTemp['reminder_type'] == 'TIME_LAG' )
 				{
 					echo $svbr, $GLOBALS['lang']['survey_754'], ' (x',
-					     $module->escapeHTML( $infoTemp['reminder_num'] ), '): ',
-					     $module->escapeHTML( $GLOBALS['lang']['alerts_239'] . ' ' .
-					                          $infoTemp['reminder_timelag_days'] . ' ' .
-					                          $GLOBALS['lang']['survey_426'] . ' ' .
-					                          $infoTemp['reminder_timelag_hours'] . ' ' .
-					                          $GLOBALS['lang']['survey_427'] . ' ' .
-					                          $infoTemp['reminder_timelag_minutes'] . ' ' .
-					                          $GLOBALS['lang']['survey_428'] );
+					     $module->escape( $infoTemp['reminder_num'] ), '): ',
+					     $module->escape( $GLOBALS['lang']['alerts_239'] . ' ' .
+					                      $infoTemp['reminder_timelag_days'] . ' ' .
+					                      $GLOBALS['lang']['survey_426'] . ' ' .
+					                      $infoTemp['reminder_timelag_hours'] . ' ' .
+					                      $GLOBALS['lang']['survey_427'] . ' ' .
+					                      $infoTemp['reminder_timelag_minutes'] . ' ' .
+					                      $GLOBALS['lang']['survey_428'] );
 				}
 				elseif ( $infoTemp['reminder_type'] == 'EXACT_TIME' )
 				{
 					echo $svbr, $GLOBALS['lang']['survey_754'], ' (x',
-					     $module->escapeHTML( $infoTemp['reminder_num'] ), '): ',
-					     $module->escapeHTML( $GLOBALS['lang']['survey_429'] ), ' ',
-					     $module->escapeHTML( rtrim( rtrim( $infoTemp['reminder_exact_time'],
-					                                        '0' ), ':' ) );
+					     $module->escape( $infoTemp['reminder_num'] ), '): ',
+					     $module->escape( $GLOBALS['lang']['survey_429'] ), ' ',
+					     $module->escape( rtrim( rtrim( $infoTemp['reminder_exact_time'],
+					                                    '0' ), ':' ) );
 				}
 				if ( $oldVals )
 				{
@@ -1123,14 +1123,14 @@ foreach ( [ true, false ] as $enabledAlerts )
 				$infoTemp = $oldVals ? $infoASI['asi_oldvals'] : $infoASI;
 				if ( $infoTemp['email_sender'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['global_37'] ), '</b> ',
-					     $module->escapeHTML( $infoTemp['email_sender_display'] ), ' &lt;',
-					     $module->escapeHTML( $infoTemp['email_sender'] ), '&gt;', $svbr;
+					echo '<b>', $module->escape( $GLOBALS['lang']['global_37'] ), '</b> ',
+					     $module->escape( $infoTemp['email_sender_display'] ), ' &lt;',
+					     $module->escape( $infoTemp['email_sender'] ), '&gt;', $svbr;
 				}
 				if ( $infoTemp['email_subject'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_103'] ), '</b> ',
-					     $module->escapeHTML( $infoTemp['email_subject'] ), $svbr;
+					echo '<b>', $module->escape( $GLOBALS['lang']['survey_103'] ), '</b> ',
+					     $module->escape( $infoTemp['email_subject'] ), $svbr;
 				}
 				echo $svbr, alertsEscape( $infoTemp['email_content'] );
 				if ( $oldVals )
@@ -1159,22 +1159,22 @@ foreach ( [ true, false ] as $enabledAlerts )
 			// Output the Survey Confirmation title, type and form.
 			echo '  <td style="', $tblStyle, '">', "</td>\n";
 			echo '  <td style="', $tblStyle, '">',
-			     $module->escapeHTML( str_replace( [ '[', ']', '(', ')', '{', '}' ], '',
-			                                       $GLOBALS['lang']['design_211'] ) ), ' ', $svbr,
-			     $module->escapeHTML( $GLOBALS['lang']['global_33'] ), "</td>\n";
+			     $module->escape( str_replace( [ '[', ']', '(', ')', '{', '}' ], '',
+			                                   $GLOBALS['lang']['design_211'] ) ), ' ', $svbr,
+			     $module->escape( $GLOBALS['lang']['global_33'] ), "</td>\n";
 			echo '  <td style="', $tblStyle, '">',
-			     $module->escapeHTML( $infoSurvey['form_menu_description'] ), "</td>\n";
+			     $module->escape( $infoSurvey['form_menu_description'] ), "</td>\n";
 
 			// Output the Survey Confirmation trigger.
 			echo '  <td style="', $tblStyle, '">',
-			     '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_419'] ), '</b>', $svbr,
-			     $module->escapeHTML( $infoSurvey['form_menu_description'] ),
+			     '<b>', $module->escape( $GLOBALS['lang']['survey_419'] ), '</b>', $svbr,
+			     $module->escape( $infoSurvey['form_menu_description'] ),
 			     "</td>\n";
 
 			// Output the Survey Confirmation schedule.
 			echo '  <td style="', $tblStyle, '">',
-			     $module->escapeHTML( $GLOBALS['lang']['global_1540'] ), $svbr,
-			     $module->escapeHTML( $GLOBALS['lang']['alerts_61'] ),
+			     $module->escape( $GLOBALS['lang']['global_1540'] ), $svbr,
+			     $module->escape( $GLOBALS['lang']['alerts_61'] ),
 			     "</td>\n";
 
 			// Output the Survey Confirmation sender and message.
@@ -1208,24 +1208,24 @@ foreach ( [ true, false ] as $enabledAlerts )
 				$infoTemp = $oldVals ? $infoSurvey['survey_oldvals'] : $infoSurvey;
 				if ( $infoTemp['confirmation_email_from'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['global_37'] ), '</b> ',
-					   $module->escapeHTML( $infoTemp['confirmation_email_from_display'] ), ' &lt;',
-					     $module->escapeHTML( $infoTemp['confirmation_email_from'] ), '&gt;', $svbr;
+					echo '<b>', $module->escape( $GLOBALS['lang']['global_37'] ), '</b> ',
+					     $module->escape( $infoTemp['confirmation_email_from_display'] ), ' &lt;',
+					     $module->escape( $infoTemp['confirmation_email_from'] ), '&gt;', $svbr;
 				}
 				if ( $infoTemp['confirmation_email_subject'] != '' )
 				{
-					echo '<b>', $module->escapeHTML( $GLOBALS['lang']['survey_103'] ), '</b> ',
-					     $module->escapeHTML( $infoTemp['confirmation_email_subject'] ), $svbr;
+					echo '<b>', $module->escape( $GLOBALS['lang']['survey_103'] ), '</b> ',
+					     $module->escape( $infoTemp['confirmation_email_subject'] ), $svbr;
 				}
 				echo $svbr, alertsEscape( $infoTemp['confirmation_email_content'] );
 				if ( $infoTemp['confirmation_email_attach_pdf'] == '1' ||
 				     $infoTemp['confirmation_email_attachment'] == '1' )
 				{
-					echo $svbr, $svbr, '<b>', $module->escapeHTML( $GLOBALS['lang']['alerts_128'] ),
+					echo $svbr, $svbr, '<b>', $module->escape( $GLOBALS['lang']['alerts_128'] ),
 					     ':</b> ';
 					if ( $infoTemp['confirmation_email_attachment'] == '1' )
 					{
-						echo $module->escapeHTML( $GLOBALS['lang']['docs_22'] );
+						echo $module->escape( $GLOBALS['lang']['docs_22'] );
 					}
 					if ( $infoTemp['confirmation_email_attach_pdf'] == '1' &&
 					     $infoTemp['confirmation_email_attachment'] == '1' )
@@ -1234,7 +1234,7 @@ foreach ( [ true, false ] as $enabledAlerts )
 					}
 					if ( $infoTemp['confirmation_email_attach_pdf'] == '1' )
 					{
-						echo $module->escapeHTML( $GLOBALS['lang']['global_59'] );
+						echo $module->escape( $GLOBALS['lang']['global_59'] );
 					}
 				}
 				if ( $oldVals )

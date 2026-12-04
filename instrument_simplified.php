@@ -314,13 +314,13 @@ foreach ( $listData['arms'] as $infoArm )
 ?>
  <tr>
   <th style="<?php echo $armHdrStyle; ?>" colspan="<?php echo $listData['max_events'] + 1; ?>"><?php
-	echo $module->escapeHTML( $GLOBALS['lang']['global_08'] . ' ' . $infoArm['arm_num'] . ': ' .
-	                          $infoArm['arm_name'] );
+	echo $module->escape( $GLOBALS['lang']['global_08'] . ' ' . $infoArm['arm_num'] . ': ' .
+	                      $infoArm['arm_name'] );
 ?></th>
  </tr>
  <tr>
   <th style="<?php echo $armHdrStyle; ?>"><?php
-	echo $module->escapeHTML( $GLOBALS['lang']['global_35'] ); ?></th>
+	echo $module->escape( $GLOBALS['lang']['global_35'] ); ?></th>
 <?php
 	foreach ( $infoArm['events'] as $infoEvent )
 	{
@@ -333,7 +333,7 @@ foreach ( $listData['arms'] as $infoArm )
 		                  ( $infoEvent['changed'] ? REDCapUITweaker::BGC_HDR_CHG
 		                                          : REDCapUITweaker::BGC_HDR ) ) );
 ?>
-  <th style="<?php echo $eventStyle; ?>"><?php echo $module->escapeHTML( $infoEvent['name'] ),
+  <th style="<?php echo $eventStyle; ?>"><?php echo $module->escape( $infoEvent['name'] ),
                  ( $infoEvent['repeat'] == 1 ? ' &#10227;' : '' ); ?></th>
 <?php
 	}
@@ -356,7 +356,7 @@ foreach ( $listData['arms'] as $infoArm )
 ?>
  <tr>
   <td style="<?php echo $instStyle; ?>"><?php
-                   echo $module->escapeHTML( $infoInstrument['name'] ); ?></td>
+                   echo $module->escape( $infoInstrument['name'] ); ?></td>
 <?php
 		foreach ( $infoArm['events'] as $infoEvent )
 		{
@@ -374,7 +374,7 @@ foreach ( $listData['arms'] as $infoArm )
 		echo ( in_array( $infoEvent['name'], $infoInstrument['events'] ) ||
 		      ( $infoEvent['deleted'] &&
 		        in_array( $infoEvent['name'], $infoInstrument['changed'] ) ) )
-		     ? $module->escapeHTML( $GLOBALS['lang']['design_100'] ) : '',
+		     ? $module->escape( $GLOBALS['lang']['design_100'] ) : '',
 		     in_array( $infoEvent['name'], $infoInstrument['repeat'] ) ? ' &#10227;' : '';
 ?></td>
 <?php
