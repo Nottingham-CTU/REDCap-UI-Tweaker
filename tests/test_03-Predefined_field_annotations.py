@@ -53,6 +53,7 @@ class Test_03_Predefined_field_annotations:
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "tr[data-module=\"redcap_ui_tweaker\"] button.external-modules-configure-button")))
     self.driver.find_element(By.CSS_SELECTOR, "tr[data-module=\"redcap_ui_tweaker\"] button.external-modules-configure-button").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "[name=\"predefined-annotations\"]")))
+    self.driver.execute_script("//SETDESC:Restore original setting")
     self.driver.find_element(By.NAME, "predefined-annotations").send_keys(self.vars["origPredef"])
     time.sleep(0.2)
     self.driver.find_element(By.CSS_SELECTOR, "#external-modules-configure-modal .modal-footer .save").click()
