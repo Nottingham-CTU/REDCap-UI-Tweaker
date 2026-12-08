@@ -241,10 +241,17 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		// If an edit field submission...
 		if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 21 ) == 'Design/edit_field.php' )
 		{
-			// If saving a descriptive field, ensure that the field is not set as required.
-			if ( $_POST['field_type'] == 'descriptive' )
+			// If saving a descriptive or 'advcheckbox' field,
+			// ensure that the field is not set as required.
+			if ( $_POST['field_type'] == 'descriptive' || $_POST['field_type'] == 'advcheckbox' )
 			{
 				$_POST['field_req'] = '0';
+				if ( $_POST['field_type'] == 'advcheckbox' )
+				{
+					// Set the field choices for the 'advcheckbox' field type.
+					$_POST['element_enum'] = '1, ' . $this->tt('advcheckbox1') . "\r\n0, " .
+					                         $this->tt('advcheckbox0');
+				}
 			}
 			// If the @SQLCHECKBOX action tag is enabled and saving the SQL, add the SQL to provide
 			// the combined options.
@@ -4054,7 +4061,8 @@ $(function()
 
 	function rearrangeFieldTypes( $fieldTypesOrder )
 	{
-		if ( ! preg_match( '/^[1-9][0-9]?([,][1-9][0-9]?)*([|][1-9][0-9]?([,][1-9][0-9]?)*)?$/',
+		if ( ! preg_match( '/^(0|([1-9][0-9]?))([,](0|([1-9][0-9]?)))*' .
+		                   '([|](0|([1-9][0-9]?))([,](0|([1-9][0-9]?)))*)?$/',
 		                   $fieldTypesOrder ) )
 		{
 			return;
@@ -4087,10 +4095,21 @@ $(function()
             $( '<optgroup label="Headers and Descriptions"></optgroup>' )
       var vOtherTypeList =
             $( '<optgroup label="Other Field Types"></optgroup>' )
+      var vAdvcheckboxOption =
+            $( '<option value="advcheckbox">Checkbox (Single Answer)</option>' )
+      vAdvcheckboxOption.on('click', function()
+      {
+        $('#div_element_enum').css('display','none')
+      })
 <?php
 
 		foreach ( $fieldTypesCommon as $fieldTypeCode )
 		{
+			if ( $fieldTypeCode == '0' )
+			{
+				echo "        vCommonTypeList.append( vAdvcheckboxOption )\n";
+				continue;
+			}
 			$fieldTypesUsed[$fieldTypeCode] = true;
 
 ?>
@@ -4103,6 +4122,11 @@ $(function()
 		}
 		foreach ( $fieldTypesOther as $fieldTypeCode )
 		{
+			if ( $fieldTypeCode == '0' )
+			{
+				echo "        vOtherTypeList.append( vAdvcheckboxOption )\n";
+				continue;
+			}
 			$fieldTypesUsed[$fieldTypeCode] = true;
 
 ?>
@@ -4138,6 +4162,15 @@ $(function()
       if ( vTypeValue != 'file' )
       {
         vTypeList.val( vTypeValue )
+      }
+      var vOldOpenAddQuesForm = openAddQuesForm
+      openAddQuesForm = function ( ...vParams )
+      {
+        vOldOpenAddQuesForm( ...vParams )
+        if ( vParams[1] == 'advcheckbox' )
+        {
+          $('#div_element_enum').css('display','none')
+        }
       }
     }, 800 )
   })

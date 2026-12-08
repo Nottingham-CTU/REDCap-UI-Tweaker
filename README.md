@@ -107,9 +107,9 @@ listed below.
 1. Text box
 2. Notes box
 3. Calculated Field
-4. Multiple Choice (drop down list)
-5. Multiple choice (radio buttons)
-6. Checkboxes
+4. Multiple Choice - Drop-down List
+5. Multiple choice - Radio Buttons
+6. Checkboxes (Multiple Answers)
 7. Yes-No
 8. True-False
 9. Signature
@@ -126,9 +126,12 @@ contains *Begin New Section* and *Descriptive Text*). Unspecified field types wi
 bottom of the list, under the heading *Other Field Types*.
 
 To adjust the order of field types listed under *Other Field Types*, specify the common field
-types and other field types as two comma-separated lists, separated by a pipe (|) character. Any
+types and other field types as two comma-separated lists, separated by a pipe (`|`) character. Any
 unspecified field types will then be listed at the bottom of the other field types, under the
 specified other field types.
+
+If the number 0 is included in the list, this will add a *Checkbox (Single Answer)* field type which
+is usually hidden by REDCap, but may be useful in some circumstances.
 
 If this setting is blank or invalid, the REDCap default field types list will be used.
 
