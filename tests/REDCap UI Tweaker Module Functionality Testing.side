@@ -20,7 +20,7 @@
           "id": "95d1e61b-f693-4aa1-b0f1-9589c48a9e44",
           "comment": "",
           "command": "runScript",
-          "target": "if(window.location.hostname=='127.0.0.1'){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":\"admin\",\"pass1\":\"abc123\",\"user2\":\"user\",\"pass2\":\"abc123\"}));document.body.setAttribute('data-setdetails',1)}else{simpleDialog('<table><tr><td>Administrator username</td><td><input type=\"text\" name=\"test-user1\"></td></tr><tr><td>Administrator password</td><td><input type=\"password\" name=\"test-pass1\"></td></tr><tr><td>Standard user username</td><td><input type=\"text\" name=\"test-user2\"></td></tr><tr><td>Standard user password</td><td><input type=\"password\" name=\"test-pass2\"></td></tr></table><p>Standard user must not be currently assigned to any projects.</p>','Enter user credentials',null,null,function(){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":$('[name=\"test-user1\"]').val(),\"pass1\":$('[name=\"test-pass1\"]').val(),\"user2\":$('[name=\"test-user2\"]').val(),\"pass2\":$('[name=\"test-pass2\"]').val()}));document.body.setAttribute('data-setdetails',1)});$('[name=\"test-user1\"]').val($('#username-reference').text())}",
+          "target": "if(window.location.hostname=='127.0.0.1'){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":\"admin\",\"pass1\":\"abc123\",\"user2\":\"user1\",\"pass2\":\"abc123\"}));document.body.setAttribute('data-setdetails',1)}else{simpleDialog('<table><tr><td>Administrator username</td><td><input type=\"text\" name=\"test-user1\"></td></tr><tr><td>Administrator password</td><td><input type=\"password\" name=\"test-pass1\"></td></tr><tr><td>Standard user username</td><td><input type=\"text\" name=\"test-user2\"></td></tr><tr><td>Standard user password</td><td><input type=\"password\" name=\"test-pass2\"></td></tr></table><p>Standard user must not be currently assigned to any projects.</p>','Enter user credentials',null,null,function(){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":$('[name=\"test-user1\"]').val(),\"pass1\":$('[name=\"test-pass1\"]').val(),\"user2\":$('[name=\"test-user2\"]').val(),\"pass2\":$('[name=\"test-pass2\"]').val()}));document.body.setAttribute('data-setdetails',1)});$('[name=\"test-user1\"]').val($('#username-reference').text())}",
           "targets": [],
           "value": ""
         },
@@ -7256,23 +7256,21 @@
           "id": "5f19d33a-069d-4026-9c74-5b6c84239940",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "cf324963-fb58-43cc-83c0-8f63508049b1",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"single-project-redirect\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"single-project-redirect\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "b27ce331-13a5-45b5-ab83-ae7bf7bd866a"
         },
         {
           "id": "f9f70033-f26d-4dff-b8e5-e67d249c305f",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": ""
         },
@@ -7299,6 +7297,14 @@
           "target": "linkText=My Projects",
           "targets": [],
           "value": ""
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=My Projects",
+          "targets": [],
+          "value": "",
+          "id": "e247d1a1-9c21-4cd5-8406-c1de3720481d"
         },
         {
           "id": "32ed96b3-69e6-4d67-9c23-bb97b7bc8268",
@@ -7405,6 +7411,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "4baf8510-0135-41e0-ae57-b8cb5cd89c3e"
+        },
+        {
           "id": "507dc90b-488f-4d9e-8209-e362f0ac1d02",
           "comment": "",
           "command": "click",
@@ -7440,17 +7452,15 @@
           "id": "21b6b280-d4f5-4952-ad26-d03e94f84c60",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "ad07cad6-1605-4f71-b58c-3c70d44108b6",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"single-project-redirect\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=single-project-redirect",
+          "value": "",
+          "id": "c3d0ac32-0b38-4a78-8eaa-93641ffa6250"
         },
         {
           "id": "38433025-c070-458a-9622-1b4da49ce3cc",
@@ -7459,6 +7469,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "fc5d3567-fa1a-43cf-8101-967a30eb158f"
         },
         {
           "id": "0e3d7fbc-5436-4b74-a6c8-f5574671c12e",
@@ -7584,14 +7600,6 @@
           "value": ""
         },
         {
-          "id": "c05895de-be15-400a-9dce-c1eeff696e4a",
-          "comment": "",
-          "command": "click",
-          "target": "css=[name=\"custom-alert-sender-regex\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "2f7b7503-e473-429c-a1bf-65ca22b84038",
           "comment": "",
           "command": "type",
@@ -7680,14 +7688,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "41402577-ae97-4c84-ad40-2a569c37c91e",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "2b1e12bc-b06b-484a-8ff7-ba01c1a314e2",
           "comment": "",
           "command": "type",
@@ -7712,28 +7712,12 @@
           "value": "example1@test.email.example.com"
         },
         {
-          "id": "74d583b4-279e-4cac-86c8-14fdafb544bc",
-          "comment": "",
-          "command": "click",
-          "target": "name=email-to-freeform",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "d12e3c96-8a78-4015-a9a3-14d3a54a9ee5",
           "comment": "",
           "command": "type",
           "target": "name=email-to-freeform",
           "targets": [],
           "value": "example2@test.email.example.com"
-        },
-        {
-          "id": "75bda814-d113-414a-9c0f-e8120c0b3404",
-          "comment": "",
-          "command": "click",
-          "target": "name=email-subject",
-          "targets": [],
-          "value": ""
         },
         {
           "id": "b443760e-673f-4f8b-9ee5-1b7bd9fca237",
@@ -7750,6 +7734,18 @@
           "target": "tinymce.activeEditor.setContent('Test')",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Type \"Test\"",
+          "value": "",
+          "id": "a1868462-0c48-4fa2-9732-d0197d873db7"
+        },
+        {
+          "command": "type",
+          "target": "id=alert-message-ifr",
+          "value": "SAVESCREENSHOT",
+          "id": "dd90dfca-6e01-4c18-aa15-99f6ac170a5b"
         },
         {
           "id": "bbabb083-3a6c-4099-8817-4366e3b7ee39",
@@ -7776,12 +7772,26 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert alert created",
+          "value": "",
+          "id": "ef2d8ef0-0dfc-4b6f-a708-81a923aa5b67"
+        },
+        {
           "id": "0f5774a9-2509-4123-bb9f-016e0aa46f72",
+          "comment": "",
+          "command": "type",
+          "target": "css=a[href=\"mailto:example1@test.email.example.com\"]",
+          "targets": [],
+          "value": "SAVESCREENSHOT"
+        },
+        {
           "comment": "",
           "command": "assertElementPresent",
           "target": "css=a[href=\"mailto:example1@test.email.example.com\"]",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "13e45a9f-056d-4358-94e4-a7e7e2a4ab7f"
         },
         {
           "id": "54c74201-9e08-467b-bddb-4c4a330015ca",
@@ -7808,14 +7818,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "b7a71713-17b2-48cb-9027-d143b7848a8a",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "e7747313-defb-4aa6-afa2-51c4d581ba9f",
           "comment": "",
           "command": "type",
@@ -7830,6 +7832,18 @@
           "target": "css=.ui-dialog button:not(.ui-dialog-titlebar-close)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert email address set",
+          "value": "",
+          "id": "4c6e27a9-3005-48f7-8025-538ed3c19fe0"
+        },
+        {
+          "command": "type",
+          "target": "id=email_sender",
+          "value": "SAVESCREENSHOT",
+          "id": "a95e324e-b285-4266-b0e1-a41e185b2395"
         },
         {
           "id": "2a566d06-7db3-44f8-ba12-a9ff4096738b",
@@ -7872,14 +7886,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "e58f5663-4a5e-4750-9abf-573da96df975",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "7a3c0471-c38d-4555-ae09-27b1a1dc00a4",
           "comment": "",
           "command": "type",
@@ -7894,6 +7900,18 @@
           "target": "css=.ui-dialog button:not(.ui-dialog-titlebar-close)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert email address set",
+          "value": "",
+          "id": "7dff70ec-fba0-42ab-a0bc-86da8e856ec3"
+        },
+        {
+          "command": "type",
+          "target": "id=confirmation_email_from",
+          "value": "SAVESCREENSHOT",
+          "id": "0fcc78d5-b2af-4b91-b315-02e66e24f508"
         },
         {
           "id": "1b8cf377-133c-435a-ae06-938cfdb49044",
@@ -8203,6 +8221,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "6ede8955-4b47-4717-89b8-dd31db8b6135"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "d8ab0a2c-1dfd-4e8f-92c2-465aa546f9b3"
+        },
+        {
           "id": "18fdfd57-353c-4c37-8c61-b6d0ec5b9bc0",
           "comment": "",
           "command": "assertElementPresent",
@@ -8249,6 +8279,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "a48faf50-873a-448e-b8a2-3696fc2679b3"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "b5fc552f-0708-4e50-8f99-cb3939dcebeb"
         },
         {
           "id": "e9371169-e7f3-47bc-84a3-f642b0ecc2dd",
@@ -8299,6 +8341,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "d33f4763-11e7-4d37-9482-98f4635992c9"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "6ee0de1b-68da-46ae-9fc4-deeb6b6fca3f"
+        },
+        {
           "id": "9559129e-01d2-4f59-943b-267e5838cff8",
           "comment": "",
           "command": "assertElementPresent",
@@ -8345,6 +8399,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "111aeb4d-c41c-423b-9127-47a1c9746fdb"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "83e1ea36-0084-4f81-a924-fe431f4c412f"
         },
         {
           "id": "59848d77-fe80-4b3c-86b6-b12abcd8e6f0",
@@ -8451,6 +8517,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "0cf5c3ba-20fa-4ecc-8276-2c20f71b4557"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "569d7869-63d2-4f75-b452-6629637a4420"
+        },
+        {
           "id": "3504a301-864a-484b-a1f6-d86eccd2a0ad",
           "comment": "",
           "command": "assertElementPresent",
@@ -8481,6 +8559,12 @@
           "target": "",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Delete\"",
+          "value": "",
+          "id": "bb7564be-03d6-4eaa-9593-65c87e036622"
         },
         {
           "id": "dae97888-109d-40e2-bcc7-431be352a2d2",
@@ -8571,6 +8655,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "ae40fa70-6985-4164-af0a-47333d783c00"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "1983ccdb-0a56-4e6f-a525-cb98bf275e7c"
+        },
+        {
           "id": "2d031151-efcf-4a1e-89db-0acca59df4ae",
           "comment": "",
           "command": "assertElementPresent",
@@ -8617,6 +8713,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "b0d1fa75-6e0b-4700-a300-4a59099ee6ec"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "f1bd07aa-f941-4b25-bb62-61760be43c54"
         },
         {
           "id": "46e87cbc-3447-482c-bfd4-a0fdbe625b18",
@@ -8681,6 +8789,18 @@
           "target": "$('[name=\"alerts-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[0]);$('[name=\"codebook-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[1]);$('[name=\"extmod-simplified-view\"][value=\"'+JSON.parse(sessionStorage.getItem('test-savedsetting'))[2]+'\"').prop('checked',true);$('[name=\"quality-rules-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[3]);$('[name=\"instrument-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[4]);$('[name=\"reports-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[5]);$('[name=\"user-rights-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[6])",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset simplified view options",
+          "value": "",
+          "id": "27bef224-d8fe-45d5-9a2b-2ac28e849cc1"
+        },
+        {
+          "command": "type",
+          "target": "name=user-rights-simplified-view",
+          "value": "SAVESCREENSHOT",
+          "id": "136256c7-3ad4-4365-8798-40c0f304b069"
         },
         {
           "id": "22ba98e3-c86f-454b-8780-11543621b4ac",
@@ -8793,23 +8913,21 @@
           "id": "6a342363-9152-4cd5-abf6-4af6a5983c81",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "21043a68-e1c8-4045-b1de-893ad0db7c09",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"sql-checkbox\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"sql-checkbox\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "8bdb7dd5-17f8-4b11-ab38-f3a37562146c"
         },
         {
           "id": "0de748b2-9711-46d5-9af2-5dca967ef7fc",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": ""
         },
@@ -8894,6 +9012,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Enter SQL",
+          "value": "",
+          "id": "b3644dff-5848-4639-8a21-d15e3c2c1ce2"
+        },
+        {
+          "command": "type",
+          "target": "id=element_enum",
+          "value": "SAVESCREENSHOT",
+          "id": "79dadcb5-cb27-405e-b839-3796331debd9"
+        },
+        {
           "id": "2803bb98-74c3-440b-8a93-513091c4cfad",
           "comment": "",
           "command": "runScript",
@@ -8902,12 +9032,16 @@
           "value": ""
         },
         {
-          "id": "560a1f8e-df4c-4bab-8a3d-7a84ca475057",
-          "comment": "",
-          "command": "click",
-          "target": "id=field_name",
-          "targets": [],
-          "value": ""
+          "command": "runScript",
+          "target": "//SETDESC:Type \"@SQLCHECKBOX\"",
+          "value": "",
+          "id": "f73fba4f-0c8f-49b1-b21a-b40a384aedac"
+        },
+        {
+          "command": "type",
+          "target": "id=field_annotation",
+          "value": "SAVESCREENSHOT",
+          "id": "89f97b1b-6679-4572-a15c-461b112cc709"
         },
         {
           "id": "068e1ec6-63c8-4750-bce5-ca22ddf06446",
@@ -8948,6 +9082,12 @@
           "target": "css=button.btn-rcgreen[onclick*=\"DataEntry/record_home.php\"]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "id": "1344819e-9bab-48d8-bfdf-377a08d68db6"
         },
         {
           "id": "5a6deda7-ed3f-42ce-87bc-6a88b6dff47c",
@@ -9110,6 +9250,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "b9f952dc-aff8-4220-a0f6-48eeefcf6fe8"
+        },
+        {
           "id": "76e452c7-f2bc-4ea6-b7bd-f06ed9ed5ddf",
           "comment": "",
           "command": "click",
@@ -9145,17 +9291,15 @@
           "id": "c9563eb6-e936-4c23-93fb-82efbe3d7291",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "23e68924-82dd-4c1a-aa2a-e23eb6395d60",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"sql-checkbox\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=sql-checkbox",
+          "value": "",
+          "id": "b82f9fc6-16c4-4fa9-b30c-d3a4a10f6531"
         },
         {
           "id": "9e58feff-03fb-4dc7-913c-98ebccc1b0f9",
@@ -9164,6 +9308,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "405faaca-8c08-4653-88d1-2ac2e32d3f39"
         },
         {
           "id": "84dde304-790e-425c-b7f1-f7d3369d1557",
@@ -9268,17 +9418,15 @@
           "id": "c046e7a9-2dc7-4f5d-8089-0223c7a4f45e",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"expanded-annotations\"]",
+          "target": "name=expanded-annotations",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "921824f7-93b4-451f-acee-7fcebceaf482",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"expanded-annotations\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"expanded-annotations\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "7d6aa860-acbf-4357-a1e9-ec0a2fce3ae0"
         },
         {
           "id": "93252cd3-3a51-4aec-abc7-5bd2e89916ef",
@@ -9449,6 +9597,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "1f8d34c9-537c-4951-a778-41e38b27f48e"
+        },
+        {
           "id": "88687b5d-6e5e-4ad5-94ea-bba35af86d9d",
           "comment": "",
           "command": "click",
@@ -9489,12 +9643,10 @@
           "value": "30000"
         },
         {
-          "id": "1ddc8dc1-d797-42a6-ba79-42000e9d14d3",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"expanded-annotations\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=expanded-annotations",
+          "value": "",
+          "id": "52fda925-0606-4750-82b6-ab61de8ce82e"
         },
         {
           "id": "12315bf7-7956-4cf7-96cc-6514803e1488",
@@ -9503,6 +9655,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "490c95a0-97be-4d68-9b39-5b172a73e723"
         },
         {
           "id": "e25095f0-9d37-4805-b721-298198ca3359",
@@ -11408,6 +11566,12 @@
           "target": "name=site_org_type",
           "targets": [],
           "value": "Example Org"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Enter image (using data URI for testing)",
+          "value": "",
+          "id": "313a5383-cae8-4083-90ce-69b915166f21"
         },
         {
           "id": "98100d7d-2d18-4dfe-b802-659fc7cdd8cb",

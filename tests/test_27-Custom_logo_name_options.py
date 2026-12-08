@@ -26,6 +26,7 @@ class Test_27_Custom_logo_name_options:
     self.driver.find_element(By.NAME, "display_project_logo_institution").find_element(By.CSS_SELECTOR, "*[value='1']").click()
     self.driver.find_element(By.NAME, "institution").send_keys("Example Institution")
     self.driver.find_element(By.NAME, "site_org_type").send_keys("Example Org")
+    self.driver.execute_script("//SETDESC:Enter image (using data URI for testing)")
     self.driver.find_element(By.NAME, "headerlogo").send_keys("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEUAAAD/gAAgfBVpAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQIHWP4DwABAQEANl9ngAAAAABJRU5ErkJggg==")
     self.driver.find_element(By.CSS_SELECTOR, "input[type=\"submit\"][value=\"Save Changes\"]").click()
     self.driver.find_element(By.LINK_TEXT, "REDCap UI Tweaker Test").click()
