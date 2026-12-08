@@ -283,6 +283,23 @@ if ( isset( $_POST['recordrow'] ) )
 				                                [ $module->getProjectId(), $recordID,
 				                                  $infoColumn['event'], $infoColumn['data'] ] )
 				                               ->fetch_assoc();
+				$formStatusIcon = '';
+				$formStatusIcon = ( $formStatus == '-' )
+				                  ? $module->getIconUrl('gray') : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '0' )
+				                  ? $module->getIconUrl('red') : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '1' )
+				                  ? $module->getIconUrl('yellow') : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '2' )
+				                  ? APP_PATH_IMAGES . 'circle_green.png' : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '0+' )
+				                  ? $module->getIconUrl('reds') : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '1+' )
+				                  ? $module->getIconUrl('yellows') : $formStatusIcon;
+				$formStatusIcon = ( $formStatus == '2+' )
+				                  ? APP_PATH_IMAGES . 'circle_green_stack.png' : $formStatusIcon;
+				$formStatusIcon = ( $formStatusIcon == '' )
+				                  ? $module->getIconUrl('blues') : $formStatusIcon;
 				echo '<a href="',
 				     $module->escape(
 				        \REDCap::evaluateLogic( '[form-url:' . $infoColumn['data'] . ']',
@@ -293,7 +310,7 @@ if ( isset( $_POST['recordrow'] ) )
 				     ( \REDCap::isLongitudinal() ?
 				       ( $module->escape( $infoColumn['header'] ) . '&#10;' ) : '' ),
 				     $module->escape( $listFormLabels[ $infoColumn['data'] ] ), $formStatusText,
-				     '">', $module->outputStatusIcon( $formStatus, true ), '</a>';
+				     '"><img src="', $formStatusIcon, '"></a>';
 				echo '<span>';
 				if ( $formHasQuery )
 				{
@@ -359,37 +376,37 @@ $infoDashboard = $listDashboards[ $selectedDashboard ];
    <tr><th colspan="2"><?php echo $GLOBALS['lang']['data_entry_178']; ?></th></tr>
    <tr>
     <td>
-     <?php $module->outputStatusIcon('0'); echo "\n"; ?>
+     <img src="<?php echo $module->getIconUrl('red'); ?>">
      <?php echo $GLOBALS['lang']['global_92'], "\n"; ?>
     </td>
     <td>
-     <?php $module->outputStatusIcon('-'); echo "\n"; ?>
+     <img src="<?php echo $module->getIconUrl('gray'); ?>">
      <?php echo $GLOBALS['lang']['global_92'], ' ', $GLOBALS['lang']['data_entry_205'], "\n"; ?>
     </td>
    </tr>
    <tr>
     <td>
-     <?php $module->outputStatusIcon('1'); echo "\n"; ?>
+     <img src="<?php echo $module->getIconUrl('yellow'); ?>">
      <?php echo $GLOBALS['lang']['global_93'], "\n"; ?>
     </td>
     <td></td>
    </tr>
    <tr>
     <td>
-     <?php $module->outputStatusIcon('2'); echo "\n"; ?>
+     <img src="<?php echo APP_PATH_IMAGES, 'circle_green.png'; ?>">
      <?php echo $GLOBALS['lang']['survey_28'], "\n"; ?>
     </td>
     <td></td>
    </tr>
    <tr>
     <td style="padding-right:8px">
-     <?php $module->outputStatusIcon('+'); echo "\n"; ?>
+     <img src="<?php echo $module->getIconUrl('blues'); ?>">
      <?php echo $GLOBALS['lang']['data_entry_281'], "\n"; ?>
     </td>
     <td>
-     <?php $module->outputStatusIcon('0+'); echo "\n"; ?>
-     <?php $module->outputStatusIcon('1+'); echo "\n"; ?>
-     <?php $module->outputStatusIcon('2+'); echo "\n"; ?>
+     <img src="<?php echo APP_PATH_IMAGES, 'circle_green_stack.png'; ?>">
+     <img src="<?php echo $module->getIconUrl('yellows'); ?>">
+     <img src="<?php echo $module->getIconUrl('reds'); ?>">
      <?php echo $GLOBALS['lang']['data_entry_282'], "\n"; ?>
     </td>
    </tr>
@@ -488,7 +505,6 @@ foreach ( $listColumns as $infoColumn )
  </tbody>
 </table>
 
-<?php $module->provideAltIcons(); ?>
 <script type="text/javascript">
  $('head').append('<style type="text/css">#ptdashboard{border-top:solid 1px #ccc;border-left:' +
                   'solid 1px #ccc;border-collapse:separate;border-spacing:0} #ptdashboard thead ' +
