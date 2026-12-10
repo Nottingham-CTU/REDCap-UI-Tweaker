@@ -28,6 +28,7 @@ class Test_21_Default_reason_for_change:
     self.driver.find_element(By.CSS_SELECTOR, "tr[data-module=\"redcap_ui_tweaker\"] button.external-modules-configure-button").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "[name=\"require-change-reason\"]")))
     self.driver.execute_script("sessionStorage.setItem('test-savedsetting',$('[name=\"require-change-reason\"]:checked').val())")
+    self.driver.execute_script("//SETDESC:Click \"Yes, on forms previously marked 'complete' only\"")
     None if (element := self.driver.find_element(By.CSS_SELECTOR, "[name=\"require-change-reason\"][value=\"2\"]")).is_selected() else element.click()
     self.driver.find_element(By.CSS_SELECTOR, "#external-modules-configure-modal .modal-footer .save").click()
     time.sleep(2)
@@ -39,9 +40,15 @@ class Test_21_Default_reason_for_change:
     time.sleep(2)
     self.driver.find_element(By.LINK_TEXT, "My Projects").click()
     self.driver.find_element(By.LINK_TEXT, "REDCap UI Tweaker RFC Test").click()
+    self.driver.find_element(By.CSS_SELECTOR, "button[onclick*=\"displayCustomizeProjPopup\"]").click()
+    self.driver.execute_script("//SETDESC:Assert 'Require a reason' checked")
+    self.driver.find_element(By.CSS_SELECTOR, "td:has(#require_change_reason)").send_keys("SAVESCREENSHOT")
     assert self.driver.find_element(By.ID, "require_change_reason").is_selected() is True
+    self.driver.find_element(By.CSS_SELECTOR, ".ui-dialog-titlebar-close").click()
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"ExternalModules/manager/project.php\"]").click()
     self.driver.find_element(By.CSS_SELECTOR, "[data-module=\"redcap_ui_tweaker\"] .external-modules-configure-button").click()
+    self.driver.execute_script("//SETDESC:Assert 'Require a reason...' checked")
+    self.driver.find_element(By.CSS_SELECTOR, "tr:has([name=\"require-change-reason-complete\"])").send_keys("SAVESCREENSHOT")
     assert self.driver.find_element(By.NAME, "require-change-reason-complete").is_selected() is True
     self.driver.find_element(By.XPATH, "//div[@id='external-modules-configure-modal']//button[contains(.,'Cancel')]").click()
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"ProjectSetup/index.php\"]").click()

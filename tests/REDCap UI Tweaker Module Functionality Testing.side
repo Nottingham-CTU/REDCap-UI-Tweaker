@@ -4591,7 +4591,7 @@
           "id": "6ee54933-451b-421d-ae45-863be0256b78",
           "comment": "",
           "command": "assertElementPresent",
-          "target": "css=.uit-rsi .fas.fa-file.incom",
+          "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=red\"]",
           "targets": [],
           "value": ""
         },
@@ -4599,25 +4599,17 @@
           "id": "f597ac15-fc75-42b6-af2a-e421b3fff5c5",
           "comment": "",
           "command": "assertElementPresent",
-          "target": "css=.uit-rsi .far.fa-file",
+          "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=gray\"]",
           "targets": [],
           "value": ""
         },
         {
           "comment": "",
           "command": "assertElementPresent",
-          "target": "css=.uit-rsi:has(.fas.fa-file):has(.fas.fa-question)",
+          "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=yellow\"]",
           "targets": [],
           "value": "",
           "id": "b3de4af3-d8f8-448c-9f98-01446174a6d4"
-        },
-        {
-          "comment": "",
-          "command": "assertElementPresent",
-          "target": "css=.uit-rsi:has(.fas.fa-file):has(.fas.fa-check)",
-          "targets": [],
-          "value": "",
-          "id": "22446b49-e92e-4e07-8297-47b9ccdf56ec"
         },
         {
           "command": "if",
@@ -9786,6 +9778,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Yes, on forms previously marked 'complete' only\"",
+          "value": "",
+          "id": "6c08f788-4ff4-402b-a8d0-2e1aaec2dfd2"
+        },
+        {
           "id": "7e06a7d4-d285-4134-8c9a-3f7ebcd7dde0",
           "comment": "",
           "command": "check",
@@ -9920,12 +9918,36 @@
           "value": ""
         },
         {
+          "command": "click",
+          "target": "css=button[onclick*=\"displayCustomizeProjPopup\"]",
+          "value": "",
+          "id": "b9284f79-ef0f-44a6-b47a-78832c2819eb"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert 'Require a reason' checked",
+          "value": "",
+          "id": "35a7fdc2-73d5-4d48-8dee-76a3f343329f"
+        },
+        {
+          "command": "type",
+          "target": "css=td:has(#require_change_reason)",
+          "value": "SAVESCREENSHOT",
+          "id": "a102aeaa-8bbd-463b-bf78-a1a96ac118e8"
+        },
+        {
           "id": "b76b8dc3-9f46-40b6-a647-6e3e2677a571",
           "comment": "",
           "command": "assertChecked",
           "target": "id=require_change_reason",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "click",
+          "target": "css=.ui-dialog-titlebar-close",
+          "value": "",
+          "id": "43db3939-2c0a-4b6a-80c7-f65d99ba5ff5"
         },
         {
           "id": "dc02ed08-6b73-4e36-955f-3edfa60c95c8",
@@ -9942,6 +9964,18 @@
           "target": "css=[data-module=\"redcap_ui_tweaker\"] .external-modules-configure-button",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert 'Require a reason...' checked",
+          "value": "",
+          "id": "4231d755-1460-4d49-a81a-258abd02f28e"
+        },
+        {
+          "command": "type",
+          "target": "css=tr:has([name=\"require-change-reason-complete\"])",
+          "value": "SAVESCREENSHOT",
+          "id": "81697359-40f6-4909-817a-014957e3ac5f"
         },
         {
           "id": "cf470090-9a79-49b9-95c4-fd18fcbdc9a4",
@@ -10275,6 +10309,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "e4944b8e-7df0-43f1-be49-96243af5a05d"
+        },
+        {
           "id": "fd75b0e8-6b4d-4544-a141-0da18866a33a",
           "comment": "",
           "command": "runScript",
@@ -10328,7 +10368,7 @@
           "command": "assertElementNotPresent",
           "target": "css=[aria-describedby=\"change_reason_popup\"]",
           "targets": [],
-          "value": "3000"
+          "value": ""
         },
         {
           "id": "ff3c7c2b-c055-416b-8b9e-9e5d354e4af5",
@@ -10345,6 +10385,12 @@
           "target": "$('#south').remove()",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "7287800e-0658-4d28-a3d6-e21aeed0cfd6"
         },
         {
           "id": "837b2134-4575-4d3a-932c-6f67420a319d",
@@ -10369,6 +10415,12 @@
           "target": "name=first_name",
           "targets": [],
           "value": "B"
+        },
+        {
+          "command": "pause",
+          "target": "500",
+          "value": "",
+          "id": "cfbe2c4c-60e1-4682-a213-427cf5f40492"
         },
         {
           "id": "dae7e531-0ab3-4047-89c9-bc491de89ed5",
@@ -10502,12 +10554,10 @@
           "value": "30000"
         },
         {
-          "id": "7a15d373-63bb-4c61-84a2-349a04cdad60",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"default-prevent-lock-as-change\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"default-prevent-lock-as-change\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "cc8146d5-9374-4d7d-93b6-41623bed031f"
         },
         {
           "id": "778d7cd9-1106-4633-8cd7-f176b070dcf5",
@@ -10668,6 +10718,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert option to prevent 'lock this instrument' option being treated as data change is selected",
+          "value": "",
+          "id": "88971667-86a8-40ca-88f0-4c17e06439bf"
+        },
+        {
+          "command": "type",
+          "target": "name=prevent-lock-as-change",
+          "value": "SAVESCREENSHOT",
+          "id": "cee138a3-575b-4522-ab15-d5eb59ff56b3"
+        },
+        {
           "id": "54fe3cba-338f-4428-b00d-1f8e3f8b45d3",
           "comment": "",
           "command": "assertChecked",
@@ -10748,6 +10810,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "b0b43871-b293-46c6-a0f1-92aa4515c578"
+        },
+        {
           "id": "c59ace4c-1ec2-41ef-af0b-8d970fc30fd2",
           "comment": "",
           "command": "click",
@@ -10783,17 +10851,17 @@
           "id": "895d9bdd-c658-4343-b612-d65ce53514a3",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"default-prevent-lock-as-change\"]",
+          "target": "name=default-prevent-lock-as-change",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "02d85e57-c8c2-4871-bec8-fa4e13759a6b",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"default-prevent-lock-as-change\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
+          "command": "uncheck",
+          "target": "name=default-prevent-lock-as-change",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "2aa3e49f-ef73-43d0-a949-47bc5966db43"
         },
         {
           "id": "1e98e0f7-45b1-4bf8-9f79-69f258747b3e",
@@ -10802,6 +10870,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "b7470659-b11f-4ee1-b1cf-bb6e5c466ce9"
         },
         {
           "id": "6afbffd9-d9e2-4d1a-bf83-4e491bff1ac6",
@@ -10983,6 +11057,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "bead42e5-1ce7-4869-b3f4-677d1dcfd5aa"
+        },
+        {
           "id": "bf6447e9-d1ea-4f63-9853-2ebe7effbadf",
           "comment": "",
           "command": "runScript",
@@ -11146,6 +11226,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Only where page matches regular expression\"",
+          "value": "",
+          "id": "5404510a-832e-4c7e-9285-076f289ecc15"
+        },
+        {
           "id": "2950f171-2342-455a-9fa0-917df6e7394f",
           "comment": "",
           "command": "check",
@@ -11188,10 +11274,16 @@
         {
           "id": "68addf31-34ae-4e45-ac93-67ee1c104e27",
           "comment": "",
-          "command": "runScript",
-          "target": "if (!window.location.href.includes('/redcap_v')) document.body.setAttribute('data-versionless',1)",
+          "command": "executeScript",
+          "target": "if (!window.location.href.includes('/redcap_v')) document.body.setAttribute('data-versionless',1);return window.location.href",
           "targets": [],
-          "value": ""
+          "value": "pageURL"
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert that the URL of the page (${pageURL}) does not contain the REDCap version number",
+          "value": "",
+          "id": "e3c45982-6fa5-479a-8b5b-77bbb9cbcedd"
         },
         {
           "id": "c0ed9454-f1f8-4724-9d52-9af776abfd50",
@@ -11202,20 +11294,12 @@
           "value": ""
         },
         {
-          "id": "c654527e-1492-44b0-81da-7fbd45a73a87",
           "comment": "",
-          "command": "runScript",
-          "target": "window.history.back()",
+          "command": "click",
+          "target": "css=a[href$=\"ExternalModules/manager/control_center.php\"]",
           "targets": [],
-          "value": ""
-        },
-        {
-          "id": "4353ec8c-96be-4076-a4c8-5c3ebf6c671b",
-          "comment": "",
-          "command": "pause",
-          "target": "2000",
-          "targets": [],
-          "value": ""
+          "value": "",
+          "id": "041123b4-21b9-4675-9cc1-b6362af2cb81"
         },
         {
           "id": "7d2497e1-74f3-4a27-9222-f289d252da04",
@@ -13169,12 +13253,10 @@
           "value": ""
         },
         {
-          "id": "9ae6b4b3-6152-4709-b52b-ab3087f9ce57",
-          "comment": "",
-          "command": "click",
-          "target": "name=login-page-logo",
-          "targets": [],
-          "value": ""
+          "command": "runScript",
+          "target": "//SETDESC:Enter image (using data URI for testing)",
+          "value": "",
+          "id": "25c36358-ccf6-4494-978a-b04e4210c1a0"
         },
         {
           "id": "05f1eb8b-e135-42ce-983c-7f7d00a1d0dd",

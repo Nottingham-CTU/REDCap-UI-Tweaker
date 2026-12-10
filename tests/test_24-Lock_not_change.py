@@ -35,6 +35,7 @@ class Test_24_Lock_not_change:
     self.driver.find_element(By.CSS_SELECTOR, "[id*=\"submit-btn-save\"]").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.execute_script("$('#south').remove()")
+    self.driver.execute_script("//SAVEDESC:Return to data entry form")
     self.driver.execute_script("window.location.href=sessionStorage.getItem('test-inputform')")
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.find_element(By.ID, "__LOCKRECORD__").click()

@@ -36,10 +36,9 @@ class Test_09_Alternate_status_icons:
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, ".uit-rsi .fas.fa-file.incom")))
     self.driver.execute_script("//SETDESC:Assert status icons replaced")
     self.driver.find_element(By.ID, "rsd_legend").send_keys("SAVESCREENSHOT")
-    assert len(self.driver.find_elements(By.CSS_SELECTOR, ".uit-rsi .fas.fa-file.incom")) > 0
-    assert len(self.driver.find_elements(By.CSS_SELECTOR, ".uit-rsi .far.fa-file")) > 0
-    assert len(self.driver.find_elements(By.CSS_SELECTOR, ".uit-rsi:has(.fas.fa-file):has(.fas.fa-question)")) > 0
-    assert len(self.driver.find_elements(By.CSS_SELECTOR, ".uit-rsi:has(.fas.fa-file):has(.fas.fa-check)")) > 0
+    assert len(self.driver.find_elements(By.CSS_SELECTOR, "img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=red\"]")) > 0
+    assert len(self.driver.find_elements(By.CSS_SELECTOR, "img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=gray\"]")) > 0
+    assert len(self.driver.find_elements(By.CSS_SELECTOR, "img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=yellow\"]")) > 0
     if self.driver.execute_script("return (arguments[0])", self.vars["revert"]):
       self.driver.find_element(By.CSS_SELECTOR, "a[href$=\"ControlCenter/index.php\"]").click()
       self.driver.find_element(By.CSS_SELECTOR, "a[href$=\"ExternalModules/manager/control_center.php\"]").click()

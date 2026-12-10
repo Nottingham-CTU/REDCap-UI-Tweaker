@@ -27,7 +27,7 @@ class Test_31_Additional_login_page_logo:
     self.driver.find_element(By.CSS_SELECTOR, "tr[data-module=\"redcap_ui_tweaker\"] button.external-modules-configure-button").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "[name=\"login-page-logo\"]")))
     self.driver.execute_script("sessionStorage.setItem('test-savedsetting',$('[name=\"login-page-logo\"]').val())")
-    self.driver.find_element(By.NAME, "login-page-logo").click()
+    self.driver.execute_script("//SETDESC:Enter image (using data URI for testing)")
     self.driver.find_element(By.NAME, "login-page-logo").send_keys("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQMAAAAl21bKAAAABlBMVEUAAAD/gAAgfBVpAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAACklEQVQIHWP4DwABAQEANl9ngAAAAABJRU5ErkJggg==")
     self.driver.find_element(By.CSS_SELECTOR, "#external-modules-configure-modal .modal-footer .save").click()
     time.sleep(2)

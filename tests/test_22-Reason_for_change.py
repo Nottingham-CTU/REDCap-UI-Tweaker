@@ -37,6 +37,7 @@ class Test_22_Reason_for_change:
     self.driver.find_element(By.CSS_SELECTOR, "[id^=\"submit-btn-save\"]").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.execute_script("$('#south').remove()")
+    self.driver.execute_script("//SAVEDESC:Return to data entry form")
     self.driver.execute_script("window.location.href=sessionStorage.getItem('test-inputform')")
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.find_element(By.NAME, "first_name").send_keys("A")
@@ -46,9 +47,11 @@ class Test_22_Reason_for_change:
     assert len(self.driver.find_elements(By.CSS_SELECTOR, "[aria-describedby=\"change_reason_popup\"]")) == 0
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.execute_script("$('#south').remove()")
+    self.driver.execute_script("//SAVEDESC:Return to data entry form")
     self.driver.execute_script("window.location.href=sessionStorage.getItem('test-inputform')")
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))
     self.driver.find_element(By.NAME, "first_name").send_keys("B")
+    time.sleep(0.5)
     self.driver.find_element(By.CSS_SELECTOR, "[id^=\"submit-btn-save\"]").click()
     assert len(self.driver.find_elements(By.CSS_SELECTOR, "[aria-describedby=\"change_reason_popup\"]")) > 0
     time.sleep(2)
