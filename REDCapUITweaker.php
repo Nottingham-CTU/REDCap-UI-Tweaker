@@ -2942,7 +2942,10 @@ $(function()
     simpleDialog( '<p>This module will alter some REDCap features by default.<br>You can ' +
                   'deactivate these features now, or later via the module system settings.</p>' +
                   '<form id="uitweak_init_config" method="post"><p><label><input type="checkbox" ' +
-                  'name="fieldtypes" value="1" checked> Amend order/placement of field types' +
+                  'name="fieldtypes" value="1" onclick="$(\'[name=&quot;fieldtypes2&quot;]\')' +
+                  '.prop(\'disabled\',!$(this).prop(\'checked\'))" checked> Amend order/placement' +
+                  ' of field types</label><br>&nbsp;&nbsp;<label><input type="checkbox" ' +
+                  'name="fieldtypes2" value="1" checked> Add option for Checkbox (Single Answer)' +
                   '</label><br><label><input type="checkbox" name="requiredfields" value="1" ' +
                   'checked> Set required status on new fields</label><br><label><input ' +
                   'type="checkbox" name="fieldannotations" value="1" checked> Set predefined ' +
@@ -2951,7 +2954,11 @@ $(function()
                   'rules to execute in real time</label><br><label><input type="checkbox" ' +
                   'name="statusicons" value="1" checked> Alternate status icons</label><br>' +
                   '<label><input type="checkbox" name="nonextrecord" value="1" checked> Remove ' +
-                  '\'Save and Go To Next Record\' submit option</label></p></form>',
+                  '\'Save and Go To Next Record\' submit option</label><br>' +
+                  '<label><input type="checkbox" name="dagconfirm" value="1" checked> Force DAG ' +
+                  'confirmation for users with more than one DAG in a project</label><br>' +
+                  '<label><input type="checkbox" name="dagsmartapos" value="1" checked> Use ' +
+                  'smart apostrophe in DAG names</label></p></form>',
                   'REDCap UI Tweaker', null, 600,
                   function() { $.post( '<?php echo $this->getUrl( 'ajax_init_config.php' ); ?>',
                                        $('#uitweak_init_config').serialize() ) } )

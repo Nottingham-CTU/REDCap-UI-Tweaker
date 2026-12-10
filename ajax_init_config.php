@@ -27,7 +27,15 @@ if ( isset( $_POST['fieldtypes'] ) )
 {
 	// Set field types order to text, notes, yes/no, radio, checkbox, slider, calculated |
 	// dropdown, true/false, upload, signature, enhanced signature.
-	$module->setSystemSetting( 'field-types-order', '1,2,7,5,6,12,3|4,8,11,9,10' );
+	if ( isset( $_POST['fieldtypes2'] ) )
+	{
+		// Include 'Checkbox (Single Answer)'.
+		$module->setSystemSetting( 'field-types-order', '1,2,7,5,6,12,3|4,8,11,9,10,0' );
+	}
+	else
+	{
+		$module->setSystemSetting( 'field-types-order', '1,2,7,5,6,12,3|4,8,11,9,10' );
+	}
 }
 
 if ( isset( $_POST['requiredfields'] ) )
@@ -73,6 +81,18 @@ else
 {
 	// REDCap default submit options.
 	$module->setSystemSetting( 'submit-option-tweak', '0' );
+}
+
+if ( isset( $_POST['dagconfirm'] ) )
+{
+	// Force DAG confirmation for users with more than one DAG in a project.
+	$module->setSystemSetting( 'dag-confirm', true );
+}
+
+if ( isset( $_POST['dagsmartapos'] ) )
+{
+	// Automatically replace apostrophe with the smart quotes equivalent when entering DAG names.
+	$module->setSystemSetting( 'dag-replace-apos', true );
 }
 
 echo 'true';
