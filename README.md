@@ -314,6 +314,10 @@ defined will show all fields from the project (subject to the user's data export
 Replaces some of the record status icons so they can be more easily distinguished by people with
 colour vision deficiency.
 
+#### Show all text in text fields when the form is locked
+Replaces the single line text fields with the text of their values when viewing a locked form, so
+all the text is always visible (i.e. it is not constrained by the size of the input box).
+
 #### Show the user's role below their username
 If the user has been added to a role within a project, show their role below their username.
 

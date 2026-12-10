@@ -1358,6 +1358,12 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			$this->provideDataQueriesBanner( $this->getSystemSetting( 'dq-form-banner-text' ) );
 		}
 
+		// Check if show all text when locked is enabled and provide its functionality if so.
+		if ( $this->getSystemSetting( 'show-all-text-when-locked' ) )
+		{
+			$this->provideShowAllTextWhenLocked();
+		}
+
 
 	}
 
@@ -3142,6 +3148,34 @@ $(function()
           vRows.eq(i).addClass('myprojstripe')
         }
       }
+    })
+  })
+</script>
+<?php
+
+	}
+
+
+
+
+
+	// Output JavaScript to show just the text value of input fields instead of the input fields
+	// when the form is locked.
+
+	function provideShowAllTextWhenLocked()
+	{
+
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    $('head').append('<style type="text/css">body:has(#lock_record_msg:not([style*="none"])) '+
+                     '#questiontable input[type="text"], body:not(:has(#lock_record_msg:not' +
+                     '([style*="none"]))) #questiontable span[data-uitweak-txt] {display:none} ' +
+                     'span[data-uitweak-txt] {word-break:break-word}</style>')
+    $('#questiontable input[type="text"]').each(function()
+    {
+      $(this).after($('<span data-uitweak-txt="1"></span>').text($(this).val()))
     })
   })
 </script>
