@@ -386,11 +386,11 @@ foreach ( $listModules as $infoModule )
 	                                       REDCapUITweaker::STL_DEL : '' );
 	$tblValStyle = $tblStyle .
 	               ( $infoModule['changed'] ? ';background:' . REDCapUITweaker::BGC_CHG : '' );
-	$valueStr = str_replace( "\n", $svbr, $module->escapeHTML( $infoModule['value'] ) );
+	$valueStr = str_replace( "\n", $svbr, $module->escape( $infoModule['value'] ) );
 	if ( $infoModule['changed'] )
 	{
 		$valueStr .= $svbr . '<span style="' . REDCapUITweaker::STL_OLD . '">' .
-		             str_replace( "\n", $svbr, $module->escapeHTML( $infoModule['oldvalue'] ) ) .
+		             str_replace( "\n", $svbr, $module->escape( $infoModule['oldvalue'] ) ) .
 		             '</span>';
 	}
 ?>
@@ -399,10 +399,10 @@ foreach ( $listModules as $infoModule )
 	// Output the module setting details.
 ?>
   <td style="<?php echo $tblStyle; ?>">
-   <?php echo $module->escapeHTML( $infoModule['module'] ), "\n"; ?>
+   <?php echo $module->escape( $infoModule['module'] ), "\n"; ?>
   </td>
   <td style="<?php echo $tblStyle; ?>">
-   <?php echo $module->escapeHTML( $infoModule['setting'] ), "\n"; ?>
+   <?php echo $module->escape( $infoModule['setting'] ), "\n"; ?>
   </td>
   <td style="<?php echo $tblValStyle; ?>">
    <?php echo $valueStr, "\n"; ?>

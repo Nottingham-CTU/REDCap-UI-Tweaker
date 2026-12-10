@@ -42,21 +42,29 @@ class Test_18_Project_simplified_views:
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"data_dictionary_codebook.php\"]").click()
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"ExternalModules/manager/project.php\"]").click()
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"DataQuality/index.php\"]").click()
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"ProjectSetup/index.php\"]").click()
     self.driver.find_element(By.ID, "setupLongiBtn").click()
@@ -69,9 +77,12 @@ class Test_18_Project_simplified_views:
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "[href*=\"ProjectSetup/index.php\"]").click()
     self.driver.find_element(By.XPATH, "//button[contains(.,'Define My Events')]").click()
+    self.driver.execute_script("//SETDESC:Click \"Delete\"")
     self.driver.find_element(By.XPATH, "(//a[contains(@onclick, 'delVisit')])[last()]").click()
     self.driver.switch_to.alert.accept()
     time.sleep(3)
@@ -82,11 +93,15 @@ class Test_18_Project_simplified_views:
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "a[href*=\"UserRights/index.php\"]").click()
     time.sleep(1)
     assert len(self.driver.find_elements(By.ID, "simplifiedView")) > 0
     self.driver.find_element(By.ID, "simplifiedView").click()
+    self.driver.execute_script("//SETDESC:Assert simplified view displayed")
+    self.driver.find_element(By.CSS_SELECTOR, "#center table[class^=\"simp\"]").send_keys("SAVESCREENSHOT")
     assert len(self.driver.find_elements(By.ID, "selectTable")) > 0
     self.driver.find_element(By.CSS_SELECTOR, "a[href$=\"ControlCenter/index.php\"]").click()
     self.driver.find_element(By.CSS_SELECTOR, "a[href$=\"ExternalModules/manager/control_center.php\"]").click()
@@ -94,5 +109,7 @@ class Test_18_Project_simplified_views:
     self.driver.find_element(By.CSS_SELECTOR, "tr[data-module=\"redcap_ui_tweaker\"] button.external-modules-configure-button").click()
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.CSS_SELECTOR, "[name=\"alerts-simplified-view\"]")))
     self.driver.execute_script("$('[name=\"alerts-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[0]);$('[name=\"codebook-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[1]);$('[name=\"extmod-simplified-view\"][value=\"'+JSON.parse(sessionStorage.getItem('test-savedsetting'))[2]+'\"').prop('checked',true);$('[name=\"quality-rules-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[3]);$('[name=\"instrument-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[4]);$('[name=\"reports-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[5]);$('[name=\"user-rights-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[6])")
+    self.driver.execute_script("//SETDESC:Reset simplified view options")
+    self.driver.find_element(By.NAME, "user-rights-simplified-view").send_keys("SAVESCREENSHOT")
     self.driver.find_element(By.CSS_SELECTOR, "#external-modules-configure-modal .modal-footer .save").click()
     time.sleep(2)

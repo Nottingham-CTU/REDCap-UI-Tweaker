@@ -273,17 +273,17 @@ foreach ( $listRules as $infoRule )
 		$tblRTEStyle = REDCapUITweaker::STL_CEL .
 		              ( $infoRule['changed_rte'] ? ';background:' . REDCapUITweaker::BGC_CHG : '' );
 	}
-	$nameStr = $module->escapeHTML( $infoRule['rule_name'] );
-	$logicStr = str_replace( "\n", $svbr, $module->escapeHTML( $infoRule['rule_logic'] ) );
+	$nameStr = $module->escape( $infoRule['rule_name'] );
+	$logicStr = str_replace( "\n", $svbr, $module->escape( $infoRule['rule_logic'] ) );
 	if ( $infoRule['changed_name'] )
 	{
 		$nameStr .= $svbr . '<span style="' . REDCapUITweaker::STL_OLD . '">' .
-		            $module->escapeHTML( $infoRule['old_name'] ) . '</span>';
+		            $module->escape( $infoRule['old_name'] ) . '</span>';
 	}
 	if ( $infoRule['changed_logic'] )
 	{
 		$logicStr .= $svbr . '<span style="' . REDCapUITweaker::STL_OLD . '">' .
-		             str_replace( "\n", $svbr, $module->escapeHTML( $infoRule['old_logic'] ) ) .
+		             str_replace( "\n", $svbr, $module->escape( $infoRule['old_logic'] ) ) .
 		             '</span>';
 	}
 ?>

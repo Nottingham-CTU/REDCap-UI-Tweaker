@@ -129,11 +129,49 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// If a report with no fields defined has previously temporarily been set to include all
+		// project fields, reset it here (this should run even if no longer on a project page).
+		if ( isset( $_SESSION['module_uitweak_remove_report_fields'] ) )
+		{
+			$this->query( 'DELETE FROM redcap_reports_fields WHERE report_id = ?',
+			              [ $_SESSION['module_uitweak_remove_report_fields'] ] );
+			unset( $_SESSION['module_uitweak_remove_report_fields'] );
+			if ( isset( $_SESSION['module_uitweak_remove_report_fields2'] ) )
+			{
+				$_SESSION['module_uitweak_remove_report_fields'] =
+					$_SESSION['module_uitweak_remove_report_fields2'];
+				unset( $_SESSION['module_uitweak_remove_report_fields2'] );
+			}
+		}
+
+
 		// Exit the function here if a system-level page.
 
 		if ( $project_id === null )
 		{
 			return;
+		}
+
+
+		// If viewing/exporting a report with no fields defined, temporarily set the report to
+		// include all project fields.
+		if ( $this->getSystemSetting( 'empty-reports-all-fields' ) &&
+		     ( ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 31 ) ==
+		         'DataExport/data_export_ajax.php' && isset( $_POST['report_id'] ) ) ||
+		       ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) ==
+		         'DataExport/report_ajax.php' && isset( $_POST['report_id'] ) ) ) &&
+		     $this->query( 'SELECT 1 FROM redcap_reports WHERE report_id = ?',
+		                   [ $_POST['report_id'] ] )->fetch_assoc() &&
+		     ! $this->query( "SELECT 1 FROM redcap_reports_fields WHERE report_id = ? " .
+		                     "AND field_name <> '' LIMIT 1",
+		                     [ $_POST['report_id'] ] )->fetch_assoc() )
+		{
+			$_SESSION['module_uitweak_remove_report_fields'] = $_POST['report_id'];
+			$_SESSION['module_uitweak_remove_report_fields2'] = $_POST['report_id'];
+			$this->query( 'INSERT INTO redcap_reports_fields (report_id, field_name, field_order)' .
+			              ' SELECT ?, field_name, field_order FROM redcap_metadata ' .
+			              'WHERE project_id = ? AND element_type <> ? ORDER BY field_order',
+			              [ $_POST['report_id'], $project_id, 'descriptive' ] );
 		}
 
 
@@ -165,6 +203,17 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// If on the record status dashboard and alternate record status dashboard is enabled, then
+		// redirect to the alternate record status dashboard.
+		if ( $this->getProjectSetting( 'alt-rsd' ) &&
+		     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 37 ) ==
+		                                                   'DataEntry/record_status_dashboard.php' )
+		{
+			header( 'Location: ' . $this->getUrl( 'record_status_dashboard.php' ) );
+			$this->exitAfterHook();
+		}
+
+
 		// If custom from addresses are allowed in alerts, and the supplied from address passes
 		// the validation, ensure the built-in validation allows the address.
 
@@ -192,10 +241,17 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		// If an edit field submission...
 		if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 21 ) == 'Design/edit_field.php' )
 		{
-			// If saving a descriptive field, ensure that the field is not set as required.
-			if ( $_POST['field_type'] == 'descriptive' )
+			// If saving a descriptive or 'advcheckbox' field,
+			// ensure that the field is not set as required.
+			if ( $_POST['field_type'] == 'descriptive' || $_POST['field_type'] == 'advcheckbox' )
 			{
 				$_POST['field_req'] = '0';
+				if ( $_POST['field_type'] == 'advcheckbox' )
+				{
+					// Set the field choices for the 'advcheckbox' field type.
+					$_POST['element_enum'] = '1, ' . $this->tt('advcheckbox1') . "\r\n0, " .
+					                         $this->tt('advcheckbox0');
+				}
 			}
 			// If the @SQLCHECKBOX action tag is enabled and saving the SQL, add the SQL to provide
 			// the combined options.
@@ -323,42 +379,36 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				}
 				$this->exitAfterHook();
 			}
-			elseif ( \REDCap::versionCompare( REDCAP_VERSION, '15.1.0', '<' ) &&
-			         isset( $_POST['action'] ) && $_POST['action'] == 'set_menu_name' &&
-			         ! isset( $_GET['internal_name'] ) &&
-			     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 24 ) == 'Design/set_form_name.php' )
+		}
+
+
+		// If preserve form labels enabled.
+
+		if ( $this->getSystemSetting( 'preserve-form-labels' ) )
+		{
+			if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 34 ) ==
+			     'Design/zip_instrument_download.php' )
 			{
-				$this->renameForm( $_POST['page'], $_POST['menu_description'] );
-				echo $this->escapeHTML( strip_tags( $_POST['page'] ) ), "\n",
-				     $this->escapeHTML( strip_tags( $_POST['menu_description'] ) );
-				$this->exitAfterHook();
-			}
-			if ( $this->getSystemSetting( 'preserve-form-labels' ) )
-			{
-				if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 34 ) ==
-				     'Design/zip_instrument_download.php' )
+				foreach ( ['redcap_metadata', 'redcap_metadata_temp'] as $metadataTable )
 				{
-					foreach ( ['redcap_metadata', 'redcap_metadata_temp'] as $metadataTable )
-					{
-						$this->query( 'UPDATE ' . $metadataTable .
-						              ' SET misc = concat(\'##UITweaker-FormName:\',' .
-						              'form_menu_description,\'\n\',ifnull(misc,\'\')) ' .
-						              'WHERE project_id = ? AND form_name = ? ' .
-						              'AND form_menu_description IS NOT NULL',
-						              [ $project_id, $_GET['page'] ] );
-					}
+					$this->query( 'UPDATE ' . $metadataTable .
+					              ' SET misc = concat(\'##UITweaker-FormName:\',' .
+					              'form_menu_description,\'\n\',ifnull(misc,\'\')) ' .
+					              'WHERE project_id = ? AND form_name = ? ' .
+					              'AND form_menu_description IS NOT NULL',
+					              [ $project_id, $_GET['page'] ] );
 				}
-				elseif ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 7 ) == 'Design/' )
+			}
+			elseif ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 7 ) == 'Design/' )
+			{
+				foreach ( ['redcap_metadata', 'redcap_metadata_temp'] as $metadataTable )
 				{
-					foreach ( ['redcap_metadata', 'redcap_metadata_temp'] as $metadataTable )
-					{
-						$this->query( 'UPDATE ' . $metadataTable .
-						              ' SET form_menu_description = regexp_substr(substring(misc,' .
-						              '22),\'[^\n]+$\',1,1,\'m\'), misc = regexp_replace(misc,' .
-						              '\'^[^\n]+\n\',\'\') WHERE project_id = ? AND ' .
-						              'form_menu_description IS NOT NULL AND left(misc,21) = ' .
-						              '\'##UITweaker-FormName:\'', [ $project_id ] );
-					}
+					$this->query( 'UPDATE ' . $metadataTable .
+					              ' SET form_menu_description = regexp_substr(substring(misc,' .
+					              '22),\'[^\n]+$\',1,1,\'m\'), misc = regexp_replace(misc,' .
+					              '\'^[^\n]+\n\',\'\') WHERE project_id = ? AND ' .
+					              'form_menu_description IS NOT NULL AND left(misc,21) = ' .
+					              '\'##UITweaker-FormName:\'', [ $project_id ] );
 				}
 			}
 		}
@@ -392,29 +442,12 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
-		// If viewing/exporting a report with no fields defined, temporarily set the report to
-		// include all project fields.
-		if ( isset( $_SESSION['module_uitweak_remove_report_fields'] ) )
+		// Replace apostrophes in DAG names with smart quotes.
+		if ( $this->getSystemSetting( 'dag-replace-apos' ) &&
+		     $this->isRoute('DataAccessGroupsController:ajax') && isset( $_GET['action'] ) &&
+		     in_array( $_GET['action'], [ 'add', 'rename' ] ) )
 		{
-			$this->query( 'DELETE FROM redcap_reports_fields WHERE report_id = ?',
-			              [ $_SESSION['module_uitweak_remove_report_fields'] ] );
-			unset( $_SESSION['module_uitweak_remove_report_fields'] );
-		}
-		if ( ( ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 31 ) ==
-		         'DataExport/data_export_ajax.php' && isset( $_POST['report_id'] ) ) ||
-		       ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) ==
-		         'DataExport/report_ajax.php' && isset( $_POST['report_id'] ) ) ) &&
-		     $this->query( 'SELECT 1 FROM redcap_reports WHERE report_id = ?',
-		                   [ $_POST['report_id'] ] )->fetch_assoc() &&
-		     ! $this->query( "SELECT 1 FROM redcap_reports_fields WHERE report_id = ? " .
-		                     "AND field_name <> '' LIMIT 1",
-		                     [ $_POST['report_id'] ] )->fetch_assoc() )
-		{
-			$_SESSION['module_uitweak_remove_report_fields'] = $_POST['report_id'];
-			$this->query( 'INSERT INTO redcap_reports_fields (report_id, field_name, field_order)' .
-			              ' SELECT ?, field_name, field_order FROM redcap_metadata ' .
-			              'WHERE project_id = ? ORDER BY field_order',
-			              [ $_POST['report_id'], $project_id ] );
+			$_POST['item'] = str_replace( "'", '’', $_POST['item'] );
 		}
 
 	}
@@ -571,7 +604,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				echo '<script type="text/javascript">$(function(){$(\'#container\')',
 				     '.css(\'background\',$(\'#container\').css(\'background\')' ,
 				     '.replace(\'rgba(0, 0, 0, 0)\',\'\')+\',url("',
-				     $this->escapeHTML( $this->getSystemSetting( 'login-page-logo' ) ),
+				     $this->escape( $this->getSystemSetting( 'login-page-logo' ) ),
 				     '") top right no-repeat\')})</script>';
 			}
 			return;
@@ -588,6 +621,26 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		}
 
 
+		// Hide REDCap+ items in the project or control center navigation.
+
+		if ( $this->getSystemSetting( 'hide-redcap-plus' ) )
+		{
+			$this->provideHideREDCapPlus();
+		}
+
+
+		// Remove highlight from the latest upgrade version.
+
+		if ( $this->getSystemSetting( 'no-highlight-upgrade-version' ) &&
+		     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 23 ) == 'ControlCenter/index.php' )
+		{
+			echo '<script type="text/javascript">$(function(){$(\'.redcap-updates-list button.' .
+			     'btn-success\').removeClass(\'btn-success\').addClass(\'btn-defaultrc\');' .
+			     '$(\'.redcap-updates-list .text-successrc\').removeClass(\'text-successrc\')})' .
+			     '</script>';
+		}
+
+
 		// Provide the initial configuration dialog.
 
 		if ( isset( $_SESSION['module_uitweak_system_enable'] ) )
@@ -601,6 +654,21 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		if ( $project_id === null )
 		{
 			return;
+		}
+
+
+		// All pages, if the force DAG confirmation option is enabled.
+		// Note: If 'Required DAG Selection' module is enabled on the project, this will take
+		// priority and REDCap UI Tweaker will not provide a DAG confirmation option.
+		if ( $this->getSystemSetting( 'dag-confirm' ) &&
+		     ( ! isset( $_SESSION['module_uitweak_dag_confirm'] ) ||
+		       $_SESSION['module_uitweak_dag_confirm'] != $project_id ) )
+		{
+			if ( ! $this->isModuleEnabled( 'required_dag_selection', $project_id ) )
+			{
+				$this->provideDAGConfirm();
+			}
+			$_SESSION['module_uitweak_dag_confirm'] = $project_id;
 		}
 
 
@@ -647,6 +715,15 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		if ( $this->getSystemSetting( 'hide-suggest-feature' ) )
 		{
 			$this->provideHideSuggestFeature();
+		}
+
+
+		// All pages, if the Project Dashboards navigation section is hidden.
+
+		if ( $this->getProjectSetting( 'hide-project-dashboards' ) )
+		{
+			echo '<script type="text/javascript">$(\'#dashboard_panel\').css(\'display\',\'none\')',
+			     '</script>';
 		}
 
 
@@ -722,7 +799,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		if ( substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 26 ) == 'Design/online_designer.php' )
 		{
 
-			if ( isset( $_GET[ 'page' ] ) && $_GET[ 'page' ] != '' )
+			if ( isset( $_GET['page'] ) && $_GET['page'] != '' )
 			{
 
 				// Provide the expanded field annotations.
@@ -737,6 +814,23 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 						$listFieldAnnotations[ $fieldName ] = $infoField['field_annotation'];
 					}
 					$this->provideExpandedAnnotations( $listFieldAnnotations );
+				}
+
+
+				// Provide the descriptive templates.
+
+				if ( $this->getSystemSetting( 'descriptive-templates' ) )
+				{
+					$listNames = $this->getSystemSetting( 'descriptive-template-name' );
+					$listStarts = $this->getSystemSetting( 'descriptive-template-start' );
+					$listEnds = $this->getSystemSetting( 'descriptive-template-end' );
+					$listTemplates = [];
+					foreach ( $listNames as $i => $name )
+					{
+						$listTemplates[] = [ 'name' => $name, 'start' => $listStarts[ $i ],
+						                     'end' => $listEnds[ $i ] ];
+					}
+					$this->provideDescriptiveTemplates( $listTemplates );
 				}
 
 
@@ -759,7 +853,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				{
 					if ( $this->getSystemSetting( 'version-fields' ) )
 					{
-						$this->provideHideFirstAddField( $this->escapeHTML( $_GET['page'] ) );
+						$this->provideHideFirstAddField( $this->escape( $_GET['page'] ) );
 					}
 					if ( $this->getSystemSetting( 'fields-form-name-prefix' ) )
 					{
@@ -794,7 +888,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 						echo '<script type="text/javascript">$(function(){alert(\'The following ' .
 						     'fields on this form are using the\\nold @SQLCHECKBOX ' .
 						     'implementation:\\n';
-						echo $this->escapeHTML( implode( '\\n', $listFieldsSQLChkbx ) );
+						echo $this->escape( implode( '\\n', $listFieldsSQLChkbx ) );
 						echo '\\n\\nIt is recommended that you update this form\\nto use the ' .
 						     'new @SQLCHECKBOX implementation.\')})</script>';
 					}
@@ -807,6 +901,12 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				if ( $this->getSystemSetting( 'custom-alert-sender' ) )
 				{
 					$this->provideCustomAlertSender( 'ASI' );
+				}
+
+				// Provide Delete ASI option if enabled.
+				if ( $this->getSystemSetting( 'asi-delete' ) )
+				{
+					$this->provideDeleteASI();
 				}
 
 				// Provide static form variable names.
@@ -963,6 +1063,23 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 
 
 
+		// If the edit report page, and reports with no defined fields should show all fields, then
+		// ensure the report can be saved with no fields.
+
+		if ( $this->getSystemSetting( 'empty-reports-all-fields' ) &&
+		     substr( PAGE_FULL, strlen( APP_PATH_WEBROOT ), 20 ) == 'DataExport/index.php' &&
+		     isset( $_GET['report_id'] ) && isset( $_GET['addedit'] ) )
+		{
+			echo '<script type="text/javascript">',
+			     '$(function(){var vOldValidateCreateReport=validateCreateReport;',
+			     'validateCreateReport=function(){$(\'body\').append(\'<input type="hidden" ',
+			     'class="field-hidden" value="_temp">\');return vOldValidateCreateReport()}',
+			     '})',
+			     "</script>\n";
+		}
+
+
+
 		// If report namespacing is in effect.
 		if ( $this->reportNamespacing )
 		{
@@ -1046,7 +1163,7 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 				{
 					$infoField['field_label'] = substr( $infoField['field_label'], 0, 75 ) . '...';
 				}
-				$listFields[ $fieldName ] = $this->escapeHTML( $infoField['field_label'] );
+				$listFields[ $fieldName ] = $this->escape( $infoField['field_label'] );
 			}
 			$this->provideChangesList( array_keys( $listFields ), $listFields );
 		}
@@ -1210,6 +1327,13 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 			$this->provideLockBlankForm();
 		}
 
+		// Always hide the section nav when adding data using the Instance Table external module.
+		if ( isset( $_GET['extmod_instance_table'] ) )
+		{
+			echo '<script type="text/javascript">$(\'#formSectionNavigator\')',
+			     '.css(\'display\',\'none\')</script>';
+		}
+
 		// Check if the @SQLCHECKBOX action tag is enabled and provide its functionality if so.
 		if( $this->getSystemSetting( 'sql-checkbox' ) )
 		{
@@ -1220,6 +1344,24 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 		if( $this->getSystemSetting( 'buttononly' ) )
 		{
 			$this->provideButtonOnly( $record, $event_id, $instrument, $repeat_instance );
+		}
+
+		// If the outstanding data queries banner is enabled then display it if applicable.
+		if ( $this->getSystemSetting( 'dq-form-banner' ) &&
+		     $this->query( 'SELECT 1 FROM redcap_data_quality_status WHERE project_id = ? AND ' .
+		                   'record = ? AND event_id = ? AND field_name IN( SELECT field_name ' .
+		                   'FROM redcap_metadata WHERE project_id = ? AND form_name = ? ) AND ' .
+		                   'instance = ? AND query_status = ? LIMIT 1',
+		                   [ $project_id, $record, $event_id, $project_id, $instrument,
+		                     $repeat_instance, 'OPEN' ] )->fetch_assoc() )
+		{
+			$this->provideDataQueriesBanner( $this->getSystemSetting( 'dq-form-banner-text' ) );
+		}
+
+		// Check if show all text when locked is enabled and provide its functionality if so.
+		if ( $this->getSystemSetting( 'show-all-text-when-locked' ) )
+		{
+			$this->provideShowAllTextWhenLocked();
 		}
 
 
@@ -1496,26 +1638,14 @@ class REDCapUITweaker extends \ExternalModules\AbstractExternalModule
 
 
 
-	// Escapes text for inclusion in HTML.
-
-	function escapeHTML( $text )
-	{
-		return htmlspecialchars( $text, ENT_QUOTES );
-	}
-
-
-
-
-
 	// Escapes text string for inclusion in JavaScript.
 
 	function escapeJSString( $text )
 	{
-		return '"' . $this->escapeHTML( substr( json_encode( (string)$text,
-		                                                     JSON_HEX_QUOT | JSON_HEX_APOS |
-		                                                     JSON_HEX_TAG | JSON_HEX_AMP |
-		                                                     JSON_UNESCAPED_SLASHES ),
-		                                        1, -1 ) ) . '"';
+		return '"' . $this->escape( substr( json_encode( (string)$text,
+		                                                 JSON_HEX_QUOT | JSON_HEX_APOS |
+		                                                 JSON_HEX_TAG | JSON_HEX_AMP ),
+		                                    1, -1 ) ) . '"';
 	}
 
 
@@ -2125,6 +2255,63 @@ $(function()
 
 
 
+	// Output JavaScript to prompt the user to confirm their DAG.
+
+	function provideDAGConfirm()
+	{
+		if ( \UserRights::isImpersonatingUser() )
+		{
+			return;
+		}
+		$dagID = $GLOBALS['user_rights']['group_id'];
+		$dagID = ( $dagID == '' ) ? '0' : \REDCap::getGroupNames( true, $dagID );
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    if ( $('#dag-switcher-change-button').length > 0 )
+    {
+      $('#dag-switcher-change-select').prepend('<option value="<?php echo $dagID; ?>"></option>')
+                                      .val('<?php echo $dagID; ?>')
+      $('#dag-switcher-change-select option').first()
+        .text($('#dag-switcher-current-dag-block b').text())
+      $('#dag-switcher-change-button').trigger('click')
+      $('[aria-describedby="dag-switcher-change-dialog"]')
+        .find('.close-button, .ui-dialog-titlebar-close').css('display','none')
+    }
+  })
+</script>
+<?php
+	}
+
+
+
+
+
+	// Output JavaScript to show the outstanding data queries banner.
+
+	function provideDataQueriesBanner( $bannerText )
+	{
+		if ( $bannerText == '' )
+		{
+			$bannerText = 'There are outstanding data queries for this form.';
+		}
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    $('#form-title').after($('<div class="yellow"></div>').html('<img src="<?php
+		echo APP_PATH_WEBROOT; ?>/Resources/images/exclamation_orange.png"> <?php
+		echo $this->escape( $bannerText ); ?>'))
+  })
+</script>
+<?php
+	}
+
+
+
+
+
 	// Output JavaScript to enable Data Resolution Workflow / provide default missing data codes.
 
 	function provideDefaultCustom( $dataResolutionWorkflow, $missingDataCodes, $reasonForChange )
@@ -2152,8 +2339,7 @@ $(function()
 		}
 		if ( $missingDataCodes != '' )
 		{
-			$defaultCodes =
-				str_replace( ["\r\n","\n"], '\\n', $this->escapeHTML( $missingDataCodes ) );
+			$defaultCodes = str_replace( ["\r\n","\n"], '\\n', $this->escape( $missingDataCodes ) );
 ?>
       if ( $('#missing_data_codes').val() == '' )
       {
@@ -2170,6 +2356,54 @@ $(function()
 ?>
       $('#customizeprojectform').submit()
     }, 1000 )
+  })
+</script>
+<?php
+	}
+
+
+
+
+
+	// Output JavaScript to provide a link to delete an existing Automated Survey Invitation.
+
+	function provideDeleteASI()
+	{
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    var vOldSetUpConditionalInvites = setUpConditionalInvites
+    setUpConditionalInvites = function( survey_id, event_id, form )
+    {
+      var vAddDelLink = function()
+      {
+        if ( $('[aria-describedby="popupSetUpCondInvites"]').length == 0 )
+        {
+          setTimeout( vAddDelLink, 500 )
+        }
+        else if ( $('#condSurvPopupActiveBox.gray').length == 0 )
+        {
+          $('#condSurvPopupActiveBox .boldish')
+            .append($('<a href="#" style="color:#c00;float:right">Delete ASI</a>')
+                      .on('click', function(ev)
+                                   {
+                                     ev.preventDefault()
+                                     if ( confirm('Are you sure you want to delete this ASI?') )
+                                     {
+                                       showProgress(true)
+                                       $.post( '<?php echo $this->getUrl('ajax_asi_del.php'); ?>',
+                                               { 'survey_id' : survey_id, 'event_id' : event_id },
+                                               function() { window.location.reload() } )
+                                     }
+                                   }
+                         )
+                   )
+        }
+      }
+      setTimeout( vAddDelLink, 500 )
+      return vOldSetUpConditionalInvites( survey_id, event_id, form )
+    }
   })
 </script>
 <?php
@@ -2380,11 +2614,69 @@ $(function()
 
 
 
+	// Output JavaScript to provide the descriptive field templates.
+
+	function provideDescriptiveTemplates( $listTemplates )
+	{
+		$listTemplates =
+			$this->escapeJSString( json_encode( $listTemplates, JSON_UNESCAPED_SLASHES ) );
+
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    var vListTemplates = JSON.parse(<?php echo $listTemplates; ?>)
+    $('#field_label').closest('div').before('<div class="mod-uitweaker-descft"></div>')
+    $('.mod-uitweaker-descft').css('float','right').css('margin-right','15px')
+    var vDescFTSelect = $('<select><option value="">Templates...</option></select>')
+    vDescFTSelect.css('font-size','0.9em')
+    for ( var i = 0; i < vListTemplates.length; i++ )
+    {
+      vDescFTSelect.append( $('<option></option>').text( vListTemplates[i]['name'] ).val( ''+(i+1) )
+                                                  .attr( 'data-start', vListTemplates[i]['start'] )
+                                                  .attr( 'data-end', vListTemplates[i]['end'] ) )
+    }
+    vDescFTSelect.on('change', function()
+    {
+      if ( $(this).val() == '' )
+      {
+        return
+      }
+      var vOption = $(this).find('option[value="' + $(this).val() + '"]')
+      $('#field_label').val( vOption.attr('data-start') +
+                             $('<span></span>').text( $('#field_label').val() ).html() +
+                             vOption.attr('data-end') )
+      vDescFTSelect.val('')
+      $('#field_label_rich_text_checkbox').prop('checked', true)
+      REDCap.toggleFieldLabelRichText()
+    })
+    $('.mod-uitweaker-descft').append( vDescFTSelect )
+    setInterval(function() {
+      if ( $('#field_type').val() == 'descriptive' &&
+           ! $('#field_label_rich_text_checkbox').prop('checked') )
+      {
+        $('.mod-uitweaker-descft').css('display', '')
+      }
+      else
+      {
+        $('.mod-uitweaker-descft').css('display', 'none')
+      }
+    }, 500 )
+  })
+</script>
+<?php
+
+	}
+
+
+
+
+
 	// Output JavaScript to provide the expanded annotations on the form designer.
 
 	function provideExpandedAnnotations( $listAnnotations )
 	{
-		$listAnnotations = array_map( function( $i ) { return trim( $this->escapeHTML( $i ) ); },
+		$listAnnotations = array_map( function( $i ) { return trim( $this->escape( $i ) ); },
 		                              $listAnnotations );
 
 ?>
@@ -2601,6 +2893,25 @@ $(function()
 
 
 
+	// Output JavaScript to hide the REDCap plus navigation items.
+
+	function provideHideREDCapPlus()
+	{
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    $('head').append('<style type="text/css">.menubox .hang:has(.redcap-plus-badge),' +
+                     '.cc_menu_item:has(.redcap-plus-badge){display:none}</style>')
+  })
+</script>
+<?php
+	}
+
+
+
+
+
 	// Output JavaScript to hide the 'suggest a new feature' link.
 
 	function provideHideSuggestFeature()
@@ -2631,7 +2942,10 @@ $(function()
     simpleDialog( '<p>This module will alter some REDCap features by default.<br>You can ' +
                   'deactivate these features now, or later via the module system settings.</p>' +
                   '<form id="uitweak_init_config" method="post"><p><label><input type="checkbox" ' +
-                  'name="fieldtypes" value="1" checked> Amend order/placement of field types' +
+                  'name="fieldtypes" value="1" onclick="$(\'[name=&quot;fieldtypes2&quot;]\')' +
+                  '.prop(\'disabled\',!$(this).prop(\'checked\'))" checked> Amend order/placement' +
+                  ' of field types</label><br>&nbsp;&nbsp;<label><input type="checkbox" ' +
+                  'name="fieldtypes2" value="1" checked> Add option for Checkbox (Single Answer)' +
                   '</label><br><label><input type="checkbox" name="requiredfields" value="1" ' +
                   'checked> Set required status on new fields</label><br><label><input ' +
                   'type="checkbox" name="fieldannotations" value="1" checked> Set predefined ' +
@@ -2640,7 +2954,11 @@ $(function()
                   'rules to execute in real time</label><br><label><input type="checkbox" ' +
                   'name="statusicons" value="1" checked> Alternate status icons</label><br>' +
                   '<label><input type="checkbox" name="nonextrecord" value="1" checked> Remove ' +
-                  '\'Save and Go To Next Record\' submit option</label></p></form>',
+                  '\'Save and Go To Next Record\' submit option</label><br>' +
+                  '<label><input type="checkbox" name="dagconfirm" value="1" checked> Force DAG ' +
+                  'confirmation for users with more than one DAG in a project</label><br>' +
+                  '<label><input type="checkbox" name="dagsmartapos" value="1" checked> Use ' +
+                  'smart apostrophe in DAG names</label></p></form>',
                   'REDCap UI Tweaker', null, 600,
                   function() { $.post( '<?php echo $this->getUrl( 'ajax_init_config.php' ); ?>',
                                        $('#uitweak_init_config').serialize() ) } )
@@ -2837,6 +3155,34 @@ $(function()
           vRows.eq(i).addClass('myprojstripe')
         }
       }
+    })
+  })
+</script>
+<?php
+
+	}
+
+
+
+
+
+	// Output JavaScript to show just the text value of input fields instead of the input fields
+	// when the form is locked.
+
+	function provideShowAllTextWhenLocked()
+	{
+
+?>
+<script type="text/javascript">
+  $(function()
+  {
+    $('head').append('<style type="text/css">body:has(#lock_record_msg:not([style*="none"])) '+
+                     '#questiontable input[type="text"], body:not(:has(#lock_record_msg:not' +
+                     '([style*="none"]))) #questiontable span[data-uitweak-txt] {display:none} ' +
+                     'span[data-uitweak-txt] {word-break:break-word}</style>')
+    $('#questiontable input[type="text"]').each(function()
+    {
+      $(this).after($('<span data-uitweak-txt="1"></span>').text($(this).val()))
     })
   })
 </script>
@@ -3508,54 +3854,12 @@ $(function()
 
 	function provideStaticFormVarName()
 	{
+		$formVarFieldDesc = $this->escape( $GLOBALS['lang']['design_1370'] );
+		$formVarFieldPH = preg_replace( '/[,].*/', '...', $formVarFieldDesc );
 ?>
 <script type="text/javascript">
   $(function()
   {
-<?php
-		if ( \REDCap::versionCompare( REDCAP_VERSION, '15.1.0', '<' ) )
-		{
-?>
-    if ( status == '0' )
-    {
-      $('#table-forms_surveys tr').find('td:eq(1)').each(function()
-      {
-        var vFormLink = $(this).find('a.formLink')
-        var vFormName = vFormLink.find('span[id^="formlabel-"]').attr('id').substring(10)
-        vFormLink.after( ' <i>(' + vFormName + ')</i>' )
-        vFormLink.css('display', 'inline-block')
-        var vSaveBtn = $(this).find( '#form_menu_save_btn-' + vFormName )
-        var vChgName = $('<a href="#"><i class="fas fa-pencil-alt fs8"></i></a>')
-        vChgName.attr('title', 'Edit form variable name')
-        vChgName.click(function()
-        {
-          var vNewFormName = prompt( 'New form variable name for ' + vFormName, vFormName )
-          if ( vNewFormName !== null && vNewFormName !== '' )
-          {
-            $.post( app_path_webroot + 'Design/set_form_name.php?internal_name=1&pid=' + pid,
-                    { page: vFormName, action: 'set_menu_name', menu_description: vNewFormName },
-                    function ( vResult )
-                    {
-                      var vUpdatedFormName = vResult.replace( /\n.*$/s, '' )
-                      var vNewFormLabel = $( '#form_menu_description_input-' + vFormName ).val()
-                      $.post( app_path_webroot + 'Design/set_form_name.php?pid=' + pid,
-                              { page: vUpdatedFormName, action: 'set_menu_name',
-                                menu_description: vNewFormLabel },
-                              function ()
-                              {
-                                window.location.reload()
-                              })
-                    } )
-          }
-          return false
-        })
-        vSaveBtn.after( vChgName )
-        vSaveBtn.after( ' &nbsp;&nbsp;' )
-      })
-    }
-<?php
-		}
-?>
     var vAddNewFormReveal = addNewFormReveal
     var vAddNewForm = addNewForm
     var vClickedBtnName = ''
@@ -3564,9 +3868,11 @@ $(function()
       vAddNewFormReveal( vFormName )
       var vCreateBtn = $( '#new-' + vFormName + ' [type="button"]' )
       vCreateBtn.before( '<br><span style="margin:0 5px 0 25px;font-weight:bold">' +
-                         'Form variable name:</span>' )
+                         'Form name:</span>' )
       var vFormVarField = $( '<input type="text" class="x-form-text x-form-field" ' +
-                             'style="font-size:13px;" id="new_form_var-' + vFormName + '">' )
+                             'style="font-size:13px;" id="new_form_var-' + vFormName + '" ' +
+                             'title="<?php echo $formVarFieldDesc; ?>" ' +
+                             'placeholder="<?php echo $formVarFieldPH; ?>">' )
       vFormVarField.keyup( function()
       {
         var vVal = $(this).val()
@@ -3616,7 +3922,7 @@ $(function()
 	function provideThemeBanner( $text, $fg, $bg )
 	{
 		$text = str_replace( '[redcap-version]', $GLOBALS['redcap_version'], $text );
-		$text = $this->escapeJSString( $this->escapeHTML( $text ) );
+		$text = $this->escapeJSString( $this->escape( $text ) );
 		$fg = $this->escapeJSString( '#' . $fg );
 		$bg = $this->escapeJSString( '#' . $bg );
 ?>
@@ -3700,7 +4006,7 @@ $(function()
 			return;
 		}
 
-		$roleName = $this->escapeHTML( $userRights['role_name'] );
+		$roleName = $this->escape( $userRights['role_name'] );
 
 ?>
 <script type="text/javascript">
@@ -3713,8 +4019,8 @@ $(function()
     var vUserIcon = $( $('#username-reference').parent().find('i.fa-lock').prop('outerHTML')
                        ).attr('style','opacity:0').prop('outerHTML')
     var vRoleName = $('<div style="' + $('#username-reference').parent().attr('style') + '">' +
-                      vUserIcon + 'Role: <span id="user-role-name" style="' +
-                      $('#username-reference').attr('style') +
+                      vUserIcon + 'Role: <span class="mod-uitweak-user-role-name" ' +
+                      'id="user-role-name" style="' + $('#username-reference').attr('style') +
                       '"><?php echo $roleName; ?></span></div>')
     vRoleName.css('margin-top','-5px')
     if ( $('#impersonate-user-select').length == 0 || $('#impersonate-user-select').val() == '' )
@@ -3796,7 +4102,8 @@ $(function()
 
 	function rearrangeFieldTypes( $fieldTypesOrder )
 	{
-		if ( ! preg_match( '/^[1-9][0-9]?([,][1-9][0-9]?)*([|][1-9][0-9]?([,][1-9][0-9]?)*)?$/',
+		if ( ! preg_match( '/^(0|([1-9][0-9]?))([,](0|([1-9][0-9]?)))*' .
+		                   '([|](0|([1-9][0-9]?))([,](0|([1-9][0-9]?)))*)?$/',
 		                   $fieldTypesOrder ) )
 		{
 			return;
@@ -3829,10 +4136,21 @@ $(function()
             $( '<optgroup label="Headers and Descriptions"></optgroup>' )
       var vOtherTypeList =
             $( '<optgroup label="Other Field Types"></optgroup>' )
+      var vAdvcheckboxOption =
+            $( '<option value="advcheckbox">Checkbox (Single Answer)</option>' )
+      vAdvcheckboxOption.on('click', function()
+      {
+        $('#div_element_enum').css('display','none')
+      })
 <?php
 
 		foreach ( $fieldTypesCommon as $fieldTypeCode )
 		{
+			if ( $fieldTypeCode == '0' )
+			{
+				echo "        vCommonTypeList.append( vAdvcheckboxOption )\n";
+				continue;
+			}
 			$fieldTypesUsed[$fieldTypeCode] = true;
 
 ?>
@@ -3845,6 +4163,11 @@ $(function()
 		}
 		foreach ( $fieldTypesOther as $fieldTypeCode )
 		{
+			if ( $fieldTypeCode == '0' )
+			{
+				echo "        vOtherTypeList.append( vAdvcheckboxOption )\n";
+				continue;
+			}
 			$fieldTypesUsed[$fieldTypeCode] = true;
 
 ?>
@@ -3880,6 +4203,15 @@ $(function()
       if ( vTypeValue != 'file' )
       {
         vTypeList.val( vTypeValue )
+      }
+      var vOldOpenAddQuesForm = openAddQuesForm
+      openAddQuesForm = function ( ...vParams )
+      {
+        vOldOpenAddQuesForm( ...vParams )
+        if ( vParams[1] == 'advcheckbox' )
+        {
+          $('#div_element_enum').css('display','none')
+        }
       }
     }, 800 )
   })
@@ -4089,15 +4421,15 @@ $(function()
     }
   }
   $(function(){
-    $('img[src$="circle_red_stack.png"], img[src$="circle_yellow_stack.png"], ' +
-      'img[src$="circle_blue_stack.png"]').on('click',
-      function(){setTimeout(vFuncNewIcons,500);setTimeout(vFuncNewIcons,1000)})
     var vShowInstSel = showFormInstanceSelector
     showFormInstanceSelector = function ( ...vInstSelArgs )
     {
       vShowInstSel( ...vInstSelArgs )
       vFuncNewIcons()
-      setTimeout( function() {vFuncNewIcons()}, 300 )
+      for ( var i = 100; i <= 1000; i += 100 )
+      {
+        setTimeout( function() {vFuncNewIcons()}, i )
+      }
     }
   })
   $(vFuncNewIcons)

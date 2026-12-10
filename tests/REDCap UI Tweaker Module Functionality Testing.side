@@ -20,7 +20,7 @@
           "id": "95d1e61b-f693-4aa1-b0f1-9589c48a9e44",
           "comment": "",
           "command": "runScript",
-          "target": "if(window.location.hostname=='127.0.0.1'){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":\"admin\",\"pass1\":\"abc123\",\"user2\":\"user\",\"pass2\":\"abc123\"}));document.body.setAttribute('data-setdetails',1)}else{simpleDialog('<table><tr><td>Administrator username</td><td><input type=\"text\" name=\"test-user1\"></td></tr><tr><td>Administrator password</td><td><input type=\"password\" name=\"test-pass1\"></td></tr><tr><td>Standard user username</td><td><input type=\"text\" name=\"test-user2\"></td></tr><tr><td>Standard user password</td><td><input type=\"password\" name=\"test-pass2\"></td></tr></table><p>Standard user must not be currently assigned to any projects.</p>','Enter user credentials',null,null,function(){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":$('[name=\"test-user1\"]').val(),\"pass1\":$('[name=\"test-pass1\"]').val(),\"user2\":$('[name=\"test-user2\"]').val(),\"pass2\":$('[name=\"test-pass2\"]').val()}));document.body.setAttribute('data-setdetails',1)});$('[name=\"test-user1\"]').val($('#username-reference').text())}",
+          "target": "if(window.location.hostname=='127.0.0.1'){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":\"admin\",\"pass1\":\"abc123\",\"user2\":\"user1\",\"pass2\":\"abc123\"}));document.body.setAttribute('data-setdetails',1)}else{simpleDialog('<table><tr><td>Administrator username</td><td><input type=\"text\" name=\"test-user1\"></td></tr><tr><td>Administrator password</td><td><input type=\"password\" name=\"test-pass1\"></td></tr><tr><td>Standard user username</td><td><input type=\"text\" name=\"test-user2\"></td></tr><tr><td>Standard user password</td><td><input type=\"password\" name=\"test-pass2\"></td></tr></table><p>Standard user must not be currently assigned to any projects.</p>','Enter user credentials',null,null,function(){sessionStorage.setItem('test-userdetails',JSON.stringify({\"user1\":$('[name=\"test-user1\"]').val(),\"pass1\":$('[name=\"test-pass1\"]').val(),\"user2\":$('[name=\"test-user2\"]').val(),\"pass2\":$('[name=\"test-pass2\"]').val()}));document.body.setAttribute('data-setdetails',1)});$('[name=\"test-user1\"]').val($('#username-reference').text())}",
           "targets": [],
           "value": ""
         },
@@ -1135,25 +1135,23 @@
           "id": "07ab9977-9bd9-4539-a3e4-502b0fa475e7",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"field-types-order\"]",
+          "target": "name=field-types-order",
           "targets": [],
           "value": "10000"
         },
         {
-          "id": "b25e15a9-8114-487f-934a-280495bec891",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"field-types-order\"]').val())",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"field-types-order\"]').val()",
+          "value": "origFieldTypes",
+          "id": "3ee95182-5849-4bde-878d-6bd90b8f448e"
         },
         {
           "id": "0868161d-deb8-4d55-96c2-4820d1d084a5",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"field-types-order\"]').val('1,7|3,8')",
+          "command": "type",
+          "target": "name=field-types-order",
           "targets": [],
-          "value": ""
+          "value": "1,7|3,8"
         },
         {
           "id": "919d4810-3d1a-45d9-afa0-26c0071aca1f",
@@ -1220,6 +1218,18 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert correct field types displayed",
+          "value": "",
+          "id": "ac80c06e-d36a-4499-b22a-432edcde7477"
+        },
+        {
+          "command": "type",
+          "target": "id=field_type",
+          "value": "SAVESCREENSHOT",
+          "id": "4459c00f-c352-4f33-b17c-305df70eca65"
+        },
+        {
           "id": "d5a7f138-ed92-436c-b1d3-e5abf7f55551",
           "comment": "",
           "command": "runScript",
@@ -1279,17 +1289,17 @@
           "id": "71b8ba95-4b5a-444a-a510-039c0e46c32f",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"field-types-order\"]",
+          "target": "name=field-types-order",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "a4abfb5c-d84f-44de-a9dc-56634e7c144c",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"field-types-order\"]').val('2,4|6,9')",
+          "command": "type",
+          "target": "name=field-types-order",
           "targets": [],
-          "value": ""
+          "value": "2,4|6,9",
+          "id": "914cea3d-1959-49c4-b040-fa87b9d54bca"
         },
         {
           "id": "4c8f59c1-952c-44cd-8fe8-46f0b5b09bf4",
@@ -1356,6 +1366,18 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert correct field types displayed",
+          "value": "",
+          "id": "058af69c-d18c-4d93-b732-9b018fe557c4"
+        },
+        {
+          "command": "type",
+          "target": "id=field_type",
+          "value": "SAVESCREENSHOT",
+          "id": "8f05231f-bc6e-44ff-b80e-2144201f633d"
+        },
+        {
           "id": "1535b050-2ced-45e1-b202-ae726941f5ce",
           "comment": "",
           "command": "runScript",
@@ -1415,17 +1437,15 @@
           "id": "edf8c2ed-dc78-430a-8d21-3ea0f1b9d3af",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"field-types-order\"]",
+          "target": "name=field-types-order",
           "targets": [],
           "value": "10000"
         },
         {
-          "id": "c666a893-841a-4b63-a76f-c73e8c780daf",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"field-types-order\"]').val(sessionStorage.getItem('test-savedsetting'))",
-          "targets": [],
-          "value": ""
+          "command": "type",
+          "target": "name=field-types-order",
+          "value": "${origFieldTypes}",
+          "id": "66144c57-9856-49de-a134-d4f3231895ce"
         },
         {
           "id": "881b385d-f63a-43d1-b2a2-ba97908977f3",
@@ -1545,10 +1565,16 @@
         {
           "id": "ec5b0ac2-302b-49d4-8e04-637af7a31d39",
           "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"field-default-required\"]:checked').val())",
+          "command": "executeScript",
+          "target": "return $('[name=\"field-default-required\"]:checked').val()",
           "targets": [],
-          "value": ""
+          "value": "origFieldReq"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Yes\"",
+          "value": "",
+          "id": "25ea8afb-5242-457c-8dcf-8754069f0acd"
         },
         {
           "id": "dbd48b8f-24b6-452a-8202-8e230e3b4933",
@@ -1631,6 +1657,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert field is defaulting to required",
+          "value": "",
+          "id": "28aeb764-5c2a-49a9-a3ee-f679d950482e"
+        },
+        {
           "id": "2ca4e25b-44e9-436e-acf7-3e01cb019931",
           "comment": "",
           "command": "runScript",
@@ -1663,6 +1695,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert field is defaulting to not required",
+          "value": "",
+          "id": "9dc73b54-4bde-4399-832a-9dcae46474b2"
+        },
+        {
           "id": "a1c161ed-a0aa-4980-a341-5b7db283564a",
           "comment": "",
           "command": "runScript",
@@ -1693,6 +1731,12 @@
           "target": "500",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert field is defaulting to required",
+          "value": "",
+          "id": "8f934280-057b-4cf1-85ed-f5bc38fb4bfb"
         },
         {
           "id": "cd3a065b-45fe-4ecd-bfda-ebf5430dcc3d",
@@ -1735,6 +1779,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert field is defaulting to not required",
+          "value": "",
+          "id": "e762aa54-9fbe-4b35-8191-306840b4a321"
+        },
+        {
           "id": "add5bf7f-1fdd-49b1-a8e4-ac256b02d195",
           "comment": "",
           "command": "runScript",
@@ -1765,6 +1815,12 @@
           "target": "500",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert field is defaulting to required",
+          "value": "",
+          "id": "b406693f-2fa9-45cb-aed2-10e4bb3e3d71"
         },
         {
           "id": "7383bdff-e58b-4ca0-9ce5-73441897a5d6",
@@ -1831,12 +1887,18 @@
           "value": "30000"
         },
         {
-          "id": "eccc6929-02fb-4205-a778-b1d7befdcba9",
-          "comment": "",
           "command": "runScript",
-          "target": "$('[name=\"field-default-required\"][value=\"'+sessionStorage.getItem('test-savedsetting')+'\"]').click()",
+          "target": "//SETDESC:Restore original setting",
+          "value": "",
+          "id": "605fcad2-ec04-49e7-95f6-9e37e458e74a"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=[name=\"field-default-required\"][value=\"${origFieldReq}\"]",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "c2132837-d118-4bf1-975f-441e4d63ad5d"
         },
         {
           "id": "a435901e-1aa1-48c3-bc2f-ca70cafe8ecd",
@@ -1954,12 +2016,10 @@
           "value": "30000"
         },
         {
-          "id": "c5e6a8b6-8961-4221-ad4f-d8b2a9a3c4bc",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"predefined-annotations\"]').val())",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"predefined-annotations\"]').val()",
+          "value": "origPredef",
+          "id": "f68d7813-9058-4bd9-ac51-dc2bdcf68775"
         },
         {
           "id": "9fc6ecb8-dece-44d7-b3f1-3de2138f68dd",
@@ -1968,6 +2028,18 @@
           "target": "$('[name=\"predefined-annotations\"]').val(decodeURIComponent('Annotation1%0aAnnotation2%0aAnnotation3'))",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Enter predefined annotations",
+          "value": "",
+          "id": "89e9bf5b-de6a-4d06-b7dd-f786208ed196"
+        },
+        {
+          "command": "type",
+          "target": "name=predefined-annotations",
+          "value": "SAVESCREENSHOT",
+          "id": "d5fbfb5f-235c-4710-a933-7810de41709e"
         },
         {
           "id": "efa28e2d-fdca-456e-bcc3-4b8d38179260",
@@ -2042,6 +2114,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert the predefined annotation drop-down is present",
+          "value": "",
+          "id": "9de49f12-8c0a-419c-8daa-a2c002f12f67"
+        },
+        {
           "id": "32dafea2-1a9f-4a56-a66b-f272971c6a86",
           "comment": "",
           "command": "assertElementPresent",
@@ -2080,6 +2158,18 @@
           "target": "css=body[data-annotated]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert \"Annotation1\" entered in field annotation box",
+          "value": "",
+          "id": "93e1365e-e53c-41ba-a9c7-c6e53929a11e"
+        },
+        {
+          "command": "type",
+          "target": "id=field_annotation",
+          "value": "SAVESCREENSHOT",
+          "id": "0c014bc3-6226-4001-af69-4602bef2b320"
         },
         {
           "id": "caf24d2a-ae73-40d5-8c8d-b9e6114cbcc6",
@@ -2130,12 +2220,16 @@
           "value": "30000"
         },
         {
-          "id": "786dcefe-fb70-40ae-9315-c549789327c8",
-          "comment": "",
-          "command": "executeScript",
-          "target": "$('[name=\"predefined-annotations\"]').val(sessionStorage.getItem('test-savedsetting'))",
-          "targets": [],
-          "value": ""
+          "command": "runScript",
+          "target": "//SETDESC:Restore original setting",
+          "value": "",
+          "id": "0b7f8337-c77a-4469-aba8-4838fcb99352"
+        },
+        {
+          "command": "type",
+          "target": "name=predefined-annotations",
+          "value": "${origPredef}",
+          "id": "5f71d98c-6d76-4874-a9e5-71a70a62eae4"
         },
         {
           "id": "36194115-c134-4445-b36a-6656c014bc68",
@@ -2261,12 +2355,10 @@
           "value": "30000"
         },
         {
-          "id": "2b8aa486-3f5a-4912-90f2-1af36b5e5ee0",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"sql-descriptive\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"sql-descriptive\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "3a6b2eb5-d017-4572-9daf-864dee907389"
         },
         {
           "id": "d79cc3d1-6481-4f2c-bd55-485c4db85c9c",
@@ -2357,6 +2449,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Enter SQL",
+          "value": "",
+          "id": "6e3f6dfb-8ba5-47e7-8a0d-5c4b96fe416e"
+        },
+        {
+          "command": "type",
+          "target": "id=element_enum",
+          "value": "SAVESCREENSHOT",
+          "id": "07f5c040-bd46-4f54-8b4b-f8977ba0b029"
+        },
+        {
           "id": "bf24ac0c-15eb-4b9e-992e-be7e89debfe5",
           "comment": "",
           "command": "type",
@@ -2413,6 +2517,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Enter SQL",
+          "value": "",
+          "id": "a557ce84-502d-4b5f-8228-1b480390d20c"
+        },
+        {
+          "command": "type",
+          "target": "id=element_enum",
+          "value": "SAVESCREENSHOT",
+          "id": "b071f983-c352-4f7f-a14c-feb739974445"
+        },
+        {
           "id": "8c2b4a59-696c-4abb-8ed7-0fb3a8644b57",
           "comment": "",
           "command": "type",
@@ -2459,6 +2575,18 @@
           "target": "css=body[data-hassqldesc]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert description text rendered correctly from SQL output",
+          "value": "",
+          "id": "b01a37cf-e294-4301-8454-fabb2ebbb735"
+        },
+        {
+          "command": "type",
+          "target": "css=#sql1-tr .labelrc",
+          "value": "SAVESCREENSHOT",
+          "id": "5c36e7eb-77d7-4841-86d3-edbca0ff4504"
         },
         {
           "id": "8cfac078-7e5a-4647-ac7b-c5ebb4683f12",
@@ -2531,6 +2659,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "a9779aff-68ad-43fb-887d-6021142a287f"
+        },
+        {
           "id": "de953cfe-104a-432e-a769-fb40813950ca",
           "comment": "",
           "command": "click",
@@ -2571,12 +2705,10 @@
           "value": "30000"
         },
         {
-          "id": "2f423069-4b43-4ac2-8ff9-32e893282aed",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"sql-descriptive\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "css=[name=\"sql-descriptive\"]",
+          "value": "",
+          "id": "46f826e8-a147-4375-bc05-df690db1056b"
         },
         {
           "id": "24273d3e-023e-4140-b2e9-b0cedca6f04f",
@@ -2585,6 +2717,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "e2009c5e-6098-4a23-bc25-7de5734f7f43"
         },
         {
           "id": "504eb301-aaa7-499f-932d-3e64b8a926f8",
@@ -2702,12 +2840,10 @@
           "value": "30000"
         },
         {
-          "id": "11a3afc9-d05c-41e8-8f01-d7d5f9af7251",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"data-res-workflow\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"data-res-workflow\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "ea952774-46c8-4b20-9a75-02a605942499"
         },
         {
           "id": "ad7881fb-9333-4ca4-ad4e-2129fa726315",
@@ -2730,14 +2866,6 @@
           "comment": "",
           "command": "pause",
           "target": "2000",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "8d2d2b5e-8d8e-49a9-b518-5e1205a8f212",
-          "comment": "",
-          "command": "click",
-          "target": "linkText=My Projects",
           "targets": [],
           "value": ""
         },
@@ -2844,12 +2972,36 @@
           "value": ""
         },
         {
+          "command": "click",
+          "target": "css=button[onclick*=\"displayCustomizeProjPopup\"]",
+          "value": "",
+          "id": "f8c7318b-aa98-4803-9923-65594b034bbe"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert Data Resolution Workflow selected",
+          "value": "",
+          "id": "7cddd92a-48af-469d-882b-1ad46702fcae"
+        },
+        {
+          "command": "type",
+          "target": "id=data_resolution_enabled",
+          "value": "SAVESCREENSHOT",
+          "id": "623f4704-cdbb-429c-bd1f-4bb9cfc14705"
+        },
+        {
           "id": "509d85ae-dab5-4192-bbf7-a1b77b842a9f",
           "comment": "",
           "command": "assertSelectedValue",
           "target": "id=data_resolution_enabled",
           "targets": [],
           "value": "2"
+        },
+        {
+          "command": "click",
+          "target": "css=.ui-dialog-titlebar-close",
+          "value": "",
+          "id": "ef34c9ca-c52f-480c-b4af-a8fe28df5820"
         },
         {
           "id": "6ef4858a-613c-42f0-9d9e-5d2bea076610",
@@ -2900,6 +3052,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "fb33f0fe-8081-49da-b1c8-891125438a71"
+        },
+        {
           "id": "4af32d21-c236-4689-955c-88c2233c0b42",
           "comment": "",
           "command": "click",
@@ -2940,12 +3098,10 @@
           "value": "30000"
         },
         {
-          "id": "bdf56c41-d1bb-4fb9-aa36-560b0d9b736c",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"data-res-workflow\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "css=[name=\"data-res-workflow\"]",
+          "value": "",
+          "id": "185a447e-fd3b-4c33-b28f-00a3d39e9d1d"
         },
         {
           "id": "73984ee7-3bf0-480d-a64c-7b0da9b91234",
@@ -2954,6 +3110,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "242897f9-c682-4b7b-809b-4d70ce4c5b2c"
         },
         {
           "id": "33d1d107-aff9-4398-a4ff-a8b49c9bc1d7",
@@ -3103,14 +3265,6 @@
           "value": ""
         },
         {
-          "id": "1d8b49cd-e963-432f-93e8-5dd1474956c4",
-          "comment": "",
-          "command": "click",
-          "target": "linkText=My Projects",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "6552e5cf-2b10-4802-8c2c-f4465f08956d",
           "comment": "",
           "command": "click",
@@ -3213,12 +3367,36 @@
           "value": ""
         },
         {
+          "command": "click",
+          "target": "css=button[onclick*=\"displayCustomizeProjPopup\"]",
+          "value": "",
+          "id": "42d49044-653e-4bf4-8788-499bf8fc31f8"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert Missing Data Codes entered",
+          "value": "",
+          "id": "33fa51e0-14c3-4daf-bfd4-23ccae845e8e"
+        },
+        {
+          "command": "type",
+          "target": "id=missing_data_codes",
+          "value": "SAVESCREENSHOT",
+          "id": "17175665-d18b-44fb-b369-29facaad148d"
+        },
+        {
           "id": "d4628ce1-b0bd-4f29-bc8c-755fa108b492",
           "comment": "",
           "command": "assertValue",
           "target": "id=missing_data_codes",
           "targets": [],
           "value": "ND, Not done"
+        },
+        {
+          "command": "click",
+          "target": "css=.ui-dialog-titlebar-close",
+          "value": "",
+          "id": "ff7f8800-ec07-4519-af65-c925dfe534df"
         },
         {
           "id": "fd35c758-8149-4ee1-8482-08fb31aa32dd",
@@ -3309,12 +3487,36 @@
           "value": "30000"
         },
         {
+          "command": "if",
+          "target": "$('[name=\"missing-data-codes\"]').val() != sessionStorage.getItem('test-savedsetting')",
+          "value": "",
+          "id": "8345af1b-3c5c-4e6c-809a-2336281fe4e7"
+        },
+        {
           "id": "4b691263-60fd-4bf0-9003-69273b109fff",
           "comment": "",
           "command": "runScript",
           "target": "$('[name=\"missing-data-codes\"]').val(sessionStorage.getItem('test-savedsetting'))",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset Default Missing Data Codes",
+          "value": "",
+          "id": "5584a30f-88f8-4e23-b2b4-b4de15abb15a"
+        },
+        {
+          "command": "type",
+          "target": "name=missing-data-codes",
+          "value": "SAVESCREENSHOT",
+          "id": "b37c8b38-d42d-4555-be8b-2d1aa5311eea"
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "12100191-5808-4df8-9af2-423177fc0555"
         },
         {
           "id": "dc6a4d11-8971-45d8-848a-af048d998134",
@@ -3432,12 +3634,10 @@
           "value": "30000"
         },
         {
-          "id": "54cd451e-9740-4ecf-a2be-b6c932d8181b",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"dq-real-time\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"dq-real-time\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "8bc29be7-cd34-434c-9019-1817c24bef2f"
         },
         {
           "id": "5cac563c-92da-47b9-95f4-c2ce3c5f0128",
@@ -3496,12 +3696,32 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert that the \"Execute in real time\" option is checked",
+          "value": "",
+          "id": "79cca415-69ae-4071-b2fe-07233771be7d"
+        },
+        {
           "id": "414333a0-1aa9-410b-abcf-af79c6d1f639",
+          "comment": "",
+          "command": "type",
+          "target": "id=rulerte_id_0",
+          "targets": [],
+          "value": "SAVESCREENSHOT"
+        },
+        {
           "comment": "",
           "command": "assertChecked",
           "target": "id=rulerte_id_0",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "1ec17516-ee3f-405a-b43f-0db8dccb8db6"
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "c5d9ba2e-c0bc-4462-9faa-f064fab34667"
         },
         {
           "id": "6155a5c6-e59e-47f2-aa09-21e1a0e299e9",
@@ -3544,12 +3764,10 @@
           "value": "30000"
         },
         {
-          "id": "34d681c6-65eb-4dab-9fd8-67b07436cd17",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"dq-real-time\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "css=[name=\"dq-real-time\"]",
+          "value": "",
+          "id": "92ae87f4-952b-4e28-9f3d-311db7355a7f"
         },
         {
           "id": "572ac08c-4246-4db3-863e-01eb3a0c2019",
@@ -3558,6 +3776,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "0d6286e5-48b8-44a9-bacf-ec630ed5ac4f"
         },
         {
           "id": "839f4ec8-8572-4891-816c-fd4c11903be3",
@@ -3747,12 +3971,36 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Type \"Example data quality rule\"",
+          "value": "",
+          "id": "45f381a0-a610-4b79-ab7e-24229fc8e01d"
+        },
+        {
+          "command": "type",
+          "target": "id=input_rulename_id_0",
+          "value": "SAVESCREENSHOT",
+          "id": "3b5d2818-290b-4897-a698-73a732e53a10"
+        },
+        {
           "id": "7900cf8e-f735-4abe-a938-6b774b9c4257",
           "comment": "",
           "command": "runScript",
           "target": "$('#input_rulelogic_id_0').val(\"[first_name]='DQTest'\")",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Type \"[first_name]='DQTest'\"",
+          "value": "",
+          "id": "939f8a0b-82ae-4bb7-9968-8a32c3ed0509"
+        },
+        {
+          "command": "type",
+          "target": "id=input_rulelogic_id_0",
+          "value": "SAVESCREENSHOT",
+          "id": "51d30fce-1fed-4b9c-a970-b5f086d27792"
         },
         {
           "id": "bbcf30e3-b92e-41ca-87f9-fc2a66a6629d",
@@ -3883,12 +4131,36 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert notification header is \"CustomDQHeader\"",
+          "value": "",
+          "id": "7fc0cbb5-0fd7-404f-b389-8a9c452d1e2d"
+        },
+        {
+          "command": "type",
+          "target": "css=.ui-dialog-title",
+          "value": "SAVESCREENSHOT",
+          "id": "5c25e240-e9d5-4c23-af2d-456935ad7003"
+        },
+        {
           "id": "3c91a055-0cff-4061-abf0-c5f72e01715c",
           "comment": "",
           "command": "assertElementPresent",
           "target": "xpath=//span[@class='ui-dialog-title'][contains(.,'CustomDQHeader')]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert notification text is \"CustomDQBodyStandard\"",
+          "value": "",
+          "id": "8b0ef26d-a882-4506-ac32-2dff002a9f15"
+        },
+        {
+          "command": "type",
+          "target": "css=.ui-dialog-title",
+          "value": "SAVESCREENSHOT",
+          "id": "75e3523a-5a19-4571-a106-adaef1f3c1b9"
         },
         {
           "id": "ac8f7f84-11f4-4908-b3f2-6ed2a43b2726",
@@ -4011,12 +4283,36 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert notification header is \"CustomDQHeader\"",
+          "value": "",
+          "id": "e5f77b09-b558-4e53-9e45-50909ea4f5c8"
+        },
+        {
+          "command": "type",
+          "target": "css=.ui-dialog-title",
+          "value": "SAVESCREENSHOT",
+          "id": "d44cc64c-4808-4311-ac2d-6ef2ac09b400"
+        },
+        {
           "id": "3c7b1786-6024-4d69-93b8-79a52d1f65cc",
           "comment": "",
           "command": "assertElementPresent",
           "target": "xpath=//span[@class='ui-dialog-title'][contains(.,'CustomDQHeader')]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert notification text is \"CustomDQBodyDRW\"",
+          "value": "",
+          "id": "4e0f0b19-5533-4445-9c16-45e58e1a0fd9"
+        },
+        {
+          "command": "type",
+          "target": "css=.ui-dialog-title",
+          "value": "SAVESCREENSHOT",
+          "id": "d726d1d7-69aa-4e70-aa75-5b9fdcc1d755"
         },
         {
           "id": "dba9efd3-8cc9-49ae-90c9-bf219fac0abb",
@@ -4078,9 +4374,21 @@
           "id": "ee73ba14-0781-4108-9b2d-688abf5cddb5",
           "comment": "",
           "command": "runScript",
-          "target": "$('[name=\"dq-notify-header\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).header);$('[name=\"dq-notify-body\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).body);$('[name=\"dq-notify-body-drw\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).bodydrw)",
+          "target": "$('[name=\"dq-notify-body-drw\"]')[0].scrollIntoView({block:\"nearest\",inline:\"nearest\"});$('[name=\"dq-notify-header\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).header);$('[name=\"dq-notify-body\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).body);$('[name=\"dq-notify-body-drw\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting')).bodydrw)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset DQ notification text",
+          "value": "",
+          "id": "e1b480d1-2c73-4759-8327-f3489780582b"
+        },
+        {
+          "command": "type",
+          "target": "name=dq-notify-body",
+          "value": "SAVESCREENSHOT",
+          "id": "503ae6d0-daff-462c-b6ba-353d6503a3f4"
         },
         {
           "id": "c02ab00b-c387-4b19-aae0-07db7e46c2d3",
@@ -4206,12 +4514,10 @@
           "value": "30000"
         },
         {
-          "id": "ed0887a6-9bb0-416d-ac49-39130651ac59",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"alternate-status-icons\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"alternate-status-icons\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "921b9f9b-d907-4925-9a6f-488620a2dc5f"
         },
         {
           "id": "c414489c-31ee-46ed-b46e-0e8697c3d929",
@@ -4265,9 +4571,21 @@
           "id": "c8795cf0-73c6-4bd4-a0f5-a617f9c72ebe",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=red\"]",
+          "target": "css=.uit-rsi .fas.fa-file.incom",
           "targets": [],
           "value": "30000"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert status icons replaced",
+          "value": "",
+          "id": "2ce3ffd7-7d6b-4846-a280-9c35596fa5e8"
+        },
+        {
+          "command": "type",
+          "target": "id=rsd_legend",
+          "value": "SAVESCREENSHOT",
+          "id": "36da685c-9796-4c13-aeff-5395fc312029"
         },
         {
           "id": "6ee54933-451b-421d-ae45-863be0256b78",
@@ -4284,6 +4602,20 @@
           "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=gray\"]",
           "targets": [],
           "value": ""
+        },
+        {
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "css=img[src*=\"ExternalModules\"][src*=\"prefix=redcap_ui_tweaker\"][src*=\"page=status_icon\"][src*=\"icon=yellow\"]",
+          "targets": [],
+          "value": "",
+          "id": "b3de4af3-d8f8-448c-9f98-01446174a6d4"
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "68edada2-ae0e-4e1d-9957-da1e21daf1ca"
         },
         {
           "id": "db8a7c13-5413-4ecf-a47a-8703008bbcb8",
@@ -4326,12 +4658,10 @@
           "value": "30000"
         },
         {
-          "id": "f22c09bb-44fc-4c64-ac92-b4871b236d28",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"alternate-status-icons\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "css=[name=\"alternate-status-icons\"]",
+          "value": "",
+          "id": "04971eca-5edb-4b8e-aa1d-fb277cb6fee4"
         },
         {
           "id": "6ebba558-5d09-4ebc-bf7e-919bdbd3e353",
@@ -4340,6 +4670,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "e76ee695-015c-4037-8245-8ee1b5de22cd"
         },
         {
           "id": "55415f59-0bca-4b20-be6c-4c2625689f16",
@@ -4449,12 +4785,10 @@
           "value": "30000"
         },
         {
-          "id": "9c8c8a75-06d5-4679-bd76-36e967131a8f",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"show-role-name\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"show-role-name\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "bb1f94df-8c98-426e-aaba-b5b41f8dcf26"
         },
         {
           "id": "02669924-6065-42b4-9f24-3891957488c7",
@@ -4513,6 +4847,24 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert role name is displayed",
+          "value": "",
+          "id": "7cb17e60-615a-49e2-a250-f74a5776743c"
+        },
+        {
+          "command": "type",
+          "target": "id=user-role-name",
+          "value": "SAVESCREENSHOT",
+          "id": "5f7ef347-3bd9-4f8c-ae47-3f338e0ca4c4"
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "dfe9ca35-a29c-4a7d-bebd-754569f09c44"
+        },
+        {
           "id": "70caaee5-b063-4060-8193-d5f9776433fd",
           "comment": "",
           "command": "click",
@@ -4553,12 +4905,10 @@
           "value": "30000"
         },
         {
-          "id": "77433b8f-e56d-44aa-83ed-749ef30f5d0f",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"show-role-name\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "css=[name=\"show-role-name\"]",
+          "value": "",
+          "id": "d3ad5dd2-dcf8-40e6-9990-de5b5f3cf3ca"
         },
         {
           "id": "01881781-ea9a-4796-b41b-1a87f6ad455b",
@@ -4567,6 +4917,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "b5da5fc6-c7d5-410e-bc26-3c6ebe224aed"
         },
         {
           "id": "46cdd72f-b674-41d7-b6f5-25088289bb36",
@@ -4700,6 +5056,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Select option",
+          "value": "",
+          "id": "cbf3be8c-5e2a-4792-8752-dce302ac207b"
+        },
+        {
+          "command": "type",
+          "target": "css=input[name=\"hide-contact-admin\"][value=\"all\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "be605443-8fa0-4e4a-84de-573a8e29d222"
+        },
+        {
           "id": "cceb1945-4525-4d71-80e7-1271ea29327e",
           "comment": "",
           "command": "executeScript",
@@ -4740,6 +5108,12 @@
           "value": ""
         },
         {
+          "command": "pause",
+          "target": "500",
+          "value": "",
+          "id": "dacc4c29-f028-4830-8a26-98bb4de5069d"
+        },
+        {
           "id": "d07c47da-1a1b-4762-a9e8-5c01fb451650",
           "comment": "",
           "command": "runScript",
@@ -4756,6 +5130,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert presence of top link",
+          "value": "",
+          "id": "02eceb99-71d7-4162-922b-33959c93f5ad"
+        },
+        {
+          "command": "type",
+          "target": "id=menu-div",
+          "value": "SAVESCREENSHOT",
+          "id": "8395510c-d597-4dae-b38e-3f30d7a132cb"
+        },
+        {
           "id": "cdd6e3d0-6eff-436b-a086-ffa598c8249c",
           "comment": "",
           "command": "assertElementPresent",
@@ -4770,6 +5156,18 @@
           "target": "",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert absence of top link",
+          "value": "",
+          "id": "2016d093-b7a6-4c1c-a33a-6ed39ba00d96"
+        },
+        {
+          "command": "type",
+          "target": "id=menu-div",
+          "value": "SAVESCREENSHOT",
+          "id": "3edeedb6-6e6f-4c57-97bc-361a9418c02e"
         },
         {
           "id": "ddba7363-16c2-4f41-a9ee-083f54f83c67",
@@ -4796,6 +5194,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert presence of bottom link",
+          "value": "",
+          "id": "8c0fa2bc-f4e1-4ba7-8447-bd7979fa4b7f"
+        },
+        {
+          "command": "type",
+          "target": "css=#help_panel .menubox",
+          "value": "SAVESCREENSHOT",
+          "id": "a86deebe-c91d-48b2-ab25-2c556ca7f1ab"
+        },
+        {
           "id": "373eccdf-7db2-4b52-8e88-1b78adc6af9f",
           "comment": "",
           "command": "assertElementPresent",
@@ -4810,6 +5220,18 @@
           "target": "",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert absence of bottom link",
+          "value": "",
+          "id": "423b7923-6404-45ca-9085-b7dc2a366094"
+        },
+        {
+          "command": "type",
+          "target": "css=#help_panel .menubox",
+          "value": "SAVESCREENSHOT",
+          "id": "ee413e46-baf6-4eba-a32c-55071c7695ff"
         },
         {
           "id": "ee1def76-88b9-45e8-acb6-3e37ec8e3d90",
@@ -4890,6 +5312,18 @@
           "target": "$('[name=\"hide-contact-admin\"][value=\"'+sessionStorage.getItem('test-savedsetting')+'\"]').prop('checked',true)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset option",
+          "value": "",
+          "id": "75f14872-9375-42f3-9535-cdbb49eab4f1"
+        },
+        {
+          "command": "type",
+          "target": "css=input[name=\"hide-contact-admin\"][value=\"all\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "e2906589-4a6d-47ad-a5e1-8846d05c577f"
         },
         {
           "id": "563e6e6c-c37e-44f1-b433-9d8d9104582b",
@@ -5002,23 +5436,21 @@
           "id": "36189c78-97c9-4297-8e74-f561dfa157ff",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"hide-suggest-feature\"]",
+          "target": "name=hide-suggest-feature",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "9028aa97-9026-4577-aaa5-fec98282bb03",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"hide-suggest-feature\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"hide-suggest-feature\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "90286b6d-c794-453a-9c6a-52dd5837cfd3"
         },
         {
           "id": "b410e646-0990-4d47-b88c-674649c118c4",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"hide-suggest-feature\"]",
+          "target": "name=hide-suggest-feature",
           "targets": [],
           "value": ""
         },
@@ -5055,6 +5487,12 @@
           "value": ""
         },
         {
+          "command": "pause",
+          "target": "500",
+          "value": "",
+          "id": "fbbc0894-44ae-4493-aea1-230933bf119d"
+        },
+        {
           "id": "2f516e4d-7d86-448c-bd16-36b2bc2661d1",
           "comment": "",
           "command": "runScript",
@@ -5063,12 +5501,30 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert absence of suggest feature link",
+          "value": "",
+          "id": "d02116d0-5c25-4b5b-86f4-720f11824500"
+        },
+        {
+          "command": "type",
+          "target": "css=#help_panel .menubox",
+          "value": "SAVESCREENSHOT",
+          "id": "0def3b2e-859b-421b-a02c-35b90a1c981f"
+        },
+        {
           "id": "9479dba1-079a-4e99-9fe7-6011859d79c8",
           "comment": "",
           "command": "assertElementPresent",
           "target": "css=body[data-featurelink]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "a93675c4-8e00-4fc7-bb4a-f4b50383d503"
         },
         {
           "id": "7b71b877-d238-492c-b6ea-70b5ffcb11fc",
@@ -5113,8 +5569,8 @@
         {
           "id": "fab3926e-6932-4bf8-8e43-6ee8703dafbd",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"hide-suggest-feature\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
+          "command": "uncheck",
+          "target": "name=hide-suggest-feature",
           "targets": [],
           "value": ""
         },
@@ -5125,6 +5581,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "5e134eeb-583c-494c-96c7-0fabb7420e26"
         },
         {
           "id": "dbcfbe59-41fe-41ed-9748-282e81524463",
@@ -5242,18 +5704,16 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Defined submit options\"",
+          "value": "",
+          "id": "ad30310c-9af7-4bdb-ba93-55d20a7555d5"
+        },
+        {
           "id": "a0941385-d183-4f34-8e74-09fdb1b3f105",
           "comment": "",
           "command": "click",
           "target": "css=[name=\"submit-option-tweak\"][value=\"2\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
-          "id": "4db6c2c3-112d-47d4-8280-82659eb11cc5",
-          "comment": "",
-          "command": "click",
-          "target": "css=[name=\"submit-option-define\"]",
           "targets": [],
           "value": ""
         },
@@ -5332,8 +5792,8 @@
         {
           "id": "d7d4b7b2-48be-42dc-9bdc-453cb447d5dd",
           "comment": "",
-          "command": "runScript",
-          "target": "openAddQuesForm('comments','textarea',0,'0')",
+          "command": "click",
+          "target": "css=#comments-tr [data-field-action=\"edit-field\"]",
           "targets": [],
           "value": ""
         },
@@ -5352,6 +5812,18 @@
           "target": "$('#field_annotation').val('@SAVEOPTIONS=\\'continue,exitrecord\\'')",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Type \"@SAVEOPTIONS='continue,exitrecord'\"",
+          "value": "",
+          "id": "ad477cd3-57cd-4762-8f87-f56817e242e8"
+        },
+        {
+          "command": "type",
+          "target": "id=field_annotation",
+          "value": "SAVESCREENSHOT",
+          "id": "0cf32987-1050-404e-b74a-eef5b21d09d1"
         },
         {
           "id": "1eb6a66b-ea4c-4c7d-b124-7d1fc73374fc",
@@ -5392,6 +5864,18 @@
           "target": "css=body[data-submitoptions]",
           "targets": [],
           "value": "30000"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert submit options specified in system settings displayed",
+          "value": "",
+          "id": "85aebd67-70ba-483b-aa31-39e858156f9b"
+        },
+        {
+          "command": "type",
+          "target": "id=__SUBMITBUTTONS__-div",
+          "value": "SAVESCREENSHOT",
+          "id": "0b926817-39c6-43f0-a963-d80b9b981158"
         },
         {
           "id": "45e95b2f-3924-43f3-bcc7-d955623af65d",
@@ -5570,6 +6054,18 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert submit options specified in action tag displayed",
+          "value": "",
+          "id": "34ffbb70-e86f-45cc-b718-5ecd71be6717"
+        },
+        {
+          "command": "type",
+          "target": "id=__SUBMITBUTTONS__-div",
+          "value": "SAVESCREENSHOT",
+          "id": "142f145b-f70c-415f-a569-c91fc80cacb8"
+        },
+        {
           "id": "5c275353-6036-4588-be56-fa9fd4f46f9e",
           "comment": "",
           "command": "assertElementPresent",
@@ -5594,12 +6090,12 @@
           "value": ""
         },
         {
-          "id": "23fa3efb-6bfb-4676-adb3-8f3180959b6a",
           "comment": "",
-          "command": "runScript",
-          "target": "openAddQuesForm('comments','textarea',0,'0')",
+          "command": "click",
+          "target": "css=#comments-tr [data-field-action=\"edit-field\"]",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "e0b65d08-1f38-48cb-92d9-e95a25619af8"
         },
         {
           "id": "14927f7b-faa1-4a30-bda3-8cc447621a43",
@@ -5616,6 +6112,18 @@
           "target": "$('#field_annotation').val('')",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Clear field annotation",
+          "value": "",
+          "id": "640f4069-e297-4a47-b932-13b71a687106"
+        },
+        {
+          "command": "type",
+          "target": "id=field_annotation",
+          "value": "SAVESCREENSHOT",
+          "id": "7f0f1ce8-ee12-42c0-af20-d7ae4eedf5e0"
         },
         {
           "id": "00165dcf-9b15-41e6-8dbc-228853611d7e",
@@ -5656,6 +6164,18 @@
           "target": "css=body[data-submitoptions]",
           "targets": [],
           "value": "30000"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert submit options specified in project settings displayed",
+          "value": "",
+          "id": "63c39a66-544f-4a8d-a536-fca0a63211dc"
+        },
+        {
+          "command": "type",
+          "target": "id=__SUBMITBUTTONS__-div",
+          "value": "SAVESCREENSHOT",
+          "id": "e7d9fd7d-5adf-4365-a680-dda4b2adefe1"
         },
         {
           "id": "9293c9bf-f98e-4dfc-8bd6-035a48857494",
@@ -5760,6 +6280,20 @@
           "target": "$('[name=\"submit-option-define\"]').val(JSON.parse(sessionStorage.getItem('test-savedsetting'))[1]);$('[name=\"submit-option-tweak\"][value=\"'+JSON.parse(sessionStorage.getItem('test-savedsetting'))[0]+'\"]').click();$('[name=\"submit-option-custom\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[2])",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset submit options",
+          "value": "",
+          "id": "9207f50c-16a8-4508-be81-6608960f7129"
+        },
+        {
+          "comment": "",
+          "command": "type",
+          "target": "css=[name=\"submit-option-tweak\"][value=\"2\"]",
+          "targets": [],
+          "value": "SAVESCREENSHOT",
+          "id": "4f259b31-89d1-49bb-a012-dceb51d1f7cb"
         },
         {
           "id": "714c50a9-fd7c-4703-adee-e4c9da6fdd0e",
@@ -5872,17 +6406,15 @@
           "id": "16fd05f8-0788-45f9-834c-2d9ed8f099bf",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"all-status-types\"]",
+          "target": "name=all-status-types",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "9771e3dd-0bee-4a5f-8909-3cb08a581161",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"all-status-types\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"all-status-types\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "95540bfb-a065-4ef2-b374-8bc646a75d0c"
         },
         {
           "id": "f657e3b1-ade2-47d0-b2dd-f1045f928da7",
@@ -5965,6 +6497,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert \"All status types\" selected",
+          "value": "",
+          "id": "b4060e76-39d9-4a6c-9f6e-ee640da28c47"
+        },
+        {
+          "command": "type",
+          "target": "css=.statuslink_selected",
+          "value": "SAVESCREENSHOT",
+          "id": "4bdf6d98-482b-4cd6-bf1b-4a11a0ab69d7"
+        },
+        {
           "id": "5fdba422-b205-4010-abdd-9ad85de4137c",
           "comment": "",
           "command": "runScript",
@@ -5979,6 +6523,12 @@
           "target": "css=body[data-allstatustypes]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "54d2ff15-3f63-45b7-98c6-f09625fc381c"
         },
         {
           "id": "326cb294-b613-47b9-8ad2-9f51ee8482ce",
@@ -6016,15 +6566,15 @@
           "id": "50973d50-78cc-4b02-b13c-04e2f6584311",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"all-status-types\"]",
+          "target": "name=all-status-types",
           "targets": [],
           "value": "30000"
         },
         {
           "id": "0657c533-3f7d-414f-b1e7-d783f1c1388b",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"all-status-types\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
+          "command": "uncheck",
+          "target": "name=all-status-types",
           "targets": [],
           "value": ""
         },
@@ -6035,6 +6585,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "ce47b6ab-c0a1-48fc-99be-17c580f6f247"
         },
         {
           "id": "1c6b394c-cb2a-4578-99eb-0cec2c016627",
@@ -6104,6 +6660,210 @@
           "value": ""
         },
         {
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//*[@id=\"table-proj_table\"][contains(.,'REDCap UI Tweaker Project A')]",
+          "targets": [],
+          "value": "",
+          "id": "9022e07b-08e7-47be-b977-c6b6c3ad905c"
+        },
+        {
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//*[@id=\"table-proj_table\"][contains(.,'REDCap UI Tweaker Project B')]",
+          "targets": [],
+          "value": "",
+          "id": "df7f9def-e052-472f-805a-b24f256aa1dc"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=New Project",
+          "targets": [],
+          "value": "",
+          "id": "e8ea4008-9dcc-4a88-ae67-a2045cc3bee5"
+        },
+        {
+          "comment": "",
+          "command": "type",
+          "target": "id=app_title",
+          "targets": [
+            [
+              "id=app_title",
+              "id"
+            ],
+            [
+              "name=app_title",
+              "name"
+            ],
+            [
+              "css=#app_title",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='app_title']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//div[@id='pagecontent']/div/form/table/tbody/tr/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "REDCap UI Tweaker Project B",
+          "id": "39a3705c-b160-4184-91b1-6b37cce1eaab"
+        },
+        {
+          "comment": "",
+          "command": "select",
+          "target": "id=purpose",
+          "targets": [],
+          "value": "label=Practice / Just for fun",
+          "id": "67b89404-99cf-44dd-a8ea-4b78805c6dff"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.btn-primaryrc",
+          "targets": [
+            [
+              "css=.btn-primaryrc",
+              "css:finder"
+            ],
+            [
+              "xpath=(//button[@type='button'])[2]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//div[@id='pagecontent']/div/form/table/tbody/tr[8]/td[2]/button",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/button",
+              "xpath:position"
+            ],
+            [
+              "xpath=//button[contains(.,'Create Project')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "",
+          "id": "d603e6f8-58ab-4b98-acc0-ff33dded177b"
+        },
+        {
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": "",
+          "id": "fd344fc4-d842-4c7e-8023-e40cf02f9ac4"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=My Projects",
+          "targets": [],
+          "value": "",
+          "id": "4706978a-5e61-4fa1-8be3-fae3a4145a67"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=New Project",
+          "targets": [],
+          "value": "",
+          "id": "8f11e50f-fe12-4f5e-a813-0c28787a87a2"
+        },
+        {
+          "comment": "",
+          "command": "type",
+          "target": "id=app_title",
+          "targets": [
+            [
+              "id=app_title",
+              "id"
+            ],
+            [
+              "name=app_title",
+              "name"
+            ],
+            [
+              "css=#app_title",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='app_title']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//div[@id='pagecontent']/div/form/table/tbody/tr/td[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "REDCap UI Tweaker Project A",
+          "id": "29d48d9f-33f2-4548-a0ad-6127470c2801"
+        },
+        {
+          "comment": "",
+          "command": "select",
+          "target": "id=purpose",
+          "targets": [],
+          "value": "label=Practice / Just for fun",
+          "id": "39b111ad-b7f7-4558-8dda-c7e981cea859"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.btn-primaryrc",
+          "targets": [
+            [
+              "css=.btn-primaryrc",
+              "css:finder"
+            ],
+            [
+              "xpath=(//button[@type='button'])[2]",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//div[@id='pagecontent']/div/form/table/tbody/tr[8]/td[2]/button",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//td[2]/button",
+              "xpath:position"
+            ],
+            [
+              "xpath=//button[contains(.,'Create Project')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": "",
+          "id": "ab74c88a-aa32-408d-9e5c-8e31318509ba"
+        },
+        {
+          "comment": "",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": "",
+          "id": "6ecd0aeb-ed25-4568-b915-81bd1433248f"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=My Projects",
+          "targets": [],
+          "value": "",
+          "id": "178e9a5a-a86d-471c-9027-b7b68f7b4c8e"
+        },
+        {
           "id": "cb3f454c-e5a5-4cf7-bcaa-310a241cb8e4",
           "comment": "",
           "command": "click",
@@ -6139,23 +6899,21 @@
           "id": "175a4b33-361a-4790-9836-b3e2ed267e5c",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"my-projects-alphabetical\"]",
+          "target": "name=my-projects-alphabetical",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "9dd6ac5e-6116-41f4-8995-45a80564985d",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"my-projects-alphabetical\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"my-projects-alphabetical\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "91718fbd-1801-4c18-ae36-2866d2c6c26a"
         },
         {
           "id": "7a5e9f8f-2561-46d5-a2f4-f04914e737a2",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"my-projects-alphabetical\"]",
+          "target": "name=my-projects-alphabetical",
           "targets": [],
           "value": ""
         },
@@ -6208,6 +6966,124 @@
           "value": ""
         },
         {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=REDCap UI Tweaker Project B",
+          "targets": [],
+          "value": "",
+          "id": "6c74009f-c3c9-46eb-a90c-babfe405de91"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=Other Functionality",
+          "targets": [],
+          "value": "",
+          "id": "b98248e4-663a-4a56-ae9a-e5779ae65464"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.btn-danger",
+          "targets": [],
+          "value": "",
+          "id": "ce38ed4a-f1f0-49b9-9158-4df5e4d29f36"
+        },
+        {
+          "comment": "",
+          "command": "type",
+          "target": "id=delete_project_confirm",
+          "targets": [],
+          "value": "DELETE",
+          "id": "afcc1147-2969-43de-bf98-ddd7bd84c421"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.ui-dialog-buttonset > .ui-button:nth-child(2)",
+          "targets": [],
+          "value": "",
+          "id": "1f320385-1a36-4149-8be8-79cfdd4de4ed"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Yes, delete the project') or contains(.,'CONFIRM DELETION')]",
+          "targets": [],
+          "value": "",
+          "id": "43f9c41a-4680-4f25-8ebd-b5fcbdc67a3b"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//div[contains(.,'successfully deleted')]/button[contains(.,'Close')]",
+          "targets": [],
+          "value": "",
+          "id": "18f3345f-210a-4af8-9412-45b2fd1526d4"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=REDCap UI Tweaker Project A",
+          "targets": [],
+          "value": "",
+          "id": "bdadfc27-4354-42ca-9248-ce39e47048e2"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=Other Functionality",
+          "targets": [],
+          "value": "",
+          "id": "5be65933-6438-4fe1-a5ca-7928b9d33863"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.btn-danger",
+          "targets": [],
+          "value": "",
+          "id": "770ffc07-5c28-42f2-9d40-17837adb2fae"
+        },
+        {
+          "comment": "",
+          "command": "type",
+          "target": "id=delete_project_confirm",
+          "targets": [],
+          "value": "DELETE",
+          "id": "e1555779-e84f-4cc1-b794-0693e6c07f09"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "css=.ui-dialog-buttonset > .ui-button:nth-child(2)",
+          "targets": [],
+          "value": "",
+          "id": "64468656-4d08-48a2-9aac-98222a758630"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Yes, delete the project') or contains(.,'CONFIRM DELETION')]",
+          "targets": [],
+          "value": "",
+          "id": "2d073a0d-bfe5-4d69-b263-a5984092d42f"
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//div[contains(.,'successfully deleted')]/button[contains(.,'Close')]",
+          "targets": [],
+          "value": "",
+          "id": "d028135a-cb39-4f1b-9ffb-18fcb2dc857e"
+        },
+        {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "f6b14bd7-a1c3-4584-9b66-ba3633d8756c"
+        },
+        {
           "id": "3e723393-7328-46ee-acf4-d9922cfa7962",
           "comment": "",
           "command": "click",
@@ -6250,8 +7126,8 @@
         {
           "id": "a874cf56-7e7b-4e9e-b3f8-a965f182bfa7",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"my-projects-alphabetical\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
+          "command": "uncheck",
+          "target": "name=my-projects-alphabetical",
           "targets": [],
           "value": ""
         },
@@ -6262,6 +7138,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "c3c92ed8-ec4e-4fa6-973d-ad05fa8301af"
         },
         {
           "id": "53947eae-777c-4b78-a0d5-8aaa25d22338",
@@ -6366,23 +7248,21 @@
           "id": "5f19d33a-069d-4026-9c74-5b6c84239940",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "cf324963-fb58-43cc-83c0-8f63508049b1",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"single-project-redirect\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"single-project-redirect\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "b27ce331-13a5-45b5-ab83-ae7bf7bd866a"
         },
         {
           "id": "f9f70033-f26d-4dff-b8e5-e67d249c305f",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": ""
         },
@@ -6409,6 +7289,14 @@
           "target": "linkText=My Projects",
           "targets": [],
           "value": ""
+        },
+        {
+          "comment": "",
+          "command": "click",
+          "target": "linkText=My Projects",
+          "targets": [],
+          "value": "",
+          "id": "e247d1a1-9c21-4cd5-8406-c1de3720481d"
         },
         {
           "id": "32ed96b3-69e6-4d67-9c23-bb97b7bc8268",
@@ -6515,6 +7403,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "4baf8510-0135-41e0-ae57-b8cb5cd89c3e"
+        },
+        {
           "id": "507dc90b-488f-4d9e-8209-e362f0ac1d02",
           "comment": "",
           "command": "click",
@@ -6550,17 +7444,15 @@
           "id": "21b6b280-d4f5-4952-ad26-d03e94f84c60",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"single-project-redirect\"]",
+          "target": "name=single-project-redirect",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "ad07cad6-1605-4f71-b58c-3c70d44108b6",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"single-project-redirect\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=single-project-redirect",
+          "value": "",
+          "id": "c3d0ac32-0b38-4a78-8eaa-93641ffa6250"
         },
         {
           "id": "38433025-c070-458a-9622-1b4da49ce3cc",
@@ -6569,6 +7461,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "fc5d3567-fa1a-43cf-8101-967a30eb158f"
         },
         {
           "id": "0e3d7fbc-5436-4b74-a6c8-f5574671c12e",
@@ -6694,14 +7592,6 @@
           "value": ""
         },
         {
-          "id": "c05895de-be15-400a-9dce-c1eeff696e4a",
-          "comment": "",
-          "command": "click",
-          "target": "css=[name=\"custom-alert-sender-regex\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "2f7b7503-e473-429c-a1bf-65ca22b84038",
           "comment": "",
           "command": "type",
@@ -6790,14 +7680,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "41402577-ae97-4c84-ad40-2a569c37c91e",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "2b1e12bc-b06b-484a-8ff7-ba01c1a314e2",
           "comment": "",
           "command": "type",
@@ -6822,28 +7704,12 @@
           "value": "example1@test.email.example.com"
         },
         {
-          "id": "74d583b4-279e-4cac-86c8-14fdafb544bc",
-          "comment": "",
-          "command": "click",
-          "target": "name=email-to-freeform",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "d12e3c96-8a78-4015-a9a3-14d3a54a9ee5",
           "comment": "",
           "command": "type",
           "target": "name=email-to-freeform",
           "targets": [],
           "value": "example2@test.email.example.com"
-        },
-        {
-          "id": "75bda814-d113-414a-9c0f-e8120c0b3404",
-          "comment": "",
-          "command": "click",
-          "target": "name=email-subject",
-          "targets": [],
-          "value": ""
         },
         {
           "id": "b443760e-673f-4f8b-9ee5-1b7bd9fca237",
@@ -6860,6 +7726,18 @@
           "target": "tinymce.activeEditor.setContent('Test')",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Type \"Test\"",
+          "value": "",
+          "id": "a1868462-0c48-4fa2-9732-d0197d873db7"
+        },
+        {
+          "command": "type",
+          "target": "id=alert-message-ifr",
+          "value": "SAVESCREENSHOT",
+          "id": "dd90dfca-6e01-4c18-aa15-99f6ac170a5b"
         },
         {
           "id": "bbabb083-3a6c-4099-8817-4366e3b7ee39",
@@ -6886,12 +7764,26 @@
           "value": "30000"
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert alert created",
+          "value": "",
+          "id": "ef2d8ef0-0dfc-4b6f-a708-81a923aa5b67"
+        },
+        {
           "id": "0f5774a9-2509-4123-bb9f-016e0aa46f72",
+          "comment": "",
+          "command": "type",
+          "target": "css=a[href=\"mailto:example1@test.email.example.com\"]",
+          "targets": [],
+          "value": "SAVESCREENSHOT"
+        },
+        {
           "comment": "",
           "command": "assertElementPresent",
           "target": "css=a[href=\"mailto:example1@test.email.example.com\"]",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "13e45a9f-056d-4358-94e4-a7e7e2a4ab7f"
         },
         {
           "id": "54c74201-9e08-467b-bddb-4c4a330015ca",
@@ -6918,14 +7810,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "b7a71713-17b2-48cb-9027-d143b7848a8a",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "e7747313-defb-4aa6-afa2-51c4d581ba9f",
           "comment": "",
           "command": "type",
@@ -6940,6 +7824,18 @@
           "target": "css=.ui-dialog button:not(.ui-dialog-titlebar-close)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert email address set",
+          "value": "",
+          "id": "4c6e27a9-3005-48f7-8025-538ed3c19fe0"
+        },
+        {
+          "command": "type",
+          "target": "id=email_sender",
+          "value": "SAVESCREENSHOT",
+          "id": "a95e324e-b285-4266-b0e1-a41e185b2395"
         },
         {
           "id": "2a566d06-7db3-44f8-ba12-a9ff4096738b",
@@ -6982,14 +7878,6 @@
           "value": "label=Enter a different email address..."
         },
         {
-          "id": "e58f5663-4a5e-4750-9abf-573da96df975",
-          "comment": "",
-          "command": "click",
-          "target": "css=.ui-dialog [type=\"text\"]",
-          "targets": [],
-          "value": ""
-        },
-        {
           "id": "7a3c0471-c38d-4555-ae09-27b1a1dc00a4",
           "comment": "",
           "command": "type",
@@ -7004,6 +7892,18 @@
           "target": "css=.ui-dialog button:not(.ui-dialog-titlebar-close)",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert email address set",
+          "value": "",
+          "id": "7dff70ec-fba0-42ab-a0bc-86da8e856ec3"
+        },
+        {
+          "command": "type",
+          "target": "id=confirmation_email_from",
+          "value": "SAVESCREENSHOT",
+          "id": "0fcc78d5-b2af-4b91-b315-02e66e24f508"
         },
         {
           "id": "1b8cf377-133c-435a-ae06-938cfdb49044",
@@ -7313,6 +8213,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "6ede8955-4b47-4717-89b8-dd31db8b6135"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "d8ab0a2c-1dfd-4e8f-92c2-465aa546f9b3"
+        },
+        {
           "id": "18fdfd57-353c-4c37-8c61-b6d0ec5b9bc0",
           "comment": "",
           "command": "assertElementPresent",
@@ -7359,6 +8271,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "a48faf50-873a-448e-b8a2-3696fc2679b3"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "b5fc552f-0708-4e50-8f99-cb3939dcebeb"
         },
         {
           "id": "e9371169-e7f3-47bc-84a3-f642b0ecc2dd",
@@ -7409,6 +8333,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "d33f4763-11e7-4d37-9482-98f4635992c9"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "6ee0de1b-68da-46ae-9fc4-deeb6b6fca3f"
+        },
+        {
           "id": "9559129e-01d2-4f59-943b-267e5838cff8",
           "comment": "",
           "command": "assertElementPresent",
@@ -7455,6 +8391,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "111aeb4d-c41c-423b-9127-47a1c9746fdb"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "83e1ea36-0084-4f81-a924-fe431f4c412f"
         },
         {
           "id": "59848d77-fe80-4b3c-86b6-b12abcd8e6f0",
@@ -7561,6 +8509,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "0cf5c3ba-20fa-4ecc-8276-2c20f71b4557"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "569d7869-63d2-4f75-b452-6629637a4420"
+        },
+        {
           "id": "3504a301-864a-484b-a1f6-d86eccd2a0ad",
           "comment": "",
           "command": "assertElementPresent",
@@ -7591,6 +8551,12 @@
           "target": "",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Delete\"",
+          "value": "",
+          "id": "bb7564be-03d6-4eaa-9593-65c87e036622"
         },
         {
           "id": "dae97888-109d-40e2-bcc7-431be352a2d2",
@@ -7681,6 +8647,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "ae40fa70-6985-4164-af0a-47333d783c00"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "1983ccdb-0a56-4e6f-a525-cb98bf275e7c"
+        },
+        {
           "id": "2d031151-efcf-4a1e-89db-0acca59df4ae",
           "comment": "",
           "command": "assertElementPresent",
@@ -7727,6 +8705,18 @@
           "target": "id=simplifiedView",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert simplified view displayed",
+          "value": "",
+          "id": "b0d1fa75-6e0b-4700-a300-4a59099ee6ec"
+        },
+        {
+          "command": "type",
+          "target": "css=#center table[class^=\"simp\"]",
+          "value": "SAVESCREENSHOT",
+          "id": "f1bd07aa-f941-4b25-bb62-61760be43c54"
         },
         {
           "id": "46e87cbc-3447-482c-bfd4-a0fdbe625b18",
@@ -7791,6 +8781,18 @@
           "target": "$('[name=\"alerts-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[0]);$('[name=\"codebook-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[1]);$('[name=\"extmod-simplified-view\"][value=\"'+JSON.parse(sessionStorage.getItem('test-savedsetting'))[2]+'\"').prop('checked',true);$('[name=\"quality-rules-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[3]);$('[name=\"instrument-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[4]);$('[name=\"reports-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[5]);$('[name=\"user-rights-simplified-view\"]').prop('checked',JSON.parse(sessionStorage.getItem('test-savedsetting'))[6])",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Reset simplified view options",
+          "value": "",
+          "id": "27bef224-d8fe-45d5-9a2b-2ac28e849cc1"
+        },
+        {
+          "command": "type",
+          "target": "name=user-rights-simplified-view",
+          "value": "SAVESCREENSHOT",
+          "id": "136256c7-3ad4-4365-8798-40c0f304b069"
         },
         {
           "id": "22ba98e3-c86f-454b-8780-11543621b4ac",
@@ -7903,23 +8905,21 @@
           "id": "6a342363-9152-4cd5-abf6-4af6a5983c81",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "21043a68-e1c8-4045-b1de-893ad0db7c09",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"sql-checkbox\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"sql-checkbox\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "8bdb7dd5-17f8-4b11-ab38-f3a37562146c"
         },
         {
           "id": "0de748b2-9711-46d5-9af2-5dca967ef7fc",
           "comment": "",
           "command": "check",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": ""
         },
@@ -8004,6 +9004,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Enter SQL",
+          "value": "",
+          "id": "b3644dff-5848-4639-8a21-d15e3c2c1ce2"
+        },
+        {
+          "command": "type",
+          "target": "id=element_enum",
+          "value": "SAVESCREENSHOT",
+          "id": "79dadcb5-cb27-405e-b839-3796331debd9"
+        },
+        {
           "id": "2803bb98-74c3-440b-8a93-513091c4cfad",
           "comment": "",
           "command": "runScript",
@@ -8012,12 +9024,16 @@
           "value": ""
         },
         {
-          "id": "560a1f8e-df4c-4bab-8a3d-7a84ca475057",
-          "comment": "",
-          "command": "click",
-          "target": "id=field_name",
-          "targets": [],
-          "value": ""
+          "command": "runScript",
+          "target": "//SETDESC:Type \"@SQLCHECKBOX\"",
+          "value": "",
+          "id": "f73fba4f-0c8f-49b1-b21a-b40a384aedac"
+        },
+        {
+          "command": "type",
+          "target": "id=field_annotation",
+          "value": "SAVESCREENSHOT",
+          "id": "89f97b1b-6679-4572-a15c-461b112cc709"
         },
         {
           "id": "068e1ec6-63c8-4750-bce5-ca22ddf06446",
@@ -8058,6 +9074,12 @@
           "target": "css=button.btn-rcgreen[onclick*=\"DataEntry/record_home.php\"]",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "id": "1344819e-9bab-48d8-bfdf-377a08d68db6"
         },
         {
           "id": "5a6deda7-ed3f-42ce-87bc-6a88b6dff47c",
@@ -8220,6 +9242,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "b9f952dc-aff8-4220-a0f6-48eeefcf6fe8"
+        },
+        {
           "id": "76e452c7-f2bc-4ea6-b7bd-f06ed9ed5ddf",
           "comment": "",
           "command": "click",
@@ -8255,17 +9283,15 @@
           "id": "c9563eb6-e936-4c23-93fb-82efbe3d7291",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"sql-checkbox\"]",
+          "target": "name=sql-checkbox",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "23e68924-82dd-4c1a-aa2a-e23eb6395d60",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"sql-checkbox\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=sql-checkbox",
+          "value": "",
+          "id": "b82f9fc6-16c4-4fa9-b30c-d3a4a10f6531"
         },
         {
           "id": "9e58feff-03fb-4dc7-913c-98ebccc1b0f9",
@@ -8274,6 +9300,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "405faaca-8c08-4653-88d1-2ac2e32d3f39"
         },
         {
           "id": "84dde304-790e-425c-b7f1-f7d3369d1557",
@@ -8378,17 +9410,15 @@
           "id": "c046e7a9-2dc7-4f5d-8089-0223c7a4f45e",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"expanded-annotations\"]",
+          "target": "name=expanded-annotations",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "921824f7-93b4-451f-acee-7fcebceaf482",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"expanded-annotations\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"expanded-annotations\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "7d6aa860-acbf-4357-a1e9-ec0a2fce3ae0"
         },
         {
           "id": "93252cd3-3a51-4aec-abc7-5bd2e89916ef",
@@ -8559,6 +9589,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "1f8d34c9-537c-4951-a778-41e38b27f48e"
+        },
+        {
           "id": "88687b5d-6e5e-4ad5-94ea-bba35af86d9d",
           "comment": "",
           "command": "click",
@@ -8599,12 +9635,10 @@
           "value": "30000"
         },
         {
-          "id": "1ddc8dc1-d797-42a6-ba79-42000e9d14d3",
-          "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"expanded-annotations\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
-          "targets": [],
-          "value": ""
+          "command": "uncheck",
+          "target": "name=expanded-annotations",
+          "value": "",
+          "id": "52fda925-0606-4750-82b6-ab61de8ce82e"
         },
         {
           "id": "12315bf7-7956-4cf7-96cc-6514803e1488",
@@ -8613,6 +9647,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "490c95a0-97be-4d68-9b39-5b172a73e723"
         },
         {
           "id": "e25095f0-9d37-4805-b721-298198ca3359",
@@ -8736,6 +9776,12 @@
           "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"require-change-reason\"]:checked').val())",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Yes, on forms previously marked 'complete' only\"",
+          "value": "",
+          "id": "6c08f788-4ff4-402b-a8d0-2e1aaec2dfd2"
         },
         {
           "id": "7e06a7d4-d285-4134-8c9a-3f7ebcd7dde0",
@@ -8872,12 +9918,36 @@
           "value": ""
         },
         {
+          "command": "click",
+          "target": "css=button[onclick*=\"displayCustomizeProjPopup\"]",
+          "value": "",
+          "id": "b9284f79-ef0f-44a6-b47a-78832c2819eb"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert 'Require a reason' checked",
+          "value": "",
+          "id": "35a7fdc2-73d5-4d48-8dee-76a3f343329f"
+        },
+        {
+          "command": "type",
+          "target": "css=td:has(#require_change_reason)",
+          "value": "SAVESCREENSHOT",
+          "id": "a102aeaa-8bbd-463b-bf78-a1a96ac118e8"
+        },
+        {
           "id": "b76b8dc3-9f46-40b6-a647-6e3e2677a571",
           "comment": "",
           "command": "assertChecked",
           "target": "id=require_change_reason",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "click",
+          "target": "css=.ui-dialog-titlebar-close",
+          "value": "",
+          "id": "43db3939-2c0a-4b6a-80c7-f65d99ba5ff5"
         },
         {
           "id": "dc02ed08-6b73-4e36-955f-3edfa60c95c8",
@@ -8894,6 +9964,18 @@
           "target": "css=[data-module=\"redcap_ui_tweaker\"] .external-modules-configure-button",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Assert 'Require a reason...' checked",
+          "value": "",
+          "id": "4231d755-1460-4d49-a81a-258abd02f28e"
+        },
+        {
+          "command": "type",
+          "target": "css=tr:has([name=\"require-change-reason-complete\"])",
+          "value": "SAVESCREENSHOT",
+          "id": "81697359-40f6-4909-817a-014957e3ac5f"
         },
         {
           "id": "cf470090-9a79-49b9-95c4-fd18fcbdc9a4",
@@ -9227,6 +10309,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "e4944b8e-7df0-43f1-be49-96243af5a05d"
+        },
+        {
           "id": "fd75b0e8-6b4d-4544-a141-0da18866a33a",
           "comment": "",
           "command": "runScript",
@@ -9280,7 +10368,7 @@
           "command": "assertElementNotPresent",
           "target": "css=[aria-describedby=\"change_reason_popup\"]",
           "targets": [],
-          "value": "3000"
+          "value": ""
         },
         {
           "id": "ff3c7c2b-c055-416b-8b9e-9e5d354e4af5",
@@ -9297,6 +10385,12 @@
           "target": "$('#south').remove()",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "7287800e-0658-4d28-a3d6-e21aeed0cfd6"
         },
         {
           "id": "837b2134-4575-4d3a-932c-6f67420a319d",
@@ -9321,6 +10415,12 @@
           "target": "name=first_name",
           "targets": [],
           "value": "B"
+        },
+        {
+          "command": "pause",
+          "target": "500",
+          "value": "",
+          "id": "cfbe2c4c-60e1-4682-a213-427cf5f40492"
         },
         {
           "id": "dae7e531-0ab3-4047-89c9-bc491de89ed5",
@@ -9454,12 +10554,10 @@
           "value": "30000"
         },
         {
-          "id": "7a15d373-63bb-4c61-84a2-349a04cdad60",
-          "comment": "",
-          "command": "runScript",
-          "target": "sessionStorage.setItem('test-savedsetting',$('[name=\"default-prevent-lock-as-change\"]').prop('checked'))",
-          "targets": [],
-          "value": ""
+          "command": "executeScript",
+          "target": "return $('[name=\"default-prevent-lock-as-change\"]').prop('checked') == false",
+          "value": "revert",
+          "id": "cc8146d5-9374-4d7d-93b6-41623bed031f"
         },
         {
           "id": "778d7cd9-1106-4633-8cd7-f176b070dcf5",
@@ -9620,6 +10718,18 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Assert option to prevent 'lock this instrument' option being treated as data change is selected",
+          "value": "",
+          "id": "88971667-86a8-40ca-88f0-4c17e06439bf"
+        },
+        {
+          "command": "type",
+          "target": "name=prevent-lock-as-change",
+          "value": "SAVESCREENSHOT",
+          "id": "cee138a3-575b-4522-ab15-d5eb59ff56b3"
+        },
+        {
           "id": "54fe3cba-338f-4428-b00d-1f8e3f8b45d3",
           "comment": "",
           "command": "assertChecked",
@@ -9700,6 +10810,12 @@
           "value": ""
         },
         {
+          "command": "if",
+          "target": "${revert}",
+          "value": "",
+          "id": "b0b43871-b293-46c6-a0f1-92aa4515c578"
+        },
+        {
           "id": "c59ace4c-1ec2-41ef-af0b-8d970fc30fd2",
           "comment": "",
           "command": "click",
@@ -9735,17 +10851,17 @@
           "id": "895d9bdd-c658-4343-b612-d65ce53514a3",
           "comment": "",
           "command": "waitForElementPresent",
-          "target": "css=[name=\"default-prevent-lock-as-change\"]",
+          "target": "name=default-prevent-lock-as-change",
           "targets": [],
           "value": "30000"
         },
         {
-          "id": "02d85e57-c8c2-4871-bec8-fa4e13759a6b",
           "comment": "",
-          "command": "runScript",
-          "target": "$('[name=\"default-prevent-lock-as-change\"]').prop('checked',sessionStorage.getItem('test-savedsetting')=='true')",
+          "command": "uncheck",
+          "target": "name=default-prevent-lock-as-change",
           "targets": [],
-          "value": ""
+          "value": "",
+          "id": "2aa3e49f-ef73-43d0-a949-47bc5966db43"
         },
         {
           "id": "1e98e0f7-45b1-4bf8-9f79-69f258747b3e",
@@ -9754,6 +10870,12 @@
           "target": "css=#external-modules-configure-modal .modal-footer .save",
           "targets": [],
           "value": ""
+        },
+        {
+          "command": "end",
+          "target": "",
+          "value": "",
+          "id": "b7470659-b11f-4ee1-b1cf-bb6e5c466ce9"
         },
         {
           "id": "6afbffd9-d9e2-4d1a-bf83-4e491bff1ac6",
@@ -9935,6 +11057,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SAVEDESC:Return to data entry form",
+          "value": "",
+          "id": "bead42e5-1ce7-4869-b3f4-677d1dcfd5aa"
+        },
+        {
           "id": "bf6447e9-d1ea-4f63-9853-2ebe7effbadf",
           "comment": "",
           "command": "runScript",
@@ -10098,6 +11226,12 @@
           "value": ""
         },
         {
+          "command": "runScript",
+          "target": "//SETDESC:Click \"Only where page matches regular expression\"",
+          "value": "",
+          "id": "5404510a-832e-4c7e-9285-076f289ecc15"
+        },
+        {
           "id": "2950f171-2342-455a-9fa0-917df6e7394f",
           "comment": "",
           "command": "check",
@@ -10140,10 +11274,16 @@
         {
           "id": "68addf31-34ae-4e45-ac93-67ee1c104e27",
           "comment": "",
-          "command": "runScript",
-          "target": "if (!window.location.href.includes('/redcap_v')) document.body.setAttribute('data-versionless',1)",
+          "command": "executeScript",
+          "target": "if (!window.location.href.includes('/redcap_v')) document.body.setAttribute('data-versionless',1);return window.location.href",
           "targets": [],
-          "value": ""
+          "value": "pageURL"
+        },
+        {
+          "command": "runScript",
+          "target": "//SAVEDESC:Assert that the URL of the page (${pageURL}) does not contain the REDCap version number",
+          "value": "",
+          "id": "e3c45982-6fa5-479a-8b5b-77bbb9cbcedd"
         },
         {
           "id": "c0ed9454-f1f8-4724-9d52-9af776abfd50",
@@ -10154,20 +11294,12 @@
           "value": ""
         },
         {
-          "id": "c654527e-1492-44b0-81da-7fbd45a73a87",
           "comment": "",
-          "command": "runScript",
-          "target": "window.history.back()",
+          "command": "click",
+          "target": "css=a[href$=\"ExternalModules/manager/control_center.php\"]",
           "targets": [],
-          "value": ""
-        },
-        {
-          "id": "4353ec8c-96be-4076-a4c8-5c3ebf6c671b",
-          "comment": "",
-          "command": "pause",
-          "target": "2000",
-          "targets": [],
-          "value": ""
+          "value": "",
+          "id": "041123b4-21b9-4675-9cc1-b6362af2cb81"
         },
         {
           "id": "7d2497e1-74f3-4a27-9222-f289d252da04",
@@ -10518,6 +11650,12 @@
           "target": "name=site_org_type",
           "targets": [],
           "value": "Example Org"
+        },
+        {
+          "command": "runScript",
+          "target": "//SETDESC:Enter image (using data URI for testing)",
+          "value": "",
+          "id": "313a5383-cae8-4083-90ce-69b915166f21"
         },
         {
           "id": "98100d7d-2d18-4dfe-b802-659fc7cdd8cb",
@@ -12115,12 +13253,10 @@
           "value": ""
         },
         {
-          "id": "9ae6b4b3-6152-4709-b52b-ab3087f9ce57",
-          "comment": "",
-          "command": "click",
-          "target": "name=login-page-logo",
-          "targets": [],
-          "value": ""
+          "command": "runScript",
+          "target": "//SETDESC:Enter image (using data URI for testing)",
+          "value": "",
+          "id": "25c36358-ccf6-4494-978a-b04e4210c1a0"
         },
         {
           "id": "05f1eb8b-e135-42ce-983c-7f7d00a1d0dd",
